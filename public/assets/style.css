@@ -10,7 +10,8 @@ a{color:var(--purple)}img{max-width:100%}
 .site-header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
 .hdr{display:flex;align-items:center;justify-content:space-between;min-height:70px;gap:16px}
 .logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-size:1.15rem;margin:0}
-.logo-mark{width:30px;height:30px;border-radius:50%;background:conic-gradient(var(--blue),var(--purple),var(--red),var(--orange),var(--grey),var(--green),var(--blue));display:inline-block}
+.logo-mark{width:44px;height:44px;border-radius:50%;display:block;flex:none;transition:transform .3s}
+.logo:hover .logo-mark{transform:rotate(-8deg) scale(1.06)}
 .nav{display:flex;align-items:center;gap:20px}.nav a{text-decoration:none;color:var(--ink);font-weight:500}.nav a[aria-current]{color:var(--purple);border-bottom:2px solid var(--purple)}
 .nav .lang{border:1px solid var(--line);padding:2px 9px;border-radius:999px;font-size:.85rem}
 .menu-btn{display:none;background:none;border:0;font-size:1.6rem;cursor:pointer}
