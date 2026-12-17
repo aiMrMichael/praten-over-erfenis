@@ -1,0 +1,18 @@
+---
+import Fish from './Fish.astro';
+import ContactCtas from './ContactCtas.astro';
+import { GLASL, GL_COL, GL_ZONES, GLASL_SOURCES } from '../data/glasl';
+import Sources from './Sources.astro';
+import { pick, type Lang } from '../i18n/ui';
+interface Props { lang: Lang; root: string }
+const { lang, root } = Astro.props;
+const p = <T,>(nl: T, en: T) => pick(lang, nl, en);
+const steps = GLASL[lang];
+const up: [string, string][] = [['orange', p('Het gesprek', 'The conversation')], ['grey', p('Water bij de wijn', 'Meeting halfway')], ['green', p('Opluchting', 'Relief')]];
+const chips = [...up].reverse();
+---
+<section class="sec glasl"><div class="wrap"><p class="eyebrow">{p('De escalatieladder van Glasl', 'Glasl’s escalation ladder')}</p><h2>{p('Waar sta jij op de ladder?', 'Where are you on the ladder?')}</h2><p class="intro">{p(
+  'Ruzie komt zelden ineens. Meestal begint het juist met níet praten over erfenis. Het gaat trede voor trede naar beneden. Conflictdeskundige Friedrich Glasl beschreef die ladder in 9 treden. Herken je waar jullie nu staan? Geen schaamte. Het overkomt de liefste families.',
+  'A row rarely happens all at once. Usually it starts with not talking about the inheritance. It goes down step by step. Conflict expert Friedrich Glasl described that ladder in 9 steps. Do you recognise where you are now? No shame. It happens to the loveliest families.')}</p><div class="ladder">{GL_ZONES[lang].map(([label, type, fish], z) => <div class={`gz gz${z + 1}`}><div class="gz-label"><Fish root={root} name={fish} size={52} /><div><b>{label}</b><span>{type}</span></div></div><ol start={z * 3 + 1}>{[0, 1, 2].map((k) => { const i = z * 3 + k; return <li style={`--gc:${GL_COL[i]};--i:${i}`}><span class="gn">{i + 1}</span><div><h3>{steps[i][0]}</h3><p>{steps[i][1]}</p></div></li>; })}</ol></div>)}</div><div class="wayback"><div><h3>{p('Goed nieuws: er is een weg terug.', 'Good news: there’s a way back.')}</h3><p set:html={p(
+  "Hoe eerder je gaat <em class='pe'>praten over erfenis</em>, hoe makkelijker de weg terug. Tot en met trede 6 werkt mediation vaak heel goed. Sta je lager? Bel me toch. We kijken samen wat er nog kan.",
+  "The sooner you start to <em class='pe'>talk about inheritance</em>, the easier the way back. Up to step 6, mediation often works really well. Further down? Call me anyway. Together we’ll see what’s still possible.")} /><ContactCtas lang={lang} /></div><div class="ups">{chips.map(([c, l], i) => <Fragment>{i > 0 && <span class="up-arrow" aria-hidden="true">↑</span>}<span class={`up up-${c}`}>{l}</span></Fragment>)}</div></div><Sources links={GLASL_SOURCES} /></div></section>

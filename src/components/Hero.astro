@@ -1,0 +1,6 @@
+---
+// Pagina-hero: kleurvlak/foto via class, kop op kleurstrip. Slot = knoppen.
+interface Props { cls: string; kicker: string; title: string; lead: string }
+const { cls, kicker, title, lead } = Astro.props;
+---
+<section class={`hero ${cls}`}><div class="wrap"><p class="kicker">{kicker}</p><h1><span set:html={title} /></h1><p class="lead" set:html={lead} /><slot /></div></section>

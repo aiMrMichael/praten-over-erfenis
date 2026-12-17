@@ -1,0 +1,11 @@
+---
+// "Waarom juist nu?" (Mediation).
+import DeathsChart from './DeathsChart.astro';
+import Sources from './Sources.astro';
+import { WHY } from '../data/wave';
+import { pick, type Lang } from '../i18n/ui';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const p = <T,>(nl: T, en: T) => pick(lang, nl, en);
+---
+<section class="sec"><div class="wrap"><p class="eyebrow">{p('De erfenisgolf', 'The inheritance wave')}</p><h2>{p('Waarom juist nu?', 'Why now?')}</h2><ol class="why">{WHY[lang].map(([h, t]) => <li><h3>{h}</h3><p>{t}</p></li>)}</ol><DeathsChart lang={lang} /><Sources keys={['cpb', 'hvn', 'cbs', 'cbs25']} /></div></section>

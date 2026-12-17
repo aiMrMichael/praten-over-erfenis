@@ -1,0 +1,11 @@
+---
+// Losse blogpost: site.js haalt ?slug=... op uit de WordPress REST API.
+import Base from '../layouts/Base.astro';
+import { pick, type Lang } from '../i18n/ui';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const p = <T,>(nl: T, en: T) => pick(lang, nl, en);
+---
+<Base lang={lang} page="artikel.html" title={p('Artikel', 'Article')} description={p('Blogartikel', 'Blog article')}>
+<section class="sec"><div class="wrap narrow"><p><a class="link" href="inspiratie.html#blog">← {p('Terug naar inspiratie', 'Back to inspiration')}</a></p><article id="wp-article"><p class="muted">{p('Artikel wordt geladen…', 'Loading article…')}</p></article></div></section>
+</Base>

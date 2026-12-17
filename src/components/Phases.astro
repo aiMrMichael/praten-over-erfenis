@@ -1,0 +1,8 @@
+---
+import Fish from './Fish.astro';
+import { phases } from '../data/phases';
+import type { Lang } from '../i18n/ui';
+interface Props { lang: Lang; root: string; big?: boolean }
+const { lang, root, big = false } = Astro.props;
+---
+<ol class={`phases${big ? ' phases-big' : ''}`}>{phases(lang).map((p, i) => <li class={`phase ph-${p.color}`}><span class="ph-head"><Fish root={root} name={p.fish} size={64} /><span class="ph-num">{i + 1}</span></span><h3>{p.title}</h3><p>{p.text}</p></li>)}</ol>

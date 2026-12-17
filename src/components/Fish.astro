@@ -1,0 +1,6 @@
+---
+// Eén Bluefish-visje uit /assets/moods.
+interface Props { root: string; name: string; size?: number; cls?: string; alt?: string }
+const { root, name, size = 72, cls = 'fish', alt = '' } = Astro.props;
+---
+<img class={cls} src={`${root}assets/moods/${name}.webp`} alt={alt} width={size} height={size} loading="lazy">

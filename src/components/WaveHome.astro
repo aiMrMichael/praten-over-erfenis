@@ -1,0 +1,18 @@
+---
+// "Er komt een erfenisgolf aan" (Home): tekst, 1-op-4, cijfertegels, grafiek, bronnen, golf.
+import Fish from './Fish.astro';
+import DeathsChart from './DeathsChart.astro';
+import Sources from './Sources.astro';
+import { TILES } from '../data/wave';
+import { pick, type Lang } from '../i18n/ui';
+interface Props { lang: Lang; root: string }
+const { lang, root } = Astro.props;
+const p = <T,>(nl: T, en: T) => pick(lang, nl, en);
+---
+<section class="sec wave"><div class="wrap"><p class="eyebrow">{p('De erfenisgolf', 'The inheritance wave')}</p><div class="wave-grid"><div><h2>{p('Er komt een erfenisgolf aan. Ben jij er klaar voor?', 'An inheritance wave is coming. Are you ready?')}</h2><p>{p(
+  'De babyboomers worden ouder. Misschien zijn het jouw ouders. Misschien ben jij het zelf. In de komende tien jaar gaat er zo’n 230 tot 240 miljard euro over naar de volgende generatie. Dat is veel geld. Maar vooral: heel veel families die samen moeten verdelen. Met alles wat daarbij komt kijken.',
+  'The baby boomers are getting older. Maybe it’s your parents. Maybe it’s you. Over the next ten years, some 230 to 240 billion euros will pass to the next generation. That’s a lot of money. But above all: a lot of families who have to divide things together. With everything that comes with it.')}</p><p><b set:html={p(
+  "Goed nieuws: je hoeft niet te wachten tot het knalt. Je kunt nu al <em class='pe'>praten over erfenis</em>. Juist nu. Met elkaar, en met je ouders.",
+  "Good news: you don’t have to wait until it blows up. You can <em class='pe'>talk about inheritance</em> right now. Especially now. With each other, and with your parents.")} /></p><div class="oif"><div class="oif-fish">{['21_opluchting', '24_verbondenheid', '22_gezien_voelen', '09_woede'].map((n) => <Fish root={root} name={n} size={64} />)}</div><p><b>{p('1 op de 4', '1 in 4')}</b> {p(
+  'Nederlanders heeft (had) ruzie in de familie over een erfenis. In samengestelde gezinnen is dat zelfs 30%.',
+  'Dutch people has had a family row over an inheritance. In blended families it’s as high as 30%.')}</p></div></div><div><div class="tiles">{TILES[lang].map(([big, unit, text]) => <div class="tile"><p class="big">{big}<small>{unit}</small></p><p>{text}</p></div>)}</div><DeathsChart lang={lang} /></div></div><Sources keys={['debeer', 'cpb', 'hvn', 'cbs', 'cbs25']} /></div><svg class="wave-svg" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="wg" x1="0" x2="1"><stop offset="0" stop-color="#2F5D8C"/><stop offset=".2" stop-color="#6A4C9C"/><stop offset=".4" stop-color="#C0392B"/><stop offset=".6" stop-color="#E07B24"/><stop offset=".8" stop-color="#8A8F98"/><stop offset="1" stop-color="#3A9D6E"/></linearGradient></defs><path d="M0 80 C150 20 300 20 450 70 S750 120 900 60 S1100 10 1200 40 L1200 120 L0 120Z" fill="url(#wg)" opacity=".9"/><path d="M0 95 C200 50 350 60 500 90 S800 120 1000 85 S1150 60 1200 70 L1200 120 L0 120Z" fill="#fff" opacity=".18"/></svg></section>

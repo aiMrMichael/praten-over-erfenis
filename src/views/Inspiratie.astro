@@ -1,0 +1,21 @@
+---
+// Blog (WordPress via site.js, met voorbeeldposts als fallback), Bluefish Moods en webshop.
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import MoodsFull from '../components/MoodsFull.astro';
+import Fish from '../components/Fish.astro';
+import Ph from '../components/Ph.astro';
+import { SAMPLE_POSTS, POST_STYLE, PRODUCTS, PRODUCT_STYLE } from '../data/inspiratie';
+import { rootOf, pick, type Lang } from '../i18n/ui';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const R = rootOf(lang);
+const p = <T,>(nl: T, en: T) => pick(lang, nl, en);
+---
+<Base lang={lang} page="inspiratie.html" title={p('Inspiratie', 'Inspiration')} description={p('Blog, gespreksgidsen en producten over erfenis en mediation.', 'Blog, guides and products about inheritance and mediation.')}>
+<Hero cls="hero-orange" kicker={p('Inspiratie', 'Inspiration')} title={p('Verhalen, tips en hulpmiddelen', 'Stories, tips and tools')}
+  lead={p("<em class='pe'>Praten over erfenis</em>? Hier vind je het zetje. Lees hoe anderen het gesprek aangingen. Pak een tip mee. Of begin gewoon zelf, met een van onze tools.", "<em class='pe'>Talking about inheritance</em>? Here's your nudge. Read how others started the conversation. Take a tip with you. Or just start yourself, with one of our tools.")} />
+<section class="sec" id="blog"><div class="wrap"><h2>Blog</h2><div class="cards3" id="wp-posts">{SAMPLE_POSTS[lang].map(([a, b], i) => <article class="card post"><div class={`thumb ph-${POST_STYLE[i][0]} thumb-fish`}><Fish root={R} name={POST_STYLE[i][1]} size={110} /></div><h3>{a}</h3><p>{b}</p><Ph text={p('Voorbeeldartikel', 'Sample article')} /></article>)}</div></div></section>
+<MoodsFull lang={lang} root={R} />
+<section class="sec sec-alt" id="webshop"><div class="wrap"><h2>{p('Webshop', 'Shop')}</h2><p class="intro">{p('Producten en sessies, binnenkort direct online te bestellen.', 'Products and sessions, soon available to order online.')} <Ph text={p('Voorbeeldproducten', 'Sample products')} /></p><div class="cards3">{PRODUCTS[lang].map(([a, b, price], i) => <article class="card product"><div class={`thumb ph-${PRODUCT_STYLE[i][0]} thumb-fish`}><Fish root={R} name={PRODUCT_STYLE[i][1]} size={110} /></div><h3>{a}</h3><p>{b}</p><p class="price">{price}</p><button class="btn btn-sm" disabled>{p('Binnenkort', 'Coming soon')}</button></article>)}</div></div></section>
+</Base>

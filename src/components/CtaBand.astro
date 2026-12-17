@@ -1,0 +1,8 @@
+---
+import Fish from './Fish.astro';
+import ContactCtas from './ContactCtas.astro';
+import type { Lang } from '../i18n/ui';
+interface Props { lang: Lang; root: string; fish: string; text: string }
+const { lang, root, fish, text } = Astro.props;
+---
+<section class="sec cta-band"><div class="wrap"><Fish root={root} name={fish} size={88} cls="fish cta-fish" /><h2>{text}</h2><ContactCtas lang={lang} /></div></section>

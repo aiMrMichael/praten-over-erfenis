@@ -1,0 +1,26 @@
+---
+// Contact: HubSpot-formulier (geladen door site.js), direct contact en boekingsblok.
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import Fish from '../components/Fish.astro';
+import Ph from '../components/Ph.astro';
+import { SITE, waLink } from '../config/site';
+import { UI, rootOf, pick, type Lang } from '../i18n/ui';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = UI[lang]; const R = rootOf(lang);
+const p = <T,>(nl: T, en: T) => pick(lang, nl, en);
+---
+<Base lang={lang} page="contact.html" title="Contact" description={p('Neem contact op of plan direct een sessie.', 'Get in touch or book a session directly.')}>
+<Hero cls="hero-green" kicker="Contact" title={p('Leuk dat je contact zoekt!', "Great that you're reaching out!")}
+  lead={p("<em class='pe'>Praten over erfenis</em> begint hier. Stuur een berichtje, app of bel me. Of plan meteen een kennismaking. Midden in de ruzie, of juist ervoor: het is nooit te vroeg om te praten. Wat je vertelt, blijft tussen ons.", "<em class='pe'>Talking about inheritance</em> starts here. Send me a message, text or call. Or book an introduction right away. In the middle of a row, or before one: it’s never too early to talk. What you tell me stays between us.")} />
+<section class="sec"><div class="wrap split">
+<div><h2 class="with-fish"><Fish root={R} name="22_gezien_voelen" size={56} />{p('Stuur me een bericht', 'Send me a message')}</h2><div id="hubspot-form" class="form-box"><p class="muted">{p('Het contactformulier (HubSpot) wordt hier geladen.', 'The contact form (HubSpot) loads here.')}</p></div></div>
+<div><h2>{p('Liever direct?', 'Rather talk right away?')}</h2>
+<p><a class="btn btn-wa" href={waLink} target="_blank" rel="noopener">WhatsApp</a> <a class="btn btn-ghost" href={`tel:${SITE.phoneTel}`}>{t.call} {SITE.phoneDisplay}</a></p>
+<p><a href={`mailto:${SITE.email}`}>{SITE.email}</a></p>
+<h2 id="afspraak">{p('Plan een sessie', 'Book a session')}</h2>{SITE.bookingUrl
+  ? <iframe class="booking" src={SITE.bookingUrl} title="Booking" loading="lazy"></iframe>
+  : <div class="booking-ph"><p>{p('Hier komt de online agenda waarin bezoekers direct een sessie kunnen plannen.', 'The online calendar where visitors can book a session directly will appear here.')}</p><Ph text={p('Boekingstool volgt', 'Booking tool to follow')} /></div>}</div>
+</div></section>
+</Base>
