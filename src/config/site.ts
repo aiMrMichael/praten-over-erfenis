@@ -10,7 +10,7 @@ export const SITE = {
   phoneTel: '+31624770868',
   whatsapp: '31624770868',
   email: 'michael@pratenovererfenis.nl',
-  bookingUrl: '', // TODO bv. HubSpot Meetings link
+  bookingUrl: 'https://meetings.hubspot.com/hubspot37?embed=true', // HubSpot Meetings
   cmsUrl: 'https://praatovererfenis.nl', // bestaande WordPress = blogbron (REST API)
   socials: {
     linkedin: 'https://www.linkedin.com/in/michaelvanemdeboasphotography/',

@@ -19,8 +19,13 @@ const p = <T,>(nl: T, en: T) => pick(lang, nl, en);
 <div><h2>{p('Liever direct?', 'Rather talk right away?')}</h2>
 <p><a class="btn btn-wa" href={waLink} target="_blank" rel="noopener">WhatsApp</a> <a class="btn btn-ghost" href={`tel:${SITE.phoneTel}`}>{t.call} {SITE.phoneDisplay}</a></p>
 <p><a href={`mailto:${SITE.email}`}>{SITE.email}</a></p>
-<h2 id="afspraak">{p('Plan een sessie', 'Book a session')}</h2>{SITE.bookingUrl
-  ? <iframe class="booking" src={SITE.bookingUrl} title="Booking" loading="lazy"></iframe>
-  : <div class="booking-ph"><p>{p('Hier komt de online agenda waarin bezoekers direct een sessie kunnen plannen.', 'The online calendar where visitors can book a session directly will appear here.')}</p><Ph text={p('Boekingstool volgt', 'Booking tool to follow')} /></div>}</div>
+</div>
+</div></section>
+<section class="sec sec-alt booking-sec" id="afspraak"><div class="wrap">
+<h2 class="with-fish"><Fish root={R} name="23_hoop" size={56} />{p('Plan een kennismaking', 'Book an introduction')}</h2>
+<p class="intro">{p('Kies hieronder een moment dat jou uitkomt. Vrijblijvend, natuurlijk. Zo begin je met praten over erfenis.', 'Pick a time below that suits you. No strings attached, of course. That’s how you start talking about the inheritance.')}</p>
+{SITE.bookingUrl
+  ? <Fragment><div class="meetings-iframe-container booking-box" data-src={SITE.bookingUrl}></div><script is:inline type="text/javascript" src="https://static.hsappstatic.net/MeetingsEmbed/ex/MeetingsEmbedCode.js"></script><noscript><p><a href={SITE.bookingUrl.replace('?embed=true', '')}>{p('Open de agenda', 'Open the calendar')}</a></p></noscript></Fragment>
+  : <div class="booking-ph"><p>{p('Hier komt de online agenda waarin bezoekers direct een sessie kunnen plannen.', 'The online calendar where visitors can book a session directly will appear here.')}</p><Ph text={p('Boekingstool volgt', 'Booking tool to follow')} /></div>}
 </div></section>
 </Base>
