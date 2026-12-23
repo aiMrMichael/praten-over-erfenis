@@ -48,8 +48,10 @@ public/assets/           style.css, site.js, logo, favicon, fonts/, img/ (hero's
 
 ## Nieuwe sessietabel
 
-Vervang de inhoud van `src/data/sessies.tsv` door de nieuwe tabel, rechtstreeks geplakt uit Excel of Numbers (kolommen: sessie, traject, spoed) en draai `npm run build`. Prijzen, kaarten, verhalen, vergelijking en de FAQ over kosten passen zich aan, in NL en EN. Regelnummers worden opnieuw geteld.
+Vervang de inhoud van `src/data/sessies.tsv` door de nieuwe tabel, rechtstreeks geplakt uit Excel of Numbers (met of zonder kopregel; zonder kopregel is de volgorde sessie, traject, spoed) en draai `npm run build`. Prijzen, kaarten, verhalen, vergelijking en de FAQ over kosten passen zich aan, in NL en EN. Regelnummers worden opnieuw geteld.
 
+- **Prijs:** de site toont de regel "Website prijs". Is die er niet, dan de regel "Prijs".
+- **Niet op de site:** catalogusprijs, kortingsprijs, de categorie "Waarde" en de kolom met notities. De build noemt ze onder `[sessies: ter info]`.
 - **De build stopt** als er een prijs of kolom mist, of een regel dubbel staat.
 - **De build meldt `[sessies]`** als een geschreven zin niet meer bij de tabel past, een nieuwe regel nog geen verhaal heeft of een Engelse vertaling ontbreekt. De pagina toont dan de tabelwaarde zelf. Werk die meldingen weg voor de tabel live gaat.
 - Zonder MfN-inschrijving (zie hieronder) blijven regels over MfN vanzelf weg.

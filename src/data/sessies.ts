@@ -34,28 +34,62 @@ const cleanValue = (label: string, s: string) => {
   return label === 'Advocaat' && v === '✓' ? 'Mag mee, op eigen kosten' : v;
 };
 
-export function parse(tsv: string): { prices: string[]; groups: Group[] } {
-  let prices: string[] = [];
+// Rekenregels van Michael zelf: wel in de tabel, nooit op de site (23-12-2026: geen kortingen, cadeaus of prijs per persoon).
+const INTERNAL = new Set(['waarde', 'catalogusprijs', 'kortingprice', 'kortingprijs', 'kortingsprijs', 'adviesprijs']);
+const info = (m: string) => { if (!warned.has(m)) { warned.add(m); console.info(`[sessies: ter info] ${m}`); } };
+const money = (x: string) => {
+  const v = x.replace(/^€\s*/, '');
+  if (!/^(\d+|\d{1,3}(\.\d{3})+)(,\d\d)?$/.test(v)) return '';
+  const [whole, cents] = v.replace(/\./g, '').split(',');
+  return `€ ${whole.replace(/\B(?=(\d{3})+$)/g, '.')}${cents && cents !== '00' ? `,${cents}` : ''}`;
+};
+
+export function parse(tsv: string): { names: string[]; prices: string[]; groups: Group[] } {
+  let names = ['Mediation Sessie', 'Mediation Traject', 'Spoed Mediation'];
+  let cols: number[] | undefined; // kolomposities uit de kopregel, als die er is
+  let skip = false;
+  const price: Record<string, string[]> = {};
   const groups: Group[] = [];
   const seen = new Set<string>();
   for (const line of tsv.replace(/^\uFEFF/, '').split(/\r?\n/)) {
     const c = line.split('\t').map((x) => x.trim());
     if (!c.some(Boolean)) continue;
-    if (c[0] === '' || /^\d+\.?$/.test(c[0])) c.shift(); // regelnummers tellen we zelf
+    // Kopregel: bepaalt namen en volgorde. Andere kolommen, zoals "Jouw notities", komen niet op de site.
+    if (c.some((x) => norm(x) === 'kenmerk')) {
+      cols = KEYS.map((k) => c.findIndex((x) => norm(x).includes(k)));
+      if (cols.some((x) => x < 0) || new Set(cols).size !== KEYS.length) throw new Error('sessies.tsv: de kopregel moet kolommen voor sessie, traject en spoed hebben');
+      names = cols.map((i) => c[i]);
+      const off = c.findIndex((x) => norm(x) === 'kenmerk');
+      cols = cols.map((x) => x - off);
+      continue;
+    }
+    const title = !!c[0] && !/^\d+([.,]\d+)?[.%]?$/.test(c[0]) && !c.slice(1).some(Boolean);
+    if (title) {
+      skip = INTERNAL.has(norm(c[0]));
+      if (skip) info(`Categorie "${c[0]}" is alleen voor intern gebruik en staat niet op de site.`);
+      else groups.push({ title: cleanLabel(c[0]), rows: [] });
+      continue;
+    }
+    if (c[0] === '' || /^\d+([.,]\d+)?[.%]?$/.test(c[0])) c.shift(); // regelnummers tellen we zelf
     const label = cleanLabel(c[0]);
-    const v = c.slice(1);
-    while (v.length && !v[v.length - 1]) v.pop();
-    if (!v.length) { groups.push({ title: label, rows: [] }); continue; }
+    const k = norm(label);
+    const v = cols ? cols.map((i) => c[i] ?? '') : c.slice(1);
+    if (!cols) while (v.length && !v[v.length - 1]) v.pop();
+    if (k === 'prijs' || k === 'websiteprijs') { price[k] = v.map(money); continue; }
+    // Rekenregels, en alles wat boven de eerste categorie staat.
+    if (skip || INTERNAL.has(k) || (!groups.length && cols)) { info(`Regel "${label || v.join(' / ')}" staat niet op de site.`); continue; }
     if (!label) throw new Error(`sessies.tsv: regel zonder naam: "${line}"`);
     if (v.length !== KEYS.length || v.some((x) => !x)) throw new Error(`sessies.tsv: "${label}" moet ${KEYS.length} gevulde kolommen hebben (sessie, traject, spoed)`);
-    if (norm(label) === 'prijs') { prices = v; continue; }
-    if (seen.has(norm(label))) throw new Error(`sessies.tsv: "${label}" staat er twee keer in`);
-    seen.add(norm(label));
+    if (seen.has(k)) throw new Error(`sessies.tsv: "${label}" staat er twee keer in`);
+    seen.add(k);
     if (!groups.length) throw new Error(`sessies.tsv: "${label}" staat niet onder een categorie`);
     groups[groups.length - 1].rows.push({ label, v: v.map((x) => cleanValue(label, x)) });
   }
-  if (prices.length !== KEYS.length || prices.some((x) => !/^€\s?\d[\d.]*(,\d\d)?$/.test(x))) throw new Error('sessies.tsv: de regel "Prijs" mist of bevat geen drie bedragen');
-  return { prices: prices.map((x) => x.replace(/^€\s*/, '€ ')), groups };
+  // "Website prijs" gaat voor op "Prijs".
+  const prices = price.websiteprijs ?? price.prijs ?? [];
+  if (prices.length !== KEYS.length || prices.some((x) => !x)) throw new Error('sessies.tsv: de regel "Website prijs" (of "Prijs") mist of bevat geen drie bedragen');
+  if (price.websiteprijs && price.prijs && price.websiteprijs.join() !== price.prijs.join()) info(`"Website prijs" (${prices.join(', ')}) wijkt af van "Prijs" (${price.prijs.join(', ')}). De site toont "Website prijs".`);
+  return { names, prices, groups };
 }
 
 // Engels: patronen voor cijfers en termijnen, plus een woordenlijst voor de rest.
@@ -114,7 +148,7 @@ export function sessions(lang: Lang) {
   const mins = (s: string) => s.replace(/\bmin\./, p('minuten', 'minutes'));
   const max = (s: string) => tr(lang, s).replace(/^Max\. /, p('maximaal ', 'up to '));
 
-  const names = [p('Mediation Sessie', 'Mediation Session'), p('Traject Mediation', 'Mediation Process'), p('Spoed Mediation', 'Urgent Mediation')];
+  const names = nl ? DATA.names : ['Mediation Session', 'Mediation Process', 'Urgent Mediation'];
 
   const talk = (i: number) => {
     const n = val('Aantal gesprekken', i), d = val('Duur per gesprek', i), b = val('Pauze', i);
