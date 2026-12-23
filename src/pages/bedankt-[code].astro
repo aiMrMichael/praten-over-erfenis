@@ -1,0 +1,6 @@
+---
+import View from '../views/Bedankt.astro';
+import { FOR_SALE } from '../data/downloads';
+export const getStaticPaths = () => FOR_SALE.map((product) => ({ params: { code: product.code }, props: { product } }));
+---
+<View lang="nl" product={Astro.props.product} />

@@ -1,0 +1,67 @@
+---
+// Productpagina van een downloadproduct. Inhoud en prijs komen uit src/data/downloads.ts.
+import Base from '../layouts/Base.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { euro, type Download } from '../data/downloads';
+import { SITE } from '../config/site';
+import { rootOf, pick, type Lang } from '../i18n/ui';
+interface Props { lang: Lang; product: Download }
+const { lang, product } = Astro.props;
+const R = rootOf(lang);
+const p = <T,>(nl: T, en: T) => pick(lang, nl, en);
+const t = product.text[lang];
+const sdk = `https://www.paypal.com/sdk/js?client-id=${SITE.paypalClientId}&components=hosted-buttons&disable-funding=venmo&currency=EUR`;
+const img = (n: number) => `${R}assets/img/downloads/${product.slug}-${n}-${lang}.webp`;
+---
+<Base lang={lang} page={`${product.slug}.html`} title={t.name} description={t.short}>
+<section class="page-head dl-head"><div class="wrap split">
+ <div><p class="kicker">{t.name}</p><h1>{t.title}</h1><p>{t.lead}</p><p class="ctas"><a class="btn" href="#bestellen">{p('Naar het product', 'Go to the product')}</a></p></div>
+ <img class="shot" src={img(1)} alt={t.alt[0]} width="1100" height="860">
+</div></section>
+<section class="sec"><div class="wrap split split-top">
+ <div><h2>{p('In vijf stappen van stapel naar overzicht', 'From pile to overview in five steps')}</h2><p class="intro">{p('Vul in wat je weet. Weet je iets nog niet? Dan laat je het leeg en ga je later verder.', 'Fill in what you know. Not sure yet? Leave it empty and carry on later.')}</p><img class="shot" src={img(2)} alt={t.alt[1]} width="1100" height="860" loading="lazy"></div>
+ <ol class="steps steps-line">{t.steps.map(([a, b]) => <li><h3>{a}</h3><p>{b}</p></li>)}</ol>
+</div></section>
+<section class="sec sec-alt"><div class="wrap split">
+ <img class="shot" src={img(3)} alt={t.alt[2]} width="1100" height="860" loading="lazy">
+ <div><h2>{p('Dit heb je straks', 'What you end up with')}</h2><dl class="dl-list">{t.result.map(([a, b]) => <div><dt>{a}</dt><dd>{b}</dd></div>)}</dl></div>
+</div></section>
+<section class="sec" id="bestellen"><div class="wrap split split-top">
+ <div class="dl-buy"><h2>{t.name}</h2><p class="prijs">{euro(product.price)}<small>{p('inclusief btw, eenmalig', 'including VAT, one-off')}</small></p>
+ {product.paypalButton ? (
+  <div data-paypal={product.paypalButton} data-sdk={sdk}>
+   <label class="dl-ok"><input type="checkbox"><span>{p('Ik wil het bestand meteen kunnen downloaden. Ik weet dat mijn herroepingsrecht (14 dagen bedenktijd) vervalt zodra ik het downloaden start.', 'I want to be able to download the file right away. I know that my right of withdrawal (14-day cooling-off period) ends as soon as I start downloading.')}</span></label>
+   <p class="dl-note">{p('Op je bestelling gelden de', 'Your order is subject to the')} <a href="voorwaarden.html">{p('algemene voorwaarden', 'terms and conditions')}</a>.</p>
+   <p class="dl-note" data-wacht>{p('Zet eerst het vinkje. Daarna verschijnen de betaalknoppen van PayPal.', 'Tick the box first. The PayPal payment buttons will then appear.')}</p>
+   <div data-betaal hidden><p><b>{p('Bestellen en betalen', 'Order and pay')}</b><br>{p(`Met de knoppen hieronder bestel je en betaal je ${euro(product.price)}.`, `With the buttons below you place your order and pay ${euro(product.price)}.`)}</p><div id={`paypal-container-${product.paypalButton}`}></div></div>
+   <p class="dl-note" data-mis hidden role="alert">{p('De betaalknoppen laden niet. Ververs de pagina, of mail me op', 'The payment buttons aren’t loading. Refresh the page, or email me at')} <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
+   <p class="dl-note">{p('Na je betaling kom je op de downloadpagina.', 'After payment you go to the download page.')}</p>
+  </div>
+ ) : (
+  <Fragment><button class="btn" disabled>{p('Binnenkort te bestellen', 'Available soon')}</button><p>{p('Nog even geduld. Heb je nu al hulp nodig?', 'Just a little longer. Need help now?')} <a href="contact.html#afspraak">{p('Plan een kennismaking', 'Book an introduction')}</a>.</p><p class="dl-note">{p('Let op: bij een download vervalt je herroepingsrecht zodra je het downloaden start.', 'Please note: for a download, your right of withdrawal ends as soon as you start downloading.')} <a href="voorwaarden.html#herroepen">{p('Lees de voorwaarden', 'Read the terms')}</a>.</p></Fragment>
+ )}</div>
+ <div><h2>{p('Goed om te weten', 'Good to know')}</h2>{t.know.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}</div>
+</div></section>
+<CtaBand lang={lang} root={R} fish="24_verbondenheid" text={p('Overzicht compleet, maar komen jullie er niet uit? Dan ga ik graag met jullie om tafel.', 'Overview complete, but still can’t work it out together? Then I’m happy to sit down with you.')} />
+{product.paypalButton && <script is:inline>
+// PayPal laadt pas na het vinkje: eerst het akkoord, en tot dat moment gaat er niets naar PayPal.
+(function () {
+  var box = document.querySelector('[data-paypal]'), id = box.dataset.paypal, vink = box.querySelector('input'), geladen = false;
+  function el(n) { return box.querySelector('[data-' + n + ']'); }
+  function mis() { geladen = false; el('mis').hidden = false; }
+  function toon() {
+    el('betaal').hidden = !vink.checked; el('wacht').hidden = vink.checked; el('mis').hidden = true;
+    if (!vink.checked || geladen) return;
+    geladen = true;
+    var s = document.createElement('script');
+    s.src = box.dataset.sdk; s.onerror = mis;
+    s.onload = function () {
+      try { Promise.resolve(paypal.HostedButtons({ hostedButtonId: id }).render('#paypal-container-' + id)).catch(mis); } catch (e) { mis(); }
+    };
+    document.head.appendChild(s);
+  }
+  vink.addEventListener('change', toon);
+  toon(); // de browser kan het vinkje onthouden na terugkeren
+})();
+</script>}
+</Base>

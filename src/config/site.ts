@@ -21,6 +21,8 @@ export const SITE = {
   phoneTel: '+31624770868',
   whatsapp: '31624770868',
   email: 'winwin@pratenovererfenis.nl',
+  // Openbare client-id van PayPal, hoort bij alle betaalknoppen van dit account.
+  paypalClientId: 'BAA1mvfFK0wYeEREKkbBxpUN69uRnzex4gLDgLKoy0DXfgi8NuEN1gZzM6yf1F3cxJOiVMXkxdgQocvA-c',
   bookingUrl: 'https://meetings.hubspot.com/hubspot37?embed=true', // HubSpot Meetings
   cmsUrl: 'https://praatovererfenis.nl', // bestaande WordPress = blogbron (REST API)
   socials: {

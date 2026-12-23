@@ -1,0 +1,36 @@
+---
+// Pagina na de betaling: eerst de bevestiging per e-mail (met het akkoord, art. 6:230v lid 7 BW), dan de downloadknop.
+// Bestaat alleen voor producten met een PayPal-knop en staat niet in zoekmachines.
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import { SITE } from '../config/site';
+import type { Download } from '../data/downloads';
+import { rootOf, pick, type Lang } from '../i18n/ui';
+interface Props { lang: Lang; product: Download }
+const { lang, product } = Astro.props;
+const p = <T,>(nl: T, en: T) => pick(lang, nl, en);
+const name = product.text[lang].name;
+---
+<Base lang={lang} page={`bedankt-${product.code}.html`} title={p('Je download', 'Your download')} description={name} noindex>
+<PageHead title={p('Dank je wel. Hier is je download.', 'Thank you. Here is your download.')} lead={p(`Je bestelde: ${name}.`, `You ordered: ${name}.`)} />
+<section class="sec"><div class="wrap narrow prose">
+<form class="form-box formulier" method="post" action={`${rootOf(lang)}formulier.php`}>
+<h2>{p('Eerst je bevestiging', 'First, your confirmation')}</h2>
+<input type="hidden" name="terug" value={`${lang === 'en' ? 'en/' : ''}bedankt-${product.code}.html`}><input type="hidden" name="product" value={product.slug}>
+<p class="hp" aria-hidden="true"><label>Website <input name="website" tabindex="-1" autocomplete="off"></label></p>
+<p><label for="email">{p('Waar mag ik je bevestiging heen mailen?', 'Where can I email your confirmation?')}</label><input id="email" name="email" type="email" required maxlength="200" autocomplete="email"></p>
+<label class="dl-ok"><input type="checkbox" name="akkoord" value="ja" required><span>{p('Ik wil het bestand nu downloaden. Ik weet dat mijn herroepingsrecht vervalt zodra ik het downloaden start.', 'I want to download the file now. I know that my right of withdrawal ends as soon as I start downloading.')}</span></label>
+<p><button class="btn">{p('Mail mijn bevestiging en ga verder', 'Email my confirmation and continue')}</button></p>
+<p class="dl-note">{p('Liever toch niet?', 'Changed your mind?')} <a href="herroepen.html">{p('Herroep je aankoop', 'Withdraw from your purchase')}</a>. {p('Dat kan zolang je nog niet downloadt.', 'You can do so as long as you haven’t started downloading.')}</p>
+</form>
+{(['klaar', 'fout'] as const).map((id) => <div class="melding" id={id} role="status"><h2>{p('Je download staat klaar', 'Your download is ready')}</h2><p>{id === 'klaar' ? p('Je bevestiging is onderweg naar je e-mail.', 'Your confirmation is on its way to your email.') : p('Je bevestiging mailen lukte niet. Downloaden kan gewoon. Stuur me even een mailtje, dan krijg je de bevestiging alsnog:', 'Emailing your confirmation didn’t work. You can still download. Drop me an email and I’ll send the confirmation:')} {id === 'fout' && <a href={`mailto:${SITE.email}`}>{SITE.email}</a>}</p><p><a class="btn" href={`${rootOf(lang)}bestand-${product.code}/${product.file}`} download={product.file}>{p('Download het bestand', 'Download the file')}</a></p></div>)}
+<h2>{p('Zo begin je', 'How to start')}</h2>
+<ol>
+<li>{p('Zet het bestand op een vaste plek op je computer, bijvoorbeeld in Documenten.', 'Put the file in a fixed place on your computer, for example in Documents.')}</li>
+<li>{p('Dubbelklik erop. Het opent in je browser.', 'Double-click it. It opens in your browser.')}</li>
+<li>{p('Kijk eerst even in het voorbeeld. Begin daarna met wat je weet.', 'Have a look at the example first. Then start with what you know.')}</li>
+<li>{p('Sla af en toe een werkbestand op. Dan raak je niets kwijt.', 'Save a work file now and then. That way you won’t lose anything.')}</li>
+</ol>
+<p>{p('Bewaar deze pagina als je het bestand later nog eens wilt downloaden. Lukt er iets niet? Mail me op', 'Keep this page if you want to download the file again later. Something not working? Email me at')} <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
+</div></section>
+</Base>

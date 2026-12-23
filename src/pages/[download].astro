@@ -1,0 +1,6 @@
+---
+import View from '../views/Download.astro';
+import { DOWNLOADS } from '../data/downloads';
+export const getStaticPaths = () => DOWNLOADS.map((product) => ({ params: { download: product.slug }, props: { product } }));
+---
+<View lang="nl" product={Astro.props.product} />
