@@ -32,14 +32,14 @@ src/
 │  ├─ sessies.ts         Maakt van die tabel de kaarten, verhalen, vergelijking en FAQ-prijzen
 │  ├─ mfn.ts             Links naar de officiële MfN-documenten
 │  └─ inspiratie.ts      Voorbeeldposts
-│  ├─ downloads.ts       Downloadproducten: tekst, prijs en betaallink
+│  ├─ downloads.ts       Downloadproducten: tekst, prijs en PayPal-knop
 ├─ components/           Eén component per blok
 │  ├─ Hero, ContactCtas, CtaBand, Fish, Ph, Sources
 │  ├─ Promise, GlaslLadder, WaveHome, WaveMediation, DeathsChart
 │  └─ Phases, MoodsTeaser, MoodsFull
 ├─ layouts/Base.astro    <head>, header, footer, WhatsApp-knop, site.js
 ├─ views/                Eén template per pagina, met een `lang`-prop
-│  └─ Home, Werkwijze, Mediation, Inspiratie, OverMichael, Contact, Klachten, Voorwaarden, Privacy, Artikel
+│  └─ Home, Werkwijze, Mediation, Inspiratie, OverMichael, Contact, Klachten, Voorwaarden, Herroepen, Privacy, Artikel
 └─ pages/                Dunne routes: index.astro → <Home lang="nl" />
    └─ en/                Idem voor Engels
 public/assets/           style.css, site.js, logo, favicon, fonts/, img/ (hero's), moods/ (visjes)
@@ -49,11 +49,12 @@ public/assets/           style.css, site.js, logo, favicon, fonts/, img/ (hero's
 
 ## Downloadproducten
 
-`downloads/` bevat de bron van elk betaald bestand, `src/data/downloads.ts` de tekst, prijs en betaallink.
+`downloads/` bevat de bron van elk betaald bestand, `src/data/downloads.ts` de tekst, prijs en PayPal-knop.
 
-- **Te koop zetten:** vul `payLink` in en laat de betaaldienst na betaling doorsturen naar `/bedankt-<code>.html` (Engels: `/en/bedankt-<code>.html`). Zonder `payLink` staat er "Binnenkort" en komt het bestand niet op de site.
+- **Te koop zetten:** maak in PayPal een betaalknop en zet de `hostedButtonId` bij `paypalButton`. Zet in PayPal, tab Confirmation, Auto-return aan met `https://pratenovererfenis.nl/bedankt-<code>.html`. De prijs in PayPal en in `downloads.ts` moet gelijk zijn. Zonder `paypalButton` staat er "Binnenkort" en komt het bestand niet op de site.
 - **Beveiliging:** het downloadadres is onraadbaar en staat niet in zoekmachines, maar wie de link heeft, kan hem doorsturen. Lekt hij uit, kies dan een nieuwe `code` en pas het doorstuuradres bij de betaaldienst aan.
-- **Herroepingsrecht:** de klant vinkt voor het betalen aan dat het vervalt zodra het downloaden start. Dat akkoord en de algemene voorwaarden moeten ook in de bevestigingsmail van de betaaldienst staan (art. 6:230v lid 7 BW). Voor de verkoop start is ook een herroepingsknop nodig, met automatische bevestiging per e-mail.
+- **Herroepingsrecht:** de klant geeft voor het betalen akkoord, en nog eens voor het downloaden. Dat laatste akkoord gaat met de voorwaarden mee in de bevestigingsmail (art. 6:230v lid 7 BW). De herroepingsknop is `herroepen.html`.
+- **E-mail:** beide formulieren gaan naar `formulier.php` (bron: `src/lib/formulier.php`). Dat werkt alleen op hosting met PHP. Test het na elke verandering van hosting.
 - **Algemene voorwaarden:** tekst en versiedatum staan in `src/data/voorwaarden.ts`.
 - **Los bestand maken:** `npm run download -- overzicht-nalatenschap.html` zet het complete bestand in `downloads/klaar/`. Logo en lettertypen zitten erin.
 - **Nieuw product:** bron in `downloads/`, blok in `downloads.ts`, drie schermbeelden per taal in `public/assets/img/downloads/`.

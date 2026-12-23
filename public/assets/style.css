@@ -271,6 +271,9 @@ summary{font-weight:600;cursor:pointer}details p{margin:.6em 0 0}
 .dl-buy+div details{border:1px solid var(--mint-line)}
 .dl-card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:40px;align-items:center;margin-top:28px}
 @media(max-width:900px){.dl-card{grid-template-columns:minmax(0,1fr);gap:24px}.dl-buy{padding:26px 22px}.page-head.dl-head{padding:44px 0 52px}}
+/* Formulieren: bevestiging en herroeping */
+.formulier label{display:block;font-weight:600}.formulier input:not([type=checkbox]),.formulier select{display:block;width:100%;margin-top:6px;padding:12px 14px;font:inherit;color:var(--ink);background:#fff;border:1px solid #7d8f98;border-radius:10px}.formulier .dl-ok{display:flex;font-weight:400}.formulier .hp{position:absolute;left:-9999px}
+.melding{display:none;background:var(--mint-soft);border-radius:var(--r);padding:26px 30px;margin-bottom:28px;scroll-margin-top:100px}.melding:target{display:block}.melding h2{margin-top:0}.melding:target~.formulier,.formulier:has(~.melding:target){display:none}#fout:target~.formulier[action]{display:block}
 /* Algemene voorwaarden */
 .terms ol{list-style:none;padding:0;margin:0;counter-reset:v}.terms ol>li{counter-increment:v;margin:0 0 36px;scroll-margin-top:100px}.terms ol h2{margin-top:0}.terms ol h2::before{content:counter(v) ". "}
 .form-model{display:block;line-height:2}.linkbtn{background:none;border:0;padding:0;font:inherit;color:var(--link);text-decoration:underline;cursor:pointer}

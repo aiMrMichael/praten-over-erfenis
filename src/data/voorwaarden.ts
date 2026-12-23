@@ -19,7 +19,7 @@ export const VOORWAARDEN: Record<Lang, Section[]> = {
     ] },
     { title: 'Prijs en betaling', items: [
       'Alle prijzen op de site zijn in euro en inclusief btw.',
-      'Een download betaal je bij je bestelling. Een mediation betaal je vooraf.',
+      'Een download betaal je bij je bestelling, via PayPal. Een mediation betaal je vooraf.',
       'Staat er een prijs die duidelijk niet kan kloppen? Dan neem ik contact met je op. Je zit dan niet aan de koop vast.',
     ] },
     { title: 'Downloads', items: [
@@ -32,7 +32,7 @@ export const VOORWAARDEN: Record<Lang, Section[]> = {
     { id: 'herroepen', title: 'Herroepingsrecht bij downloads', items: [
       'Koop je online, dan heb je normaal 14 dagen bedenktijd. In die tijd mag je de koop herroepen, zonder reden.',
       '<b>Bij een download vervalt je herroepingsrecht zodra je het downloaden start.</b> Voor je betaalt, vraag ik je daarom om twee dingen: dat je het bestand meteen wilt kunnen downloaden, en dat je weet dat je herroepingsrecht dan vervalt. Je akkoord staat ook in de bevestiging die je per e-mail krijgt.',
-      `Nog niet gedownload? Dan kun je tot 14 dagen na je bestelling herroepen. Mail me op ${mail} of gebruik het formulier onderaan. Je krijgt een bevestiging en binnen 14 dagen je geld terug, op dezelfde manier als je betaalde.`,
+      `Nog niet gedownload? Dan kun je tot 14 dagen na je bestelling herroepen. Dat doe je met de knop <a href="herroepen.html">Aankoop herroepen</a>, onderaan elke pagina. Mailen naar ${mail} of het formulier hieronder mag ook. Je krijgt een bevestiging en binnen 14 dagen je geld terug, op dezelfde manier als je betaalde.`,
     ] },
     { title: 'Werkt een download niet goed?', items: [
       'Een download moet doen wat je ervan mag verwachten. Werkt er iets niet, meld het dan zo snel mogelijk. Ik herstel het gratis, binnen een redelijke tijd.',
@@ -75,7 +75,7 @@ export const VOORWAARDEN: Record<Lang, Section[]> = {
     ] },
     { title: 'Price and payment', items: [
       'All prices on the site are in euros and include VAT.',
-      'You pay for a download when you order it. You pay for mediation in advance.',
+      'You pay for a download when you order it, through PayPal. You pay for mediation in advance.',
       'Is a price clearly a mistake? Then I will contact you. You are not bound to the purchase in that case.',
     ] },
     { title: 'Downloads', items: [
@@ -88,7 +88,7 @@ export const VOORWAARDEN: Record<Lang, Section[]> = {
     { id: 'herroepen', title: 'Right of withdrawal for downloads', items: [
       'When you buy online, you normally have a 14-day cooling-off period. During that time you may withdraw from the purchase without giving a reason.',
       '<b>For a download, your right of withdrawal ends as soon as you start downloading.</b> That is why I ask you to confirm two things before you pay: that you want to be able to download the file right away, and that you know your right of withdrawal then ends. Your consent is also included in the confirmation you get by email.',
-      `Not downloaded yet? Then you can withdraw up to 14 days after your order. Email me at ${mail} or use the form at the bottom. You will get a confirmation, and your money back within 14 days, the same way you paid.`,
+      `Not downloaded yet? Then you can withdraw up to 14 days after your order. Use the <a href="herroepen.html">Withdraw from a purchase</a> link at the bottom of every page. Emailing ${mail} or using the form below is fine too. You will get a confirmation, and your money back within 14 days, the same way you paid.`,
     ] },
     { title: 'Is a download not working properly?', items: [
       'A download must do what you can reasonably expect of it. If something doesn’t work, let me know as soon as you can. I will fix it free of charge, within a reasonable time.',

@@ -1,5 +1,5 @@
 // Downloadproducten. Eén blok per product; de productpagina, de webshop en de downloadpagina volgen hieruit.
-// Online zetten: vul `payLink` in. Zolang die leeg is, staat er "Binnenkort" en wordt het betaalde bestand niet gepubliceerd.
+// Online zetten: vul `paypalButton` in. Zolang die leeg is, staat er "Binnenkort" en wordt het betaalde bestand niet gepubliceerd.
 import type { Lang } from '../i18n/ui';
 
 type Text = {
@@ -10,7 +10,7 @@ export type Download = {
   slug: string;    // adres van de productpagina: /<slug>.html
   file: string;    // bron in downloads/, tegelijk de naam van het bestand dat de klant krijgt
   price: number;   // in euro, inclusief btw
-  payLink: string; // betaallink; laat de betaaldienst na betaling doorsturen naar /bedankt-<code>.html
+  paypalButton: string; // hostedButtonId uit PayPal; zet daar Auto-return naar /bedankt-<code>.html aan
   code: string;    // onraadbaar deel van het downloadadres. Lekt het uit, kies dan een nieuwe code
   text: Record<Lang, Text>;
 };
@@ -20,7 +20,7 @@ export const DOWNLOADS: Download[] = [
     slug: 'overzicht-nalatenschap',
     file: 'overzicht-nalatenschap.html',
     price: 147,
-    payLink: '',
+    paypalButton: 'SEZAF923WDW28',
     code: '4d7f48815dd4a9970714b03b',
     text: {
       nl: {
@@ -81,6 +81,6 @@ export const DOWNLOADS: Download[] = [
   },
 ];
 
-/** Alleen producten met een betaallink: daarvan bestaan de downloadpagina en het bestand. */
-export const FOR_SALE = DOWNLOADS.filter((d) => d.payLink);
+/** Alleen producten met een PayPal-knop: daarvan bestaan de downloadpagina en het bestand. */
+export const FOR_SALE = DOWNLOADS.filter((d) => d.paypalButton);
 export const euro = (n: number) => `€ ${n}`;

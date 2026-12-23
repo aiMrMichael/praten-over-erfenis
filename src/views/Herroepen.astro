@@ -1,0 +1,29 @@
+---
+// Herroepingsknop (art. 6:230oa BW): formulier met bevestigknop. formulier.php mailt de ontvangstbevestiging.
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import { DOWNLOADS } from '../data/downloads';
+import { SITE } from '../config/site';
+import { rootOf, pick, type Lang } from '../i18n/ui';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const p = <T,>(nl: T, en: T) => pick(lang, nl, en);
+const mail = SITE.email;
+---
+<Base lang={lang} page="herroepen.html" title={p('Aankoop herroepen', 'Withdraw from a purchase')} description={p('Herroep hier een download die je bij mij kocht.', 'Withdraw here from a download you bought from me.')}>
+<PageHead title={p('Toch bedacht?', 'Changed your mind?')} lead={p('Hier herroep je een download die je bij mij kocht. Dat kan tot 14 dagen na je bestelling, zolang je het downloaden nog niet hebt gestart.', 'This is where you withdraw from a download you bought from me. You can do so up to 14 days after your order, as long as you haven’t started downloading.')} />
+<section class="sec"><div class="wrap narrow prose">
+<div class="melding" id="klaar" role="status"><h2>{p('Je herroeping is binnen', 'Your withdrawal has been received')}</h2><p>{p('Je krijgt een bevestiging per e-mail, met de datum en tijd. Niets ontvangen? Kijk ook bij je ongewenste e-mail, of mail me op', 'You will get a confirmation by email, with the date and time. Nothing received? Check your spam folder too, or email me at')} <a href={`mailto:${mail}`}>{mail}</a>.</p></div>
+<div class="melding" id="fout" role="alert"><h2>{p('Dat ging niet goed', 'Something went wrong')}</h2><p>{p('Kijk of alles goed is ingevuld en probeer het opnieuw. Je kunt je herroeping ook mailen naar', 'Check that everything is filled in correctly and try again. You can also email your withdrawal to')} <a href={`mailto:${mail}`}>{mail}</a>. {p('Dat telt net zo goed.', 'That counts just the same.')}</p></div>
+<form class="form-box formulier" method="post" action={`${rootOf(lang)}formulier.php`}>
+<input type="hidden" name="terug" value={`${lang === 'en' ? 'en/' : ''}herroepen.html`}>
+<p class="hp" aria-hidden="true"><label>Website <input name="website" tabindex="-1" autocomplete="off"></label></p>
+<p><label for="product">{p('Wat wil je herroepen?', 'What do you want to withdraw from?')}</label><select id="product" name="product">{DOWNLOADS.map((d) => <option value={d.slug}>{d.text[lang].name}</option>)}</select></p>
+<p><label for="naam">{p('Je naam', 'Your name')}</label><input id="naam" name="naam" required maxlength="100" autocomplete="name"></p>
+<p><label for="email">{p('Je e-mailadres', 'Your email address')}</label><input id="email" name="email" type="email" required maxlength="200" autocomplete="email"></p>
+<p><label for="bestelnummer">{p('Transactiecode van PayPal (als je die hebt)', 'PayPal transaction ID (if you have it)')}</label><input id="bestelnummer" name="bestelnummer" maxlength="40"></p>
+<p><button class="btn">{p('Bevestig herroeping', 'Confirm withdrawal')}</button></p>
+</form>
+<p class="muted">{p('Een reden is niet nodig. Gaat het om mediation? Mail me dan op', 'No reason needed. Is it about mediation? Then email me at')} <a href={`mailto:${mail}`}>{mail}</a>. {p('Meer lees je in de', 'Read more in the')} <a href="voorwaarden.html#herroepen">{p('algemene voorwaarden', 'terms and conditions')}</a>.</p>
+</div></section>
+</Base>

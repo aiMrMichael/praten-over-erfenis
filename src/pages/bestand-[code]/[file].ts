@@ -1,4 +1,4 @@
-// Het betaalde bestand zelf. Wordt alleen gebouwd voor producten met een betaallink.
+// Het betaalde bestand zelf. Wordt alleen gebouwd voor producten met een PayPal-knop.
 import type { APIRoute } from 'astro';
 import { FOR_SALE } from '../../data/downloads';
 import { bouwDownload } from '../../lib/download-bouwen.mjs';
