@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Hero from '../components/Hero.astro';
 import WaveMediation from '../components/WaveMediation.astro';
+import Sessions from '../components/Sessions.astro';
 import CtaBand from '../components/CtaBand.astro';
 import Ph from '../components/Ph.astro';
 import { FAQ } from '../data/faq';
@@ -19,6 +20,7 @@ const p = <T,>(nl: T, en: T) => pick(lang, nl, en);
  <div class="card solid"><h3>{p('Goedkoper', 'Cheaper')}</h3><p>{p('Vaak goedkoper dan een rechtszaak. Dan blijft er meer over van de erfenis.', 'Often cheaper than going to court. So more of the inheritance stays where it belongs.')}</p></div>
  <div class="card solid"><h3>{p('Beter voor de familie', 'Better for the family')}</h3><p>{p('Jullie bepalen zelf de uitkomst, niet ik. Grotere kans dat je elkaar bij het kerstdiner nog aankijkt.', 'You decide the outcome yourselves, not me. A better chance you can still look each other in the eye at Christmas dinner.')}</p></div>
 </div></section>
+<Sessions lang={lang} />
 <WaveMediation lang={lang} />
 <section class="sec sec-alt"><div class="wrap narrow"><h2>{p('Veelgestelde vragen', 'Frequently asked questions')}</h2>{FAQ[lang].map((f) => <details><summary>{f.q}</summary><p>{f.a}{f.link && <Fragment> <a href={f.link[1]} target={f.link[1].startsWith('http') ? '_blank' : undefined} rel="noopener">{f.link[0]}</a></Fragment>}{f.ph && <Fragment> <Ph text={f.ph} /></Fragment>}</p></details>)}</div></section>
 <CtaBand lang={lang} root={R} fish="08_twijfel" text={p('Twijfel je nog? Logisch. Bel me even, het blijft onder ons. Praten over erfenis begint met één belletje.', 'Still in doubt? Makes sense. Give me a call, it stays between us. Talking about inheritance starts with one call.')} />

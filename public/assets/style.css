@@ -201,6 +201,37 @@ summary{font-weight:600;cursor:pointer}details p{margin:.6em 0 0}
 .kaart-bron{font-size:.85rem;color:var(--muted);margin:8px 0 0}
 .route{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin-top:32px}.route h3{margin-bottom:.4em}.route p{margin:0 0 14px}
 
+/* De drie sessies (Mediation) */
+.prods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:36px}
+.prod{display:grid;grid-template-rows:subgrid;grid-row:span 6;row-gap:0;border:1px solid var(--mint-line);border-radius:var(--r);padding:30px 28px;background:#fff}
+.prod h3{font-size:1.65rem;line-height:1.2;margin:0 0 20px}
+.prod dl{margin:0 0 24px}.prod dl div{border-top:1px solid var(--mint-line);padding:9px 0}
+.prod dt{color:var(--muted);font-size:1rem}.prod dd{margin:0;font-weight:600}
+.prod .btn{text-align:center;align-self:end}.lees{text-align:center;margin:14px 0 0}
+.prijs{font:700 2.1rem/1.1 var(--head);margin:0 0 18px}.prijs small{display:block;font:400 1rem/1.5 var(--body);color:var(--muted)}
+.mw{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:56px;align-items:start}
+.mk{position:sticky;top:116px}
+.mt{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 40px}.mt h3{margin-bottom:.3em}.mt p{margin:0}
+.alle{grid-template-columns:repeat(6,minmax(0,1fr));margin-bottom:0}.alle li{grid-column:span 2}.alle li:nth-child(n+4){grid-column:span 3}.alle p{color:var(--ink)}
+.verg{width:100%;border-collapse:separate;border-spacing:0;margin:34px 0 18px;font-size:1.05rem;line-height:1.4;table-layout:fixed;background:#fff}
+.verg th,.verg td{padding:12px 14px;border-bottom:1px solid var(--mint-line);text-align:center;vertical-align:middle}
+.verg th:first-child{text-align:left;width:34%}
+.verg tbody th{font-weight:600}.verg i{display:inline-block;width:2em;font-style:normal;font-weight:400;color:var(--muted)}
+.verg thead th{position:sticky;top:84px;z-index:2;background:var(--navy);color:#fff;font:700 1.15rem/1.25 var(--head);border:0}
+.verg thead small{display:block;font:400 1rem/1.4 var(--body);color:var(--mint)}
+.verg .grp th{background:var(--mint);font:700 1.15rem var(--head);padding:10px 14px;border:0}
+.ja{font-weight:700;color:var(--link);font-size:1.2em}
+@media(max-width:900px){.prods,.mw,.mt,.alle{grid-template-columns:minmax(0,1fr)}.mw,.mt{gap:26px}.alle{gap:28px}.prod,.prod .btn{display:block}.mk{position:static}.alle li,.alle li:nth-child(n+4){grid-column:auto}}
+@media(max-width:700px){
+  .verg,.verg tbody{display:block}
+  .verg thead{display:block;position:sticky;top:84px;z-index:2;background:var(--navy)}
+  .verg tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-bottom:1px solid var(--mint-line);padding:10px 0}.verg thead tr{border:0}
+  .verg th,.verg td{border:0;padding:3px 5px;font-size:1rem}
+  .verg tbody th:first-child{grid-column:1/-1;width:auto;padding-bottom:4px}
+  .verg thead th{position:static;font-size:1rem;background:none}.verg thead th:first-child{display:none}
+  .verg .grp{display:block;padding:0;border:0}.verg .grp th{display:block;padding:8px 10px}
+}
+
 /* HubSpot en blog */
 .form-box,.booking-ph,.booking-box{background:#fff;border-radius:var(--r);border:1px solid var(--mint-line)}
 .form-box,.booking-ph{padding:24px;min-height:200px}.booking-box{min-height:680px;padding:8px}.booking-box iframe{width:100%!important;border:0}
