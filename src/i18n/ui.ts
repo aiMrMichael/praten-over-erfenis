@@ -10,9 +10,10 @@ export const UI = {
       ['over-michael.html', 'Over Michael'], ['contact.html', 'Contact'],
     ],
     cta: 'Plan een kennismaking', wa: 'WhatsApp', call: 'Bel',
-    tagline: 'Praten over Erfenis · mediation bij erfenisconflicten',
-    footer: 'Voor iedereen die vastloopt rond een erfenis. Praten over erfenis werkt. Echt. Dus: zullen we?',
-    follow: 'Volg ons', rights: 'Alle rechten voorbehouden.',
+    tagline: 'Mediation in nalatenschap. Persoonlijk, snel en vertrouwelijk.',
+    field: ['Mediation in', 'nalatenschap'], promise: ['Persoonlijk, snel', 'en vertrouwelijk.'], // tabs in de hero, zoals op het bord
+    footer: 'Persoonlijk, snel en vertrouwelijk. Praten over erfenis werkt. Echt. Dus: zullen we?',
+    follow: 'Volg mij', rights: 'Alle rechten voorbehouden.',
   },
   en: {
     other: 'nl', otherLabel: 'NL',
@@ -20,10 +21,11 @@ export const UI = {
       ['werkwijze.html', 'Approach'], ['mediation.html', 'Mediation'], ['inspiratie.html', 'Inspiration'],
       ['over-michael.html', 'About Michael'], ['contact.html', 'Contact'],
     ],
-    cta: 'Book a session', wa: 'WhatsApp', call: 'Call',
-    tagline: 'Praten over Erfenis · mediation for inheritance conflicts',
-    footer: "For everyone who's stuck over an inheritance. Talking about inheritance works. Really. So: shall we?",
-    follow: 'Follow us', rights: 'All rights reserved.',
+    cta: 'Book an introduction', wa: 'WhatsApp', call: 'Call',
+    tagline: 'Inheritance mediation. Personal, swift and confidential.',
+    field: ['Inheritance', 'mediation'], promise: ['Personal, swift', 'and confidential.'],
+    footer: "Personal, swift and confidential. Talking about inheritance works. Really. So: shall we?",
+    follow: 'Follow me', rights: 'All rights reserved.',
   },
 } as const satisfies Record<Lang, unknown>;
 

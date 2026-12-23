@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Hero from '../components/Hero.astro';
+import Promise from '../components/Promise.astro';
 import ContactCtas from '../components/ContactCtas.astro';
 import GlaslLadder from '../components/GlaslLadder.astro';
 import WaveHome from '../components/WaveHome.astro';
@@ -14,18 +15,19 @@ const t = UI[lang]; const R = rootOf(lang);
 const p = <T,>(nl: T, en: T) => pick(lang, nl, en);
 ---
 <Base lang={lang} page="index.html" title={p('Mediation bij erfenisconflicten', 'Mediation for inheritance conflicts')} description={t.tagline}>
-<Hero cls="hero-home" kicker={t.tagline}
+<Hero lang={lang} photo="home"
   title={p('Goed dat je hier bent.<br>Ruzie over erfenis?', 'Good that you’re here.<br>Fighting over an inheritance?')}
-  lead={p("Je bent niet de enige. Een nalatenschap brengt geld, spullen en oude gevoelens op tafel. Ik help jullie om weer met elkaar te <em class='pe'>praten over erfenis</em>. Zonder rechter. Met respect. Zodat jij verder kunt, en jullie familie blijven.",
-          "You're not alone. An estate puts money, belongings and old feelings on the table. I help you <em class='pe'>talk about the inheritance</em> together again. No judge. With respect. So you can move on, and still be family.")}><ContactCtas lang={lang} /></Hero>
+  lead={p("Je bent niet de enige. Ik help jullie om weer met elkaar te <em class='pe'>praten over erfenis</em>. Zonder rechter. Zonder eindeloos gedoe. En wat je mij vertelt, hangt niet aan de grote klok.",
+          "You're not alone. I help you <em class='pe'>talk about the inheritance</em> together again. No judge. No endless hassle. And what you tell me doesn't get shouted from the rooftops.")}><ContactCtas lang={lang} /></Hero>
+<Promise lang={lang} />
 <GlaslLadder lang={lang} root={R} />
 <WaveHome lang={lang} root={R} />
 <MoodsTeaser lang={lang} root={R} />
 <section class="sec sec-alt"><div class="wrap cards3">
- <div class="card"><h3>{p('Informatie', 'Information')}</h3><p>{p('Wat is mediation eigenlijk? Wat kost het? En werkt het ook bij jullie? Ik leg het je uit.', "What is mediation, really? What does it cost? And will it work for you? I'll explain.")}</p><a class="link" href="mediation.html">{p('Over mediation →', 'About mediation →')}</a></div>
+ <div class="card"><h3>{p('Informatie', 'Information')}</h3><p>{p('Wat is mediation? Hoe snel gaat het? En blijft het onder ons? Je leest het in een paar minuten.', "What is mediation? How quickly does it go? And does it stay between us? A few minutes and you know.")}</p><a class="link" href="mediation.html">{p('Over mediation →', 'About mediation →')}</a></div>
  <div class="card"><h3>{p('Inspiratie & producten', 'Inspiration & products')}</h3><p>{p('Verhalen, tips en handige tools. Om zelf alvast dat eerste gesprek te beginnen.', 'Stories, tips and handy tools. To start that first conversation yourself.')}</p><a class="link" href="inspiratie.html">{p('Naar inspiratie →', 'To inspiration →')}</a></div>
- <div class="card"><h3>{p('Plan een sessie', 'Book a session')}</h3><p>{p('Even kennismaken? Kies een moment dat jou uitkomt. Vrijblijvend, natuurlijk.', 'Want to get acquainted? Pick a time that suits you. No strings attached.')}</p><a class="link" href="contact.html#afspraak">{p('Afspraak maken →', 'Make an appointment →')}</a></div>
+ <div class="card"><h3>{p('Plan een kennismaking', 'Book an introduction')}</h3><p>{p('Kies zelf een moment in mijn agenda. Zo geregeld. En vrijblijvend, natuurlijk.', 'Pick a time in my calendar. Done in a moment. No strings attached, of course.')}</p><a class="link" href="contact.html#afspraak">{p('Afspraak maken →', 'Make an appointment →')}</a></div>
 </div></section>
-<section class="sec"><div class="wrap split"><div class="photo-ph" role="img" aria-label={p('Foto van Michael (volgt)', 'Photo of Michael (coming)')}><Ph text="Foto Michael" /></div><div><p class="kicker">{p('Hoi, ik ben Michael', "Hi, I'm Michael")}</p><h2>Michael van Emde Boas</h2><p>{p('Ik help families en erfgenamen die vastlopen rond een nalatenschap. Ik kies geen kant. Ik luister. En ik kijk naar wat er écht speelt, onder de ruzie.', "I help families and heirs who get stuck over an estate. I don't take sides. I listen. And I look at what's really going on, beneath the fight.")} <Ph text="Tekst volgt" /></p><a class="link" href="over-michael.html">{p('Leer me kennen →', 'Get to know me →')}</a></div></div></section>
-<CtaBand lang={lang} root={R} fish="23_hoop" text={p('Zullen we praten over erfenis? De eerste stap is vaak de moeilijkste. Ik loop graag met je mee.', "Shall we talk about the inheritance? The first step is often the hardest. I'm happy to walk alongside you.")} />
+<section class="sec"><div class="wrap split"><div class="photo-ph" role="img" aria-label={p('Foto van Michael (volgt)', 'Photo of Michael (coming)')}><Ph text="Foto Michael" /></div><div><p class="eyebrow">{p('Ik ben Michael', "I'm Michael")}</p><h2>Michael van Emde Boas</h2><p>{p('Loopt het vast rond een nalatenschap? Dan zit je met mij aan tafel. Ik luister. Ik kies geen kant. En ik kijk naar wat er écht speelt, onder de ruzie.', "Stuck over an estate? Then it's me you'll sit down with. I listen. I don't take sides. And I look at what's really going on, beneath the fight.")} <Ph text="Tekst volgt" /></p><a class="link" href="over-michael.html">{p('Leer me kennen →', 'Get to know me →')}</a></div></div></section>
+<CtaBand lang={lang} root={R} fish="23_hoop" text={p('Zullen we praten over erfenis? Eén appje en we zijn begonnen.', "Shall we talk about the inheritance? One message and we've started.")} />
 </Base>

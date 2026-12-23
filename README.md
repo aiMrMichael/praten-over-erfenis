@@ -1,6 +1,8 @@
 # Praten over Erfenis – website v2 (Astro)
 
-Statische site in Astro. NL in de root, EN in `/en/`. Dezelfde URL's en dezelfde HTML als v1 (de Python-generator).
+Statische site in Astro. NL in de root, EN in `/en/`. Dezelfde URL's als v1 (de Python-generator).
+
+**Huisstijl:** volgt het sponsorbord. Nachtblauw `#112D44`, mint `#A5DFB7`, wit; koppen in Titillium Web, tekst in Barlow (zelf gehost). De zes conflictkleuren zijn alleen voor de fasen en de escalatieladder. **Toon:** persoonlijk, snel en vertrouwelijk. Korte zinnen, je/jij, Michael spreekt als "ik". Geen harde beloftes over termijnen.
 
 ## Starten
 
@@ -19,6 +21,7 @@ src/
 ├─ config/site.ts        Contactgegevens, HubSpot, WordPress-URL, socials
 ├─ i18n/ui.ts            Menu, knoppen en footer per taal + helpers (pick, rootOf)
 ├─ data/                 Alle content, NL en EN naast elkaar
+│  ├─ promise.ts         De belofte: persoonlijk, snel, vertrouwelijk
 │  ├─ glasl.ts           Escalatieladder (9 treden, 3 zones, bronnen)
 │  ├─ wave.ts            Erfenisgolf: bronnen, cijfertegels, overlijdens, "Waarom nu"
 │  ├─ moods.ts           Bluefish Moods (24 emoties, 6 categorieën)
@@ -28,14 +31,14 @@ src/
 │  └─ inspiratie.ts      Voorbeeldposts en -producten
 ├─ components/           Eén component per blok
 │  ├─ Hero, ContactCtas, CtaBand, Fish, Ph, Sources
-│  ├─ GlaslLadder, WaveHome, WaveMediation, DeathsChart
+│  ├─ Promise, GlaslLadder, WaveHome, WaveMediation, DeathsChart
 │  └─ Phases, MoodsTeaser, MoodsFull
 ├─ layouts/Base.astro    <head>, header, footer, WhatsApp-knop, site.js
 ├─ views/                Eén template per pagina, met een `lang`-prop
 │  └─ Home, Werkwijze, Mediation, Inspiratie, OverMichael, Contact, Artikel
 └─ pages/                Dunne routes: index.astro → <Home lang="nl" />
    └─ en/                Idem voor Engels
-public/assets/           style.css, site.js, favicon, img/ (hero's), moods/ (visjes)
+public/assets/           style.css, site.js, logo, favicon, fonts/, img/ (hero's), moods/ (visjes)
 ```
 
 **Tekst aanpassen?** Kijk eerst in `src/data/`. Teksten die maar op één plek staan, staan in de view van die pagina. **Nieuwe pagina?** Maak een view in `src/views/` en twee routes in `src/pages/` en `src/pages/en/`. Zet de link in het menu in `src/i18n/ui.ts`.
