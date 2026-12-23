@@ -28,6 +28,8 @@ src/
 │  ├─ phases.ts          De zes kleuren van een conflict
 │  ├─ werkwijze.ts       Stappen van het traject
 │  ├─ faq.ts             Veelgestelde vragen
+│  ├─ sessies.tsv        De tabel met de drie sessies: enige bron voor prijzen en kenmerken
+│  ├─ sessies.ts         Maakt van die tabel de kaarten, verhalen, vergelijking en FAQ-prijzen
 │  ├─ mfn.ts             Links naar de officiële MfN-documenten
 │  └─ inspiratie.ts      Voorbeeldposts en -producten
 ├─ components/           Eén component per blok
@@ -43,6 +45,16 @@ public/assets/           style.css, site.js, logo, favicon, fonts/, img/ (hero's
 ```
 
 **Tekst aanpassen?** Kijk eerst in `src/data/`. Teksten die maar op één plek staan, staan in de view van die pagina. **Nieuwe pagina?** Maak een view in `src/views/` en twee routes in `src/pages/` en `src/pages/en/`. Zet de link in het menu in `src/i18n/ui.ts`.
+
+## Nieuwe sessietabel
+
+Vervang de inhoud van `src/data/sessies.tsv` door de nieuwe tabel, rechtstreeks geplakt uit Excel of Numbers (met of zonder kopregel; zonder kopregel is de volgorde sessie, traject, spoed) en draai `npm run build`. Prijzen, kaarten, verhalen, vergelijking en de FAQ over kosten passen zich aan, in NL en EN. Regelnummers worden opnieuw geteld.
+
+- **Prijs:** de site toont de regel "Prijs" (of "Website prijs"). Staan ze er allebei in met andere bedragen, dan stopt de build.
+- **Niet op de site:** catalogusprijs, kortingsprijs, de categorie "Waarde" en de kolom met notities. De build noemt ze onder `[sessies: ter info]`.
+- **De build stopt** als er een prijs of kolom mist, of een regel dubbel staat.
+- **De build meldt `[sessies]`** als een geschreven zin niet meer bij de tabel past, een nieuwe regel nog geen verhaal heeft of een Engelse vertaling ontbreekt. De pagina toont dan de tabelwaarde zelf. Werk die meldingen weg voor de tabel live gaat.
+- Zonder MfN-inschrijving (zie hieronder) blijven regels over MfN vanzelf weg.
 
 ## MfN-regels
 
