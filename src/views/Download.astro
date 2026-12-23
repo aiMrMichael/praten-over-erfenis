@@ -28,12 +28,13 @@ const img = (n: number) => `${R}assets/img/downloads/${product.slug}-${n}-${lang
  <div class="dl-buy"><h2>{t.name}</h2><p class="prijs">{euro(product.price)}<small>{p('inclusief btw, eenmalig', 'including VAT, one-off')}</small></p>
  {product.payLink ? (
   <form data-pay={product.payLink}>
-   <label class="dl-ok"><input type="checkbox" required><span>{p('Ik wil het bestand meteen kunnen downloaden. Ik weet dat mijn bedenktijd van 14 dagen vervalt zodra ik dat doe.', 'I want to be able to download the file right away. I know that my 14-day cooling-off period ends as soon as I do.')}</span></label>
+   <label class="dl-ok"><input type="checkbox" required><span>{p('Ik wil het bestand meteen kunnen downloaden. Ik weet dat mijn herroepingsrecht (14 dagen bedenktijd) vervalt zodra ik het downloaden start.', 'I want to be able to download the file right away. I know that my right of withdrawal (14-day cooling-off period) ends as soon as I start downloading.')}</span></label>
+   <p class="dl-note">{p('Op je bestelling gelden de', 'Your order is subject to the')} <a href="voorwaarden.html">{p('algemene voorwaarden', 'terms and conditions')}</a>.</p>
    <button class="btn">{p('Bestel en betaal', 'Order and pay')}</button>
    <p>{p('Na je betaling kun je het bestand direct downloaden.', 'You can download the file straight after payment.')}</p>
   </form>
  ) : (
-  <Fragment><button class="btn" disabled>{p('Binnenkort te bestellen', 'Available soon')}</button><p>{p('Nog even geduld. Heb je nu al hulp nodig?', 'Just a little longer. Need help now?')} <a href="contact.html#afspraak">{p('Plan een kennismaking', 'Book an introduction')}</a>.</p></Fragment>
+  <Fragment><button class="btn" disabled>{p('Binnenkort te bestellen', 'Available soon')}</button><p>{p('Nog even geduld. Heb je nu al hulp nodig?', 'Just a little longer. Need help now?')} <a href="contact.html#afspraak">{p('Plan een kennismaking', 'Book an introduction')}</a>.</p><p class="dl-note">{p('Let op: bij een download vervalt je herroepingsrecht zodra je het downloaden start.', 'Please note: for a download, your right of withdrawal ends as soon as you start downloading.')} <a href="voorwaarden.html#herroepen">{p('Lees de voorwaarden', 'Read the terms')}</a>.</p></Fragment>
  )}</div>
  <div><h2>{p('Goed om te weten', 'Good to know')}</h2>{t.know.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}</div>
 </div></section>

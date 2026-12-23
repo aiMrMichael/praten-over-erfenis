@@ -39,7 +39,7 @@ src/
 │  └─ Phases, MoodsTeaser, MoodsFull
 ├─ layouts/Base.astro    <head>, header, footer, WhatsApp-knop, site.js
 ├─ views/                Eén template per pagina, met een `lang`-prop
-│  └─ Home, Werkwijze, Mediation, Inspiratie, OverMichael, Contact, Klachten, Privacy, Artikel
+│  └─ Home, Werkwijze, Mediation, Inspiratie, OverMichael, Contact, Klachten, Voorwaarden, Privacy, Artikel
 └─ pages/                Dunne routes: index.astro → <Home lang="nl" />
    └─ en/                Idem voor Engels
 public/assets/           style.css, site.js, logo, favicon, fonts/, img/ (hero's), moods/ (visjes)
@@ -53,6 +53,8 @@ public/assets/           style.css, site.js, logo, favicon, fonts/, img/ (hero's
 
 - **Te koop zetten:** vul `payLink` in en laat de betaaldienst na betaling doorsturen naar `/bedankt-<code>.html` (Engels: `/en/bedankt-<code>.html`). Zonder `payLink` staat er "Binnenkort" en komt het bestand niet op de site.
 - **Beveiliging:** het downloadadres is onraadbaar en staat niet in zoekmachines, maar wie de link heeft, kan hem doorsturen. Lekt hij uit, kies dan een nieuwe `code` en pas het doorstuuradres bij de betaaldienst aan.
+- **Herroepingsrecht:** de klant vinkt voor het betalen aan dat het vervalt zodra het downloaden start. Dat akkoord en de algemene voorwaarden moeten ook in de bevestigingsmail van de betaaldienst staan (art. 6:230v lid 7 BW). Voor de verkoop start is ook een herroepingsknop nodig, met automatische bevestiging per e-mail.
+- **Algemene voorwaarden:** tekst en versiedatum staan in `src/data/voorwaarden.ts`.
 - **Los bestand maken:** `npm run download -- overzicht-nalatenschap.html` zet het complete bestand in `downloads/klaar/`. Logo en lettertypen zitten erin.
 - **Nieuw product:** bron in `downloads/`, blok in `downloads.ts`, drie schermbeelden per taal in `public/assets/img/downloads/`.
 - **Elk jaar:** nieuwe tarieven voor de erfbelasting bij `TARIEF_JAREN` in `downloads/overzicht-nalatenschap.html`.

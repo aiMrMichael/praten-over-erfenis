@@ -271,3 +271,8 @@ summary{font-weight:600;cursor:pointer}details p{margin:.6em 0 0}
 .dl-buy+div details{border:1px solid var(--mint-line)}
 .dl-card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:40px;align-items:center;margin-top:28px}
 @media(max-width:900px){.dl-card{grid-template-columns:minmax(0,1fr);gap:24px}.dl-buy{padding:26px 22px}.page-head.dl-head{padding:44px 0 52px}}
+/* Algemene voorwaarden */
+.terms ol{list-style:none;padding:0;margin:0;counter-reset:v}.terms ol>li{counter-increment:v;margin:0 0 36px;scroll-margin-top:100px}.terms ol h2{margin-top:0}.terms ol h2::before{content:counter(v) ". "}
+.form-model{display:block;line-height:2}.linkbtn{background:none;border:0;padding:0;font:inherit;color:var(--link);text-decoration:underline;cursor:pointer}
+.dl-note{font-size:1rem}.dl-buy .dl-note+.btn{margin-top:18px}
+@media print{.site-header,.site-footer,.wa-float,.linkbtn{display:none}.page-head{background:none!important;color:#000;padding:0}.page-head h1,.page-head p{color:#000}.sec{padding:12px 0}.terms h2{break-after:avoid}}
