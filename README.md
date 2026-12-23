@@ -28,6 +28,7 @@ src/
 │  ├─ phases.ts          De zes kleuren van een conflict
 │  ├─ werkwijze.ts       Stappen van het traject
 │  ├─ faq.ts             Veelgestelde vragen
+│  ├─ mfn.ts             Links naar de officiële MfN-documenten
 │  └─ inspiratie.ts      Voorbeeldposts en -producten
 ├─ components/           Eén component per blok
 │  ├─ Hero, ContactCtas, CtaBand, Fish, Ph, Sources
@@ -35,13 +36,25 @@ src/
 │  └─ Phases, MoodsTeaser, MoodsFull
 ├─ layouts/Base.astro    <head>, header, footer, WhatsApp-knop, site.js
 ├─ views/                Eén template per pagina, met een `lang`-prop
-│  └─ Home, Werkwijze, Mediation, Inspiratie, OverMichael, Contact, Artikel
+│  └─ Home, Werkwijze, Mediation, Inspiratie, OverMichael, Contact, Klachten, Privacy, Artikel
 └─ pages/                Dunne routes: index.astro → <Home lang="nl" />
    └─ en/                Idem voor Engels
 public/assets/           style.css, site.js, logo, favicon, fonts/, img/ (hero's), moods/ (visjes)
 ```
 
 **Tekst aanpassen?** Kijk eerst in `src/data/`. Teksten die maar op één plek staan, staan in de view van die pagina. **Nieuwe pagina?** Maak een view in `src/views/` en twee routes in `src/pages/` en `src/pages/en/`. Zet de link in het menu in `src/i18n/ui.ts`.
+
+## MfN-regels
+
+Het merk en logo "MfN-registermediator" hoort bij Michael als persoon, niet bij de site of de bv (Reglement certificeringsmerk MfN 2023, art. 3). Gebruik daarom altijd `MfnMark.astro` en zet het nooit naast het sitelogo. 
+
+**Eén schakelaar:** `SITE.mfn` in `src/config/site.ts`. Met `registered: false` staat er nergens op de site iets over MfN: geen merk, titel, reglement of MfN-klachtenregeling. Zet hem pas op `true`, met het registernummer, als MfN de inschrijving heeft bevestigd. Het examen alleen is niet genoeg. Vervalt of schorst de inschrijving, dan gaat hij direct terug op `false`.
+
+Bedrijfsgegevens staan in `src/config/site.ts`.
+
+## Routekaart
+
+De kaart op Contact bestaat uit twee vaste SVG's in `src/assets/kaart/` (breed en smal), getekend uit Overture Maps (release 2026-12-16, met data van OpenStreetMap, ODbL). De bronvermelding onder de kaart moet blijven staan. Bij een verhuizing moeten beide SVG's opnieuw getekend worden.
 
 ## Blog en formulier
 

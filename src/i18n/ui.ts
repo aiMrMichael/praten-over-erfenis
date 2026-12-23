@@ -9,11 +9,12 @@ export const UI = {
       ['werkwijze.html', 'Werkwijze'], ['mediation.html', 'Mediation'], ['inspiratie.html', 'Inspiratie'],
       ['over-michael.html', 'Over Michael'], ['contact.html', 'Contact'],
     ],
-    cta: 'Plan een kennismaking', wa: 'WhatsApp', call: 'Bel',
+    cta: 'Plan kennismaking', wa: 'WhatsApp', call: 'Bel',
     tagline: 'Mediation in nalatenschap. Persoonlijk, snel en vertrouwelijk.',
     field: ['Mediation in', 'nalatenschap'], promise: ['Persoonlijk, snel', 'en vertrouwelijk.'], // tabs in de hero, zoals op het bord
     footer: 'Persoonlijk, snel en vertrouwelijk. Praten over erfenis werkt. Echt. Dus: zullen we?',
     follow: 'Volg mij', rights: 'Alle rechten voorbehouden.',
+    vat: 'Btw', legal: [['klachten.html', 'Klachtenregeling'], ['privacy.html', 'Privacy']],
   },
   en: {
     other: 'nl', otherLabel: 'NL',
@@ -26,6 +27,7 @@ export const UI = {
     field: ['Inheritance', 'mediation'], promise: ['Personal, swift', 'and confidential.'],
     footer: "Personal, swift and confidential. Talking about inheritance works. Really. So: shall we?",
     follow: 'Follow me', rights: 'All rights reserved.',
+    vat: 'VAT', legal: [['klachten.html', 'Complaints'], ['privacy.html', 'Privacy']],
   },
 } as const satisfies Record<Lang, unknown>;
 

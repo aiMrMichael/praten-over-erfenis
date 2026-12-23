@@ -7,6 +7,8 @@ import GlaslLadder from '../components/GlaslLadder.astro';
 import WaveHome from '../components/WaveHome.astro';
 import MoodsTeaser from '../components/MoodsTeaser.astro';
 import CtaBand from '../components/CtaBand.astro';
+import Portrait from '../components/Portrait.astro';
+import MfnMark from '../components/MfnMark.astro';
 import Ph from '../components/Ph.astro';
 import { UI, rootOf, pick, type Lang } from '../i18n/ui';
 interface Props { lang: Lang }
@@ -26,8 +28,8 @@ const p = <T,>(nl: T, en: T) => pick(lang, nl, en);
 <section class="sec sec-alt"><div class="wrap cards3">
  <div class="card"><h3>{p('Informatie', 'Information')}</h3><p>{p('Wat is mediation? Hoe snel gaat het? En blijft het onder ons? Je leest het in een paar minuten.', "What is mediation? How quickly does it go? And does it stay between us? A few minutes and you know.")}</p><a class="link" href="mediation.html">{p('Over mediation →', 'About mediation →')}</a></div>
  <div class="card"><h3>{p('Inspiratie & producten', 'Inspiration & products')}</h3><p>{p('Verhalen, tips en handige tools. Om zelf alvast dat eerste gesprek te beginnen.', 'Stories, tips and handy tools. To start that first conversation yourself.')}</p><a class="link" href="inspiratie.html">{p('Naar inspiratie →', 'To inspiration →')}</a></div>
- <div class="card"><h3>{p('Plan een kennismaking', 'Book an introduction')}</h3><p>{p('Kies zelf een moment in mijn agenda. Zo geregeld. En vrijblijvend, natuurlijk.', 'Pick a time in my calendar. Done in a moment. No strings attached, of course.')}</p><a class="link" href="contact.html#afspraak">{p('Afspraak maken →', 'Make an appointment →')}</a></div>
+ <div class="card"><h3>{p('Plan kennismaking', 'Book an introduction')}</h3><p>{p('Kies zelf een moment in mijn agenda. Zo geregeld. En vrijblijvend, natuurlijk.', 'Pick a time in my calendar. Done in a moment. No strings attached, of course.')}</p><a class="link" href="contact.html#afspraak">{p('Afspraak maken →', 'Make an appointment →')}</a></div>
 </div></section>
-<section class="sec"><div class="wrap split"><div class="photo-ph" role="img" aria-label={p('Foto van Michael (volgt)', 'Photo of Michael (coming)')}><Ph text="Foto Michael" /></div><div><p class="eyebrow">{p('Ik ben Michael', "I'm Michael")}</p><h2>Michael van Emde Boas</h2><p>{p('Loopt het vast rond een nalatenschap? Dan zit je met mij aan tafel. Ik luister. Ik kies geen kant. En ik kijk naar wat er écht speelt, onder de ruzie.', "Stuck over an estate? Then it's me you'll sit down with. I listen. I don't take sides. And I look at what's really going on, beneath the fight.")} <Ph text="Tekst volgt" /></p><a class="link" href="over-michael.html">{p('Leer me kennen →', 'Get to know me →')}</a></div></div></section>
+<section class="sec"><div class="wrap split"><Portrait lang={lang} root={R} /><div><p class="eyebrow">{p('Ik ben Michael', "I'm Michael")}</p><h2>Michael van Emde Boas</h2><p>{p('Loopt het vast rond een nalatenschap? Dan zit je met mij aan tafel. Ik luister. Ik kies geen kant. En ik kijk naar wat er écht speelt, onder de ruzie.', "Stuck over an estate? Then it's me you'll sit down with. I listen. I don't take sides. And I look at what's really going on, beneath the fight.")} <Ph text="Tekst volgt" /></p><a class="link" href="over-michael.html">{p('Leer me kennen →', 'Get to know me →')}</a><MfnMark lang={lang} root={R} /></div></div></section>
 <CtaBand lang={lang} root={R} fish="23_hoop" text={p('Zullen we praten over erfenis? Eén appje en we zijn begonnen.', "Shall we talk about the inheritance? One message and we've started.")} />
 </Base>
