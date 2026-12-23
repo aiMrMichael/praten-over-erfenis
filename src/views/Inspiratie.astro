@@ -5,7 +5,8 @@ import Hero from '../components/Hero.astro';
 import MoodsFull from '../components/MoodsFull.astro';
 import Fish from '../components/Fish.astro';
 import Ph from '../components/Ph.astro';
-import { SAMPLE_POSTS, POST_STYLE, PRODUCTS, PRODUCT_STYLE } from '../data/inspiratie';
+import { SAMPLE_POSTS, POST_STYLE } from '../data/inspiratie';
+import { DOWNLOADS, euro } from '../data/downloads';
 import { rootOf, pick, type Lang } from '../i18n/ui';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -17,5 +18,5 @@ const p = <T,>(nl: T, en: T) => pick(lang, nl, en);
   lead={p("<em class='pe'>Praten over erfenis</em>? Hier vind je het zetje. Lees een verhaal. Pak een tip mee. En begin vanavond nog, gewoon thuis aan de keukentafel.", "<em class='pe'>Talking about inheritance</em>? Here's your nudge. Read a story. Take a tip with you. And start tonight, just at home at the kitchen table.")} />
 <section class="sec" id="blog"><div class="wrap"><h2>Blog</h2><div class="cards3" id="wp-posts">{SAMPLE_POSTS[lang].map(([a, b], i) => <article class="card post"><div class={`thumb ph-${POST_STYLE[i][0]} thumb-fish`}><Fish root={R} name={POST_STYLE[i][1]} size={110} /></div><h3>{a}</h3><p>{b}</p><Ph text={p('Voorbeeldartikel', 'Sample article')} /></article>)}</div></div></section>
 <MoodsFull lang={lang} root={R} />
-<section class="sec sec-alt" id="webshop"><div class="wrap"><h2>{p('Webshop', 'Shop')}</h2><p class="intro">{p('Producten en sessies, binnenkort direct online te bestellen.', 'Products and sessions, soon available to order online.')} <Ph text={p('Voorbeeldproducten', 'Sample products')} /></p><div class="cards3">{PRODUCTS[lang].map(([a, b, price], i) => <article class="card product"><div class={`thumb ph-${PRODUCT_STYLE[i][0]} thumb-fish`}><Fish root={R} name={PRODUCT_STYLE[i][1]} size={110} /></div><h3>{a}</h3><p>{b}</p><p class="price">{price}</p><button class="btn btn-sm" disabled>{p('Binnenkort', 'Coming soon')}</button></article>)}</div></div></section>
+<section class="sec sec-alt" id="webshop"><div class="wrap"><h2>{p('Webshop', 'Shop')}</h2><p class="intro">{p('Hulpmiddelen om zelf mee te beginnen, thuis aan de keukentafel.', 'Tools to get started yourself, at home at the kitchen table.')}</p>{DOWNLOADS.map((d) => <article class="card dl-card"><img class="shot" src={`${R}assets/img/downloads/${d.slug}-1-${lang}.webp`} alt="" width="1100" height="860" loading="lazy"><div><p class="eyebrow">Download</p><h3>{d.text[lang].name}</h3><p>{d.text[lang].short}</p><p class="prijs">{euro(d.price)}<small>{p('inclusief btw', 'including VAT')}</small></p><a class="btn" href={`${d.slug}.html`}>{p('Bekijk het product', 'View the product')}</a></div></article>)}</div></section>
 </Base>

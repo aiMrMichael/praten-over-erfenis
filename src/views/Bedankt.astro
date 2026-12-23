@@ -1,0 +1,26 @@
+---
+// Pagina na de betaling, met de downloadknop. Bestaat alleen voor producten met een betaallink en staat niet in zoekmachines.
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import { SITE } from '../config/site';
+import type { Download } from '../data/downloads';
+import { rootOf, pick, type Lang } from '../i18n/ui';
+interface Props { lang: Lang; product: Download }
+const { lang, product } = Astro.props;
+const p = <T,>(nl: T, en: T) => pick(lang, nl, en);
+const name = product.text[lang].name;
+---
+<Base lang={lang} page={`bedankt-${product.code}.html`} title={p('Je download', 'Your download')} description={name} noindex>
+<PageHead title={p('Dank je wel. Hier is je download.', 'Thank you. Here is your download.')} lead={p(`Je bestelde: ${name}.`, `You ordered: ${name}.`)} />
+<section class="sec"><div class="wrap narrow prose">
+<p><a class="btn" href={`${rootOf(lang)}bestand-${product.code}/${product.file}`} download={product.file}>{p('Download het bestand', 'Download the file')}</a></p>
+<h2>{p('Zo begin je', 'How to start')}</h2>
+<ol>
+<li>{p('Zet het bestand op een vaste plek op je computer, bijvoorbeeld in Documenten.', 'Put the file in a fixed place on your computer, for example in Documents.')}</li>
+<li>{p('Dubbelklik erop. Het opent in je browser.', 'Double-click it. It opens in your browser.')}</li>
+<li>{p('Kijk eerst even in het voorbeeld. Begin daarna met wat je weet.', 'Have a look at the example first. Then start with what you know.')}</li>
+<li>{p('Sla af en toe een werkbestand op. Dan raak je niets kwijt.', 'Save a work file now and then. That way you won’t lose anything.')}</li>
+</ol>
+<p>{p('Bewaar deze pagina als je het bestand later nog eens wilt downloaden. Lukt er iets niet? Mail me op', 'Keep this page if you want to download the file again later. Something not working? Email me at')} <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
+</div></section>
+</Base>

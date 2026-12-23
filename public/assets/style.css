@@ -258,3 +258,16 @@ summary{font-weight:600;cursor:pointer}details p{margin:.6em 0 0}
   .mfn{flex-direction:column;align-items:flex-start;gap:8px}.oif{flex-direction:column;align-items:flex-start}.wayback{padding:24px}.logo img{height:46px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+/* Downloadproducten */
+.shot{display:block;width:100%;height:auto;border-radius:var(--r);border:1px solid var(--mint-line);background:#fff}
+.dl-head .kicker{color:var(--mint);font-weight:600;font-size:1.05rem;margin:0 0 8px}.dl-head .btn{background:var(--mint);border-color:var(--mint);color:var(--ink)}.dl-head .btn:hover{background:#fff;border-color:#fff}
+.dl-head .shot{border-radius:0 44px 44px 44px;border:0}.dl-head :focus-visible{outline-color:var(--mint)}
+.dl-head .ctas{margin-top:26px}
+.steps-line li{border:1px solid var(--mint-line)}.steps-line h3{margin-top:6px}
+.dl-list{margin:0}.dl-list div{border-top:4px solid var(--mint);padding:14px 0 18px}.dl-list dt{font:700 1.3rem var(--head)}.dl-list dd{margin:4px 0 0}
+.dl-buy{background:var(--mint-soft);border-radius:var(--r);padding:34px}.dl-buy h2{font-size:1.8rem}.dl-buy form p,.dl-buy>p:last-child{margin:16px 0 0}
+.dl-ok{display:flex;gap:12px;align-items:flex-start;margin:0 0 20px}.dl-ok input{width:22px;height:22px;flex:none;margin-top:4px;accent-color:var(--link)}
+.dl-buy+div details{border:1px solid var(--mint-line)}
+.dl-card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:40px;align-items:center;margin-top:28px}
+@media(max-width:900px){.dl-card{grid-template-columns:minmax(0,1fr);gap:24px}.dl-buy{padding:26px 22px}.page-head.dl-head{padding:44px 0 52px}}

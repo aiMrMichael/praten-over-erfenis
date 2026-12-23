@@ -1,0 +1,42 @@
+---
+// Productpagina van een downloadproduct. Inhoud en prijs komen uit src/data/downloads.ts.
+import Base from '../layouts/Base.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { euro, type Download } from '../data/downloads';
+import { rootOf, pick, type Lang } from '../i18n/ui';
+interface Props { lang: Lang; product: Download }
+const { lang, product } = Astro.props;
+const R = rootOf(lang);
+const p = <T,>(nl: T, en: T) => pick(lang, nl, en);
+const t = product.text[lang];
+const img = (n: number) => `${R}assets/img/downloads/${product.slug}-${n}-${lang}.webp`;
+---
+<Base lang={lang} page={`${product.slug}.html`} title={t.name} description={t.short}>
+<section class="page-head dl-head"><div class="wrap split">
+ <div><p class="kicker">{t.name}</p><h1>{t.title}</h1><p>{t.lead}</p><p class="ctas"><a class="btn" href="#bestellen">{p('Naar het product', 'Go to the product')}</a></p></div>
+ <img class="shot" src={img(1)} alt={t.alt[0]} width="1100" height="860">
+</div></section>
+<section class="sec"><div class="wrap split split-top">
+ <div><h2>{p('In vijf stappen van stapel naar overzicht', 'From pile to overview in five steps')}</h2><p class="intro">{p('Vul in wat je weet. Weet je iets nog niet? Dan laat je het leeg en ga je later verder.', 'Fill in what you know. Not sure yet? Leave it empty and carry on later.')}</p><img class="shot" src={img(2)} alt={t.alt[1]} width="1100" height="860" loading="lazy"></div>
+ <ol class="steps steps-line">{t.steps.map(([a, b]) => <li><h3>{a}</h3><p>{b}</p></li>)}</ol>
+</div></section>
+<section class="sec sec-alt"><div class="wrap split">
+ <img class="shot" src={img(3)} alt={t.alt[2]} width="1100" height="860" loading="lazy">
+ <div><h2>{p('Dit heb je straks', 'What you end up with')}</h2><dl class="dl-list">{t.result.map(([a, b]) => <div><dt>{a}</dt><dd>{b}</dd></div>)}</dl></div>
+</div></section>
+<section class="sec" id="bestellen"><div class="wrap split split-top">
+ <div class="dl-buy"><h2>{t.name}</h2><p class="prijs">{euro(product.price)}<small>{p('inclusief btw, eenmalig', 'including VAT, one-off')}</small></p>
+ {product.payLink ? (
+  <form data-pay={product.payLink}>
+   <label class="dl-ok"><input type="checkbox" required><span>{p('Ik wil het bestand meteen kunnen downloaden. Ik weet dat mijn bedenktijd van 14 dagen vervalt zodra ik dat doe.', 'I want to be able to download the file right away. I know that my 14-day cooling-off period ends as soon as I do.')}</span></label>
+   <button class="btn">{p('Bestel en betaal', 'Order and pay')}</button>
+   <p>{p('Na je betaling kun je het bestand direct downloaden.', 'You can download the file straight after payment.')}</p>
+  </form>
+ ) : (
+  <Fragment><button class="btn" disabled>{p('Binnenkort te bestellen', 'Available soon')}</button><p>{p('Nog even geduld. Heb je nu al hulp nodig?', 'Just a little longer. Need help now?')} <a href="contact.html#afspraak">{p('Plan een kennismaking', 'Book an introduction')}</a>.</p></Fragment>
+ )}</div>
+ <div><h2>{p('Goed om te weten', 'Good to know')}</h2>{t.know.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}</div>
+</div></section>
+<CtaBand lang={lang} root={R} fish="24_verbondenheid" text={p('Overzicht compleet, maar komen jullie er niet uit? Dan ga ik graag met jullie om tafel.', 'Overview complete, but still can’t work it out together? Then I’m happy to sit down with you.')} />
+{product.payLink && <script is:inline>document.querySelector('[data-pay]').addEventListener('submit',function(e){e.preventDefault();location.href=this.dataset.pay});</script>}
+</Base>

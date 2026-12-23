@@ -31,7 +31,8 @@ src/
 │  ├─ sessies.tsv        De tabel met de drie sessies: enige bron voor prijzen en kenmerken
 │  ├─ sessies.ts         Maakt van die tabel de kaarten, verhalen, vergelijking en FAQ-prijzen
 │  ├─ mfn.ts             Links naar de officiële MfN-documenten
-│  └─ inspiratie.ts      Voorbeeldposts en -producten
+│  └─ inspiratie.ts      Voorbeeldposts
+│  ├─ downloads.ts       Downloadproducten: tekst, prijs en betaallink
 ├─ components/           Eén component per blok
 │  ├─ Hero, ContactCtas, CtaBand, Fish, Ph, Sources
 │  ├─ Promise, GlaslLadder, WaveHome, WaveMediation, DeathsChart
@@ -45,6 +46,16 @@ public/assets/           style.css, site.js, logo, favicon, fonts/, img/ (hero's
 ```
 
 **Tekst aanpassen?** Kijk eerst in `src/data/`. Teksten die maar op één plek staan, staan in de view van die pagina. **Nieuwe pagina?** Maak een view in `src/views/` en twee routes in `src/pages/` en `src/pages/en/`. Zet de link in het menu in `src/i18n/ui.ts`.
+
+## Downloadproducten
+
+`downloads/` bevat de bron van elk betaald bestand, `src/data/downloads.ts` de tekst, prijs en betaallink.
+
+- **Te koop zetten:** vul `payLink` in en laat de betaaldienst na betaling doorsturen naar `/bedankt-<code>.html` (Engels: `/en/bedankt-<code>.html`). Zonder `payLink` staat er "Binnenkort" en komt het bestand niet op de site.
+- **Beveiliging:** het downloadadres is onraadbaar en staat niet in zoekmachines, maar wie de link heeft, kan hem doorsturen. Lekt hij uit, kies dan een nieuwe `code` en pas het doorstuuradres bij de betaaldienst aan.
+- **Los bestand maken:** `npm run download -- overzicht-nalatenschap.html` zet het complete bestand in `downloads/klaar/`. Logo en lettertypen zitten erin.
+- **Nieuw product:** bron in `downloads/`, blok in `downloads.ts`, drie schermbeelden per taal in `public/assets/img/downloads/`.
+- **Elk jaar:** nieuwe tarieven voor de erfbelasting bij `TARIEF_JAREN` in `downloads/overzicht-nalatenschap.html`.
 
 ## Nieuwe sessietabel
 
