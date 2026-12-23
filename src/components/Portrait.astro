@@ -1,0 +1,8 @@
+---
+// Portret van Michael (Home en Over Michael).
+import { SITE } from '../config/site';
+import { pick, type Lang } from '../i18n/ui';
+interface Props { lang: Lang; root: string }
+const { lang, root } = Astro.props;
+---
+<img class="portrait" src={`${root}assets/img/michael-van-emde-boas.jpg`} alt={pick(lang, `Portret van ${SITE.mediator}`, `Portrait of ${SITE.mediator}`)} width="581" height="726" loading="lazy">
