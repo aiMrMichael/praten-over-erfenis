@@ -9,7 +9,7 @@ export const UI = {
       ['werkwijze.html', 'Werkwijze'], ['mediation.html', 'Mediation'], ['inspiratie.html', 'Inspiratie'],
       ['over-michael.html', 'Over Michael'], ['contact.html', 'Contact'],
     ],
-    cta: 'Plan een kennismaking', wa: 'WhatsApp', call: 'Bel',
+    cta: 'Plan kennismaking', wa: 'WhatsApp', call: 'Bel',
     tagline: 'Mediation in nalatenschap. Persoonlijk, snel en vertrouwelijk.',
     field: ['Mediation in', 'nalatenschap'], promise: ['Persoonlijk, snel', 'en vertrouwelijk.'], // tabs in de hero, zoals op het bord
     footer: 'Persoonlijk, snel en vertrouwelijk. Praten over erfenis werkt. Echt. Dus: zullen we?',
