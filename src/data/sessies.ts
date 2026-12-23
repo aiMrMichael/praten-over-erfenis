@@ -85,10 +85,10 @@ export function parse(tsv: string): { names: string[]; prices: string[]; groups:
     if (!groups.length) throw new Error(`sessies.tsv: "${label}" staat niet onder een categorie`);
     groups[groups.length - 1].rows.push({ label, v: v.map((x) => cleanValue(label, x)) });
   }
-  // "Website prijs" gaat voor op "Prijs".
-  const prices = price.websiteprijs ?? price.prijs ?? [];
-  if (prices.length !== KEYS.length || prices.some((x) => !x)) throw new Error('sessies.tsv: de regel "Website prijs" (of "Prijs") mist of bevat geen drie bedragen');
-  if (price.websiteprijs && price.prijs && price.websiteprijs.join() !== price.prijs.join()) info(`"Website prijs" (${prices.join(', ')}) wijkt af van "Prijs" (${price.prijs.join(', ')}). De site toont "Website prijs".`);
+  // Spreken twee prijsregels elkaar tegen, dan kiezen we niet zelf maar vragen we het aan Michael.
+  if (price.websiteprijs && price.prijs && price.websiteprijs.join() !== price.prijs.join()) throw new Error(`sessies.tsv: "Website prijs" (${price.websiteprijs.join(', ')}) en "Prijs" (${price.prijs.join(', ')}) verschillen. Vraag welke klopt en laat er één staan.`);
+  const prices = price.prijs ?? price.websiteprijs ?? [];
+  if (prices.length !== KEYS.length || prices.some((x) => !x)) throw new Error('sessies.tsv: de regel "Prijs" (of "Website prijs") mist of bevat geen drie bedragen');
   return { names, prices, groups };
 }
 
