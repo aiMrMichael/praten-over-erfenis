@@ -11,8 +11,8 @@ const R = rootOf(lang);
 const p = <T,>(nl: T, en: T) => pick(lang, nl, en);
 ---
 <Base lang={lang} page="werkwijze.html" title={p('Werkwijze', 'Approach')} description={p('Hoe een mediationtraject bij een erfenisconflict verloopt.', 'How mediation for an inheritance conflict works.')}>
-<Hero cls="hero-purple" kicker={p('Werkwijze', 'Approach')} title={p('Samen aan tafel, stap voor stap.', 'Around the table, step by step.')}
-  lead={p('Ook jij wordt gehoord, net als iedereen. Daar zorg ik voor. Geen ingewikkeld stappenplan, maar samen de weg van koud conflict naar opluchting.', 'You will be heard too, just like everyone else. I make sure of that. No complicated roadmap, just finding the way together from cold conflict to relief.')} />
-<section class="sec"><div class="wrap"><h2>{p('De zes kleuren van een conflict', 'The six colours of a conflict')}</h2><Phases lang={lang} root={R} big /></div></section>
+<Hero lang={lang} photo="werkwijze" kicker={p('Werkwijze', 'Approach')} title={p('Samen aan tafel, stap voor stap.', 'Around the table, step by step.')}
+  lead={p('Ook jij wordt gehoord, net als iedereen. Daar zorg ik voor. Vijf stappen, geen omwegen. En wat je vertelt, blijft aan tafel.', 'You will be heard too, just like everyone else. I make sure of that. Five steps, no detours. And what you say stays at the table.')} />
+<section class="sec"><div class="wrap"><h2>{p('De zes kleuren van een conflict', 'The six colours of a conflict')}</h2><Phases lang={lang} root={R} /></div></section>
 <section class="sec sec-alt"><div class="wrap"><h2>{p('Zo gaan we praten over erfenis', "Here's how we'll talk about the inheritance")}</h2><ol class="steps">{STEPS[lang].map(([a, b]) => <li><h3>{a}</h3><p>{b}</p></li>)}</ol><ContactCtas lang={lang} /></div></section>
 </Base>

@@ -20,14 +20,12 @@ const year = new Date().getFullYear();
 <meta name="description" content={description}>
 <link rel="alternate" hreflang={t.other} href={otherHref}>
 <link rel="icon" href={`${root}assets/favicon.svg`} type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,500&display=swap">
 <link rel="stylesheet" href={`${root}assets/style.css`}>
 </head>
 <body>
-<div class="journey-bar" aria-hidden="true"></div>
 <header class="site-header">
  <div class="wrap hdr">
-  <a class="logo" href="index.html"><img class="logo-mark" src={`${root}assets/moods/21_opluchting.webp`} alt="" width="44" height="44"><span>Praten over <b>Erfenis</b></span></a>
+  <a class="logo" href="index.html"><img src={`${root}assets/logo.svg`} alt={SITE.name} width="210" height="52"></a>
   <button class="menu-btn" aria-expanded="false" aria-controls="nav">☰<span class="sr">Menu</span></button>
   <nav id="nav" class="nav">{t.nav.map(([href, label]) => <a href={href} aria-current={href === page ? 'page' : undefined}>{label}</a>)}<a class="lang" href={otherHref} hreflang={t.other}>{t.otherLabel}</a><a class="btn btn-sm" href="contact.html#afspraak">{t.cta}</a></nav>
  </div>
@@ -36,9 +34,8 @@ const year = new Date().getFullYear();
 <slot />
 </main>
 <footer class="site-footer">
- <div class="journey-bar" aria-hidden="true"></div>
  <div class="wrap ftr">
-  <div><p class="logo"><img class="logo-mark" src={`${root}assets/moods/21_opluchting.webp`} alt="" width="44" height="44"><span>Praten over <b>Erfenis</b></span></p><p>{t.footer}</p></div>
+  <div><p class="logo"><img src={`${root}assets/logo.svg`} alt={SITE.name} width="339" height="84"></p><p>{t.footer}</p></div>
   <div><p><a href={`tel:${SITE.phoneTel}`}>{SITE.phoneDisplay}</a><br><a href={`mailto:${SITE.email}`}>{SITE.email}</a><br><a href={waLink} target="_blank" rel="noopener">WhatsApp</a></p></div>
   <div><p><b>{t.follow}</b></p><p class="socials"><a href={SITE.socials.linkedin} aria-label="LinkedIn" target="_blank" rel="noopener">LinkedIn</a> <a href={SITE.socials.instagram} aria-label="Instagram" target="_blank" rel="noopener">Instagram</a> <a href={SITE.socials.facebook} aria-label="Facebook" target="_blank" rel="noopener">Facebook</a></p></div>
  </div>

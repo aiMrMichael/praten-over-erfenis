@@ -12,14 +12,14 @@ const R = rootOf(lang);
 const p = <T,>(nl: T, en: T) => pick(lang, nl, en);
 ---
 <Base lang={lang} page="mediation.html" title="Mediation" description={p('Wat is erfenismediation en wanneer helpt het?', 'What is inheritance mediation and when does it help?')}>
-<Hero cls="hero-red" kicker="Mediation" title={p('Snel naar een oplossing, zonder rechter', 'Quickly to a solution, without a judge')}
-  lead={p("Bij een erfenis gaat het zelden alleen over geld. Het gaat over gezien worden. Over oude verhalen. Over wie mama's ring krijgt. Mediation maakt ruimte voor al die dingen.", "An inheritance is rarely just about money. It's about being seen. About old stories. About who gets mum's ring. Mediation makes room for all of that.")} />
+<Hero lang={lang} photo="mediation" kicker="Mediation" title={p('Snel naar een oplossing, zonder rechter', 'Quickly to a solution, without a judge')}
+  lead={p("Bij een erfenis gaat het zelden alleen over geld. Het gaat ook over wie mama's ring krijgt. Daar hoeft geen rechter aan te pas te komen. Wel een goed gesprek, achter gesloten deuren.", "An inheritance is rarely just about money. It's also about who gets mum's ring. That doesn't take a judge. It takes a good conversation, behind closed doors.")} />
 <section class="sec"><div class="wrap"><h2>{p('Waarom praten over erfenis werkt', 'Why talking about inheritance works')}</h2></div><div class="wrap cards3">
- <div class="card c-blue"><h3>{p('Sneller', 'Faster')}</h3><p>{p('Weken in plaats van jaren. Want jij wilt ook gewoon verder.', 'Weeks instead of years. Because you just want to move on, too.')}</p></div>
- <div class="card c-orange"><h3>{p('Goedkoper', 'Cheaper')}</h3><p>{p('Een stuk goedkoper dan een rechtszaak. Dan blijft er meer over van de erfenis.', 'A lot cheaper than going to court. So more of the inheritance stays where it belongs.')}</p></div>
- <div class="card c-green"><h3>{p('Relaties blijven heel', 'Relationships stay intact')}</h3><p>{p('Jullie bepalen zelf de uitkomst. En aan de kerstdiner-tafel kun je elkaar nog aankijken.', 'You decide the outcome yourselves. And you can still look each other in the eye at Christmas dinner.')}</p></div>
+ <div class="card solid"><h3>{p('Sneller', 'Faster')}</h3><p>{p('Geen jaren procederen. Je zit om tafel zodra iedereen kan. Want jij wilt ook gewoon verder.', 'No years in court. You sit down as soon as everyone can. Because you just want to move on, too.')}</p></div>
+ <div class="card solid"><h3>{p('Goedkoper', 'Cheaper')}</h3><p>{p('Vaak goedkoper dan een rechtszaak. Dan blijft er meer over van de erfenis.', 'Often cheaper than going to court. So more of the inheritance stays where it belongs.')}</p></div>
+ <div class="card solid"><h3>{p('Relaties blijven heel', 'Relationships stay intact')}</h3><p>{p('Jullie bepalen zelf de uitkomst. En aan de kerstdiner-tafel kun je elkaar nog aankijken.', 'You decide the outcome yourselves. And you can still look each other in the eye at Christmas dinner.')}</p></div>
 </div></section>
 <WaveMediation lang={lang} />
 <section class="sec sec-alt"><div class="wrap narrow"><h2>{p('Veelgestelde vragen', 'Frequently asked questions')}</h2>{FAQ[lang].map((f) => <details><summary>{f.q}</summary><p>{f.a}{f.ph && <Ph text={f.ph} />}</p></details>)}</div></section>
-<CtaBand lang={lang} root={R} fish="08_twijfel" text={p('Twijfel je nog? Logisch. Wacht alleen niet tot het knalt. Praten over erfenis begint met één appje.', 'Still in doubt? Makes sense. Just don’t wait until it blows up. Talking about inheritance starts with one message.')} />
+<CtaBand lang={lang} root={R} fish="08_twijfel" text={p('Twijfel je nog? Logisch. Bel me even, het blijft onder ons. Praten over erfenis begint met één belletje.', 'Still in doubt? Makes sense. Give me a call, it stays between us. Talking about inheritance starts with one call.')} />
 </Base>

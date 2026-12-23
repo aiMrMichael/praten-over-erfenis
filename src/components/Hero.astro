@@ -1,6 +1,8 @@
 ---
-// Pagina-hero: kleurvlak/foto via class, kop op kleurstrip. Slot = knoppen.
-interface Props { cls: string; kicker: string; title: string; lead: string }
-const { cls, kicker, title, lead } = Astro.props;
+// Pagina-hero in de opbouw van het sponsorbord: tekst op nachtblauw, foto rechts, twee mintgroene tabs. Slot = knoppen.
+import { UI, type Lang } from '../i18n/ui';
+interface Props { lang: Lang; photo: string; kicker?: string; title: string; lead: string }
+const { lang, photo, kicker, title, lead } = Astro.props;
+const { field, promise } = UI[lang];
 ---
-<section class={`hero ${cls}`}><div class="wrap"><p class="kicker">{kicker}</p><h1><span set:html={title} /></h1><p class="lead" set:html={lead} /><slot /></div></section>
+<section class={`hero hero-${photo}`}><div class="hero-photo"><p class="tab tab-top">{field.map((l) => <span>{l}</span>)}</p></div><div class="wrap"><div class="hero-text">{kicker && <p class="kicker">{kicker}</p>}<h1 set:html={title} /><p class="lead" set:html={lead} /><slot /></div></div><p class="tab tab-bottom">{promise.map((l) => <span>{l}</span>)}</p></section>
