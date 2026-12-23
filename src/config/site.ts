@@ -6,8 +6,12 @@ export const SITE = {
     name: 'Michael van Emde Boas, Consultancy bv',
     kvk: '78700159',
     vat: 'NL861499621B01',
-    address: '', // vestigingsadres volgens KvK: verplicht op de site, nog invullen
+    street: 'Waarderweg 54a',
+    city: '2031 BP Haarlem',
   },
+  // Schakelaar voor alles wat over MfN gaat (merk, titel, reglement, klachtenregeling, FAQ).
+  // Pas op true zetten als MfN de inschrijving heeft bevestigd: het examen alleen is niet genoeg.
+  mfn: { registered: false as boolean, number: '' as string },
   hubspot: {
     portal: '4798707',
     region: 'na1',
@@ -25,5 +29,8 @@ export const SITE = {
     facebook: 'https://www.facebook.com/michaelvanemdeboas',
   },
 } as const;
+
+// Google Maps-routelink: opent pas na een klik, er laadt niets van Google op de site zelf.
+export const routeLink = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(`${SITE.company.street}, ${SITE.company.city}`)}`;
 
 export const waLink = `https://wa.me/${SITE.whatsapp}`;

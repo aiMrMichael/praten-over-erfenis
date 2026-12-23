@@ -46,9 +46,15 @@ public/assets/           style.css, site.js, logo, favicon, fonts/, img/ (hero's
 
 ## MfN-regels
 
-Het merk en logo "MfN-registermediator" hoort bij Michael als persoon, niet bij de site of de bv (Reglement certificeringsmerk MfN 2023, art. 3). Gebruik daarom altijd `MfnMark.astro` en zet het nooit naast het sitelogo. Vervalt of schorst de inschrijving, dan moet het merk direct van de site: `MfnMark` en de teksten in `faq.ts`, `Klachten.astro` en `OverMichael.astro`.
+Het merk en logo "MfN-registermediator" hoort bij Michael als persoon, niet bij de site of de bv (Reglement certificeringsmerk MfN 2023, art. 3). Gebruik daarom altijd `MfnMark.astro` en zet het nooit naast het sitelogo. 
 
-Bedrijfsgegevens staan in `src/config/site.ts`. Het vestigingsadres ontbreekt nog.
+**Eén schakelaar:** `SITE.mfn` in `src/config/site.ts`. Met `registered: false` staat er nergens op de site iets over MfN: geen merk, titel, reglement of MfN-klachtenregeling. Zet hem pas op `true`, met het registernummer, als MfN de inschrijving heeft bevestigd. Het examen alleen is niet genoeg. Vervalt of schorst de inschrijving, dan gaat hij direct terug op `false`.
+
+Bedrijfsgegevens staan in `src/config/site.ts`.
+
+## Routekaart
+
+De kaart op Contact bestaat uit twee vaste SVG's in `src/assets/kaart/` (breed en smal), getekend uit Overture Maps (release 2026-12-16, met data van OpenStreetMap, ODbL). De bronvermelding onder de kaart moet blijven staan. Bij een verhuizing moeten beide SVG's opnieuw getekend worden.
 
 ## Blog en formulier
 

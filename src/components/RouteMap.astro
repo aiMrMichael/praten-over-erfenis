@@ -1,0 +1,20 @@
+---
+// Routekaart (Contact). Eigen tekening uit open kaartdata: er laadt niets van Google of anderen, dus geen cookies.
+// De kaart is vast getekend; bij een ander adres moeten beide SVG's opnieuw gemaakt worden (zie README).
+import wide from '../assets/kaart/breed.svg?raw';
+import narrow from '../assets/kaart/smal.svg?raw';
+import { SITE, routeLink } from '../config/site';
+import { pick, type Lang } from '../i18n/ui';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const p = <T,>(nl: T, en: T) => pick(lang, nl, en);
+const { street, city } = SITE.company;
+---
+<section class="sec" id="route"><div class="wrap">
+<h2>{p('Zo vind je me', 'How to find me')}</h2>
+<div class="kaart" role="img" aria-label={p(`Kaart met de route naar ${street} in Haarlem, vanaf de A200 en de Oudeweg. Ook station Haarlem en station Haarlem Spaarnwoude staan erop.`, `Map with the route to ${street} in Haarlem, from the A200 and Oudeweg. Haarlem and Haarlem Spaarnwoude stations are marked too.`)}><div class="kaart-breed" set:html={wide} /><div class="kaart-smal" set:html={narrow} /></div>
+<p class="kaart-bron">{p('Kaartgegevens', 'Map data')} © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>, <a href="https://overturemaps.org" target="_blank" rel="noopener">Overture Maps Foundation</a></p>
+<div class="route"><div><h3>{p('Adres', 'Address')}</h3><p>{street}<br />{city}</p><p>{p('Kom je langs? Maak eerst even een afspraak.', 'Coming over? Please make an appointment first.')}</p><a class="btn btn-ghost" href={routeLink} target="_blank" rel="noopener">{p('Open in Google Maps', 'Open in Google Maps')}</a></div>
+<div><h3>{p('Met de auto', 'By car')}</h3><p>{p('Kom je over de A200? Neem de N200 (Camera Obscuraweg, dan Oudeweg) en ga rechtsaf de Waarderweg op. De route staat groen op de kaart.', 'Coming along the A200? Take the N200 (Camera Obscuraweg, then Oudeweg) and turn right onto Waarderweg. The route is green on the map.')}</p></div>
+<div><h3>{p('Met trein en bus', 'By train and bus')}</h3><p>{p('Neem vanaf station Haarlem bus 15 naar de Waarderpolder. Halte Waarderweg ligt vlak bij de deur. Kijk eerst op', 'From Haarlem station, take bus 15 to Waarderpolder. The Waarderweg stop is close to the door. Check')} <a href="https://9292.nl" target="_blank" rel="noopener">9292.nl</a>{p(', want de bus rijdt niet altijd.', ' first, as the bus doesn’t always run.')}</p></div></div>
+</div></section>

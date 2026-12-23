@@ -1,6 +1,5 @@
 ---
 // Bedrijfsgegevens (wettelijk verplicht: naam, adres, KvK, btw, contact).
-import Ph from './Ph.astro';
 import { SITE } from '../config/site';
 import { pick, type Lang } from '../i18n/ui';
 interface Props { lang: Lang }
@@ -8,4 +7,4 @@ const { lang } = Astro.props;
 const p = <T,>(nl: T, en: T) => pick(lang, nl, en);
 const { company } = SITE;
 ---
-<dl class="company"><dt>{p('Bedrijf', 'Company')}</dt><dd>{company.name}</dd><dt>{p('Adres', 'Address')}</dt><dd>{company.address || <Ph text={p('Vestigingsadres volgt', 'Address to follow')} />}</dd><dt>KvK</dt><dd>{company.kvk}</dd><dt>{p('Btw', 'VAT')}</dt><dd>{company.vat}</dd><dt>{p('E-mail', 'Email')}</dt><dd><a href={`mailto:${SITE.email}`}>{SITE.email}</a></dd><dt>{p('Telefoon', 'Phone')}</dt><dd><a href={`tel:${SITE.phoneTel}`}>{SITE.phoneDisplay}</a></dd></dl>
+<dl class="company"><dt>{p('Bedrijf', 'Company')}</dt><dd>{company.name}</dd><dt>{p('Adres', 'Address')}</dt><dd>{company.street}<br />{company.city}</dd><dt>KvK</dt><dd>{company.kvk}</dd><dt>{p('Btw', 'VAT')}</dt><dd>{company.vat}</dd><dt>{p('E-mail', 'Email')}</dt><dd><a href={`mailto:${SITE.email}`}>{SITE.email}</a></dd><dt>{p('Telefoon', 'Phone')}</dt><dd><a href={`tel:${SITE.phoneTel}`}>{SITE.phoneDisplay}</a></dd></dl>

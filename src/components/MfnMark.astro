@@ -1,10 +1,12 @@
 ---
 // MfN-keurmerk. Mag alleen direct bij de persoon van Michael staan, nooit bij de naam of het logo van
 // de site of de bv (Reglement certificeringsmerk MfN, art. 3.1 en 3.2). Logo ongewijzigd en op wit.
+// Toont niets zolang SITE.mfn.registered false is.
+import Ph from './Ph.astro';
 import { MFN } from '../data/mfn';
 import { SITE } from '../config/site';
 import { pick, type Lang } from '../i18n/ui';
 interface Props { lang: Lang; root: string }
 const { lang, root } = Astro.props;
 ---
-<a class="mfn" href={MFN[lang].check} target="_blank" rel="noopener"><img src={`${root}assets/img/mfn-registermediator.png`} alt="MfN-registermediator" width="149" height="75"><span><b>{SITE.mediator}</b> {pick(lang, 'is ingeschreven in het MfN-register. Controleer het zelf\u00a0→', 'is listed in the MfN register, the Dutch quality register for mediators. Check it yourself\u00a0→')}</span></a>
+{SITE.mfn.registered && <a class="mfn" href={MFN[lang].check} target="_blank" rel="noopener"><img src={`${root}assets/img/mfn-registermediator.png`} alt="MfN-registermediator" width="149" height="75"><span><b>{SITE.mediator}</b> {pick(lang, 'is ingeschreven in het MfN-register. Controleer het zelf\u00a0→', 'is listed in the MfN register, the Dutch quality register for mediators. Check it yourself\u00a0→')}<br />{pick(lang, 'Registernummer', 'Register number')}: {SITE.mfn.number || <Ph text={pick(lang, 'volgt', 'to follow')} />}</span></a>}
