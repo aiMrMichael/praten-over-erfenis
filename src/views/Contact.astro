@@ -3,6 +3,7 @@
 import Base from '../layouts/Base.astro';
 import Hero from '../components/Hero.astro';
 import Fish from '../components/Fish.astro';
+import Company from '../components/Company.astro';
 import Ph from '../components/Ph.astro';
 import { SITE, waLink } from '../config/site';
 import { UI, rootOf, pick, type Lang } from '../i18n/ui';
@@ -15,11 +16,12 @@ const p = <T,>(nl: T, en: T) => pick(lang, nl, en);
 <Hero lang={lang} photo="contact" kicker="Contact" title={p('Dapper van je dat je contact zoekt!', "Brave of you to reach out!")}
   lead={p("<em class='pe'>Praten over erfenis</em> begint hier. App, bel of plan meteen een kennismaking. Je krijgt mij, geen callcenter. En wat je vertelt, blijft tussen ons.", "<em class='pe'>Talking about inheritance</em> starts here. Text, call or book an introduction right away. You get me, not a call centre. And what you tell me stays between us.")} />
 <section class="sec"><div class="wrap split split-top">
-<div><h2 class="with-fish"><Fish root={R} name="22_gezien_voelen" size={56} />{p('Stuur me een bericht', 'Send me a message')}</h2><div id="hubspot-form" class="form-box"><p class="muted">{p('Het contactformulier (HubSpot) wordt hier geladen.', 'The contact form (HubSpot) loads here.')}</p></div></div>
+<div><h2 class="with-fish"><Fish root={R} name="22_gezien_voelen" size={56} />{p('Stuur me een bericht', 'Send me a message')}</h2><p class="muted">{p('Houd het kort en zet er geen gevoelige details in. Zo ga ik om met', 'Keep it short and leave out sensitive details. This is how I handle')} <a href="privacy.html">{p('je gegevens', 'your data')}</a>.</p><div id="hubspot-form" class="form-box"><p class="muted">{p('Het contactformulier (HubSpot) wordt hier geladen.', 'The contact form (HubSpot) loads here.')}</p></div></div>
 <div><h2>{p('Liever direct?', 'Rather talk right away?')}</h2>
 <p>{p('Bellen of appen gaat het snelst. Neem ik niet op? Dan zit ik in gesprek en bel ik je terug.', 'Calling or texting is quickest. No answer? Then I’m in a conversation and I’ll call you back.')}</p>
-<p><a class="btn btn-wa" href={waLink} target="_blank" rel="noopener">WhatsApp</a> <a class="btn btn-ghost" href={`tel:${SITE.phoneTel}`}>{t.call} {SITE.phoneDisplay}</a></p>
-<p><a href={`mailto:${SITE.email}`}>{SITE.email}</a></p>
+<div class="ctas"><a class="btn btn-wa" href={waLink} target="_blank" rel="noopener">WhatsApp</a> <a class="btn btn-ghost" href={`tel:${SITE.phoneTel}`}>{t.call} {SITE.phoneDisplay}</a></div>
+<h3>{p('Bedrijfsgegevens', 'Company details')}</h3>
+<Company lang={lang} />
 </div>
 </div></section>
 <section class="sec sec-alt booking-sec" id="afspraak"><div class="wrap">

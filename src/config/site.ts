@@ -1,6 +1,13 @@
 // Centrale instellingen. Pas hier contactgegevens, HubSpot en socials aan.
 export const SITE = {
   name: 'Praten over Erfenis',
+  mediator: 'Michael van Emde Boas',
+  company: {
+    name: 'Michael van Emde Boas, Consultancy bv',
+    kvk: '78700159',
+    vat: 'NL861499621B01',
+    address: '', // vestigingsadres volgens KvK: verplicht op de site, nog invullen
+  },
   hubspot: {
     portal: '4798707',
     region: 'na1',
@@ -9,7 +16,7 @@ export const SITE = {
   phoneDisplay: '+31 (0)6 24 77 08 68',
   phoneTel: '+31624770868',
   whatsapp: '31624770868',
-  email: 'michael@pratenovererfenis.nl',
+  email: 'winwin@pratenovererfenis.nl',
   bookingUrl: 'https://meetings.hubspot.com/hubspot37?embed=true', // HubSpot Meetings
   cmsUrl: 'https://praatovererfenis.nl', // bestaande WordPress = blogbron (REST API)
   socials: {

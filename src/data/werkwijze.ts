@@ -2,17 +2,17 @@ import type { Lang } from '../i18n/ui';
 
 export const STEPS: Record<Lang, [string, string][]> = {
   nl: [
-    ['Kennismaken', 'Je belt, appt of plant zelf een moment. Jij vertelt wat er speelt, of wat je ziet aankomen. Ook vóór de erfenis, samen met je ouders. Daarna weet je of mediation bij jullie past.'],
-    ['Ieders verhaal', 'Ik spreek iedereen eerst apart. Persoonlijk en in vertrouwen. Want elk verhaal telt, en soms praat dat makkelijker zonder de anderen erbij.'],
+    ['Kennismaken', 'Je belt, appt of plant zelf een moment. Jij vertelt wat er speelt, of wat je ziet aankomen. Ook vóór de erfenis, samen met je ouders. Past mediation bij jullie? Dan tekent iedereen vooraf de mediationovereenkomst. Daarin staan de geheimhouding en wat het kost.'],
+    ['Ieders verhaal', 'Ik spreek iedereen eerst apart. Persoonlijk en in vertrouwen. Wat je mij alleen vertelt, breng ik niet in zonder jouw toestemming.'],
     ['Samen aan tafel', 'Nu wordt het spannend. We praten, we luisteren en we zoeken wat voor iedereen werkt. Ik houd de vaart erin.'],
-    ['Zwart op wit', 'Wat jullie afspreken, zetten we meteen op papier in een vaststellingsovereenkomst. Dan is het geregeld.'],
-    ['En daarna?', 'Ik bel je nog even. Werken de afspraken? Is het rustig? Mooi zo.'],
+    ['Zwart op wit', 'Wat jullie afspreken, zetten we meteen op papier in een vaststellingsovereenkomst. Laat er gerust eerst een notaris of advocaat naar kijken.'],
+    ['Klaar', 'Iedereen krijgt van mij een neutraal eindbericht. Daarmee is de mediation afgerond. De geheimhouding blijft gewoon gelden.'],
   ],
   en: [
-    ['Getting acquainted', 'You call, text or pick a time yourself. You tell me what’s going on, or what you see coming. Before the inheritance too, together with your parents. After that you’ll know whether mediation fits.'],
-    ['Everyone’s story', 'I talk to everyone separately first. Personally and in confidence. Every story counts, and sometimes it’s easier without the others there.'],
+    ['Getting acquainted', 'You call, text or pick a time yourself. You tell me what’s going on, or what you see coming. Before the inheritance too, together with your parents. Does mediation fit? Then everyone signs the mediation agreement first. It covers confidentiality and what it costs.'],
+    ['Everyone’s story', 'I talk to everyone separately first. Personally and in confidence. What you tell me alone, I won’t bring up without your permission.'],
     ['Around the table', 'Now it gets exciting. We talk, we listen, and we look for what works for everyone. I keep things moving.'],
-    ['In black and white', 'What you agree on goes straight onto paper in a settlement agreement. Then it’s sorted.'],
-    ['And after that?', 'I give you a quick call. Are the agreements working? Is it calm? Great.'],
+    ['In black and white', 'What you agree on goes straight onto paper in a settlement agreement. Feel free to have a notary or lawyer look at it first.'],
+    ['Done', 'I send everyone a neutral closing message. That completes the mediation. Confidentiality simply stays in force.'],
   ],
 };

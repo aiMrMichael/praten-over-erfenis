@@ -1,0 +1,37 @@
+---
+// Privacyverklaring. Beschrijft wat deze site werkelijk doet; pas aan als er een dienst bijkomt of verdwijnt.
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Company from '../components/Company.astro';
+import Ph from '../components/Ph.astro';
+import { SITE } from '../config/site';
+import { pick, type Lang } from '../i18n/ui';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const p = <T,>(nl: T, en: T) => pick(lang, nl, en);
+const mail = SITE.email;
+---
+<Base lang={lang} page="privacy.html" title={p('Privacyverklaring', 'Privacy statement')} description={p('Welke gegevens ik van je bewaar, waarom, en wat jouw rechten zijn.', 'Which of your data I keep, why, and what your rights are.')}>
+<PageHead title={p('Zo ga ik om met je gegevens', 'How I handle your data')} lead={p('Vertrouwelijk geldt ook voor deze website. Hier lees je welke gegevens ik gebruik, waarom, en wie mij daarbij helpt.', 'Confidential applies to this website too. Here you can read which data I use, why, and who helps me with that.')} />
+<section class="sec"><div class="wrap narrow prose">
+<h2>{p('Welke gegevens, en waarom', 'Which data, and why')}</h2>
+<ul>
+<li><b>{p('Contactformulier.', 'Contact form.')}</b> {p('Wat je invult, zoals je naam, e-mailadres en bericht. Ik gebruik het om je te antwoorden.', 'What you fill in, such as your name, email address and message. I use it to reply to you.')}</li>
+<li><b>{p('Afspraak plannen.', 'Booking an appointment.')}</b> {p('Je naam, e-mailadres en het gekozen moment. Nodig om je afspraak vast te leggen.', 'Your name, email address and the time you picked. Needed to set up your appointment.')}</li>
+<li><b>{p('Bellen, mailen en WhatsApp.', 'Phone, email and WhatsApp.')}</b> {p('Je nummer of e-mailadres en wat je me schrijft. WhatsApp heeft daarbij zijn eigen privacyregels.', 'Your number or email address and what you write to me. WhatsApp has its own privacy rules for that.')}</li>
+<li><b>{p('Mediation.', 'Mediation.')}</b> {p('De gegevens die nodig zijn voor de mediationovereenkomst en de gesprekken. Daarvoor geldt ook de geheimhouding uit die overeenkomst.', 'The data needed for the mediation agreement and the conversations. The confidentiality clause in that agreement applies as well.')}</li>
+</ul>
+<p>{p('Dit mag ik doen omdat het nodig is om een afspraak of overeenkomst met je te maken en uit te voeren, of omdat ik een gerechtvaardigd belang heb om je vraag te beantwoorden. Zet liever geen gevoelige details in het formulier. Die bespreken we als we elkaar spreken.', 'I may do this because it is needed to make and carry out an appointment or agreement with you, or because I have a legitimate interest in answering your question. Please leave sensitive details out of the form. We’ll discuss those when we talk.')}</p>
+<h2>{p('Wie mij helpt', 'Who helps me')}</h2>
+<ul>
+<li><b>HubSpot</b> {p('verzorgt het formulier en de agenda. HubSpot kan de gegevens in de Verenigde Staten opslaan en bij het laden cookies plaatsen.', 'provides the form and the calendar. HubSpot may store the data in the United States and may set cookies when it loads.')}</li>
+<li><b>Hostinger</b> {p('host deze website en verwerkt daarbij technische gegevens, zoals je IP-adres.', 'hosts this website and processes technical data for that, such as your IP address.')}</li>
+</ul>
+<p>{p('Ik verkoop je gegevens niet. Ik neem geen beslissingen over je met een computer.', 'I don’t sell your data. I don’t make automated decisions about you.')}</p>
+<h2>{p('Hoe lang ik ze bewaar', 'How long I keep it')}</h2>
+<p>{p('Niet langer dan nodig is of dan de wet voorschrijft.', 'No longer than needed, or than the law requires.')} <Ph text={p('Bewaartermijnen volgen', 'Retention periods to follow')} /></p>
+<h2>{p('Jouw rechten', 'Your rights')}</h2>
+<p>{p('Je mag je gegevens inzien, verbeteren, laten verwijderen of meenemen. Je mag ook bezwaar maken. Mail me op', 'You may see, correct, delete or take your data with you. You may also object. Email me at')} <a href={`mailto:${mail}`}>{mail}</a>. {p('Kom je er met mij niet uit? Dan kun je een klacht indienen bij de', 'Can’t work it out with me? Then you can file a complaint with the Dutch data protection authority, the')} <a href="https://www.autoriteitpersoonsgegevens.nl/" target="_blank" rel="noopener">Autoriteit Persoonsgegevens</a>.</p>
+<h2>{p('Wie verantwoordelijk is', 'Who is responsible')}</h2><Company lang={lang} />
+</div></section>
+</Base>

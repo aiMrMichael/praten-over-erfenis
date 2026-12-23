@@ -28,6 +28,7 @@ src/
 │  ├─ phases.ts          De zes kleuren van een conflict
 │  ├─ werkwijze.ts       Stappen van het traject
 │  ├─ faq.ts             Veelgestelde vragen
+│  ├─ mfn.ts             Links naar de officiële MfN-documenten
 │  └─ inspiratie.ts      Voorbeeldposts en -producten
 ├─ components/           Eén component per blok
 │  ├─ Hero, ContactCtas, CtaBand, Fish, Ph, Sources
@@ -35,13 +36,19 @@ src/
 │  └─ Phases, MoodsTeaser, MoodsFull
 ├─ layouts/Base.astro    <head>, header, footer, WhatsApp-knop, site.js
 ├─ views/                Eén template per pagina, met een `lang`-prop
-│  └─ Home, Werkwijze, Mediation, Inspiratie, OverMichael, Contact, Artikel
+│  └─ Home, Werkwijze, Mediation, Inspiratie, OverMichael, Contact, Klachten, Privacy, Artikel
 └─ pages/                Dunne routes: index.astro → <Home lang="nl" />
    └─ en/                Idem voor Engels
 public/assets/           style.css, site.js, logo, favicon, fonts/, img/ (hero's), moods/ (visjes)
 ```
 
 **Tekst aanpassen?** Kijk eerst in `src/data/`. Teksten die maar op één plek staan, staan in de view van die pagina. **Nieuwe pagina?** Maak een view in `src/views/` en twee routes in `src/pages/` en `src/pages/en/`. Zet de link in het menu in `src/i18n/ui.ts`.
+
+## MfN-regels
+
+Het merk en logo "MfN-registermediator" hoort bij Michael als persoon, niet bij de site of de bv (Reglement certificeringsmerk MfN 2023, art. 3). Gebruik daarom altijd `MfnMark.astro` en zet het nooit naast het sitelogo. Vervalt of schorst de inschrijving, dan moet het merk direct van de site: `MfnMark` en de teksten in `faq.ts`, `Klachten.astro` en `OverMichael.astro`.
+
+Bedrijfsgegevens staan in `src/config/site.ts`. Het vestigingsadres ontbreekt nog.
 
 ## Blog en formulier
 
