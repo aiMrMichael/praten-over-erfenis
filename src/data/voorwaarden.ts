@@ -2,7 +2,7 @@
 import type { Lang } from '../i18n/ui';
 import { SITE } from '../config/site';
 
-export const VERSIE: Record<Lang, string> = { nl: '23 december 2026', en: '23 December 2026' };
+export const VERSIE: Record<Lang, string> = { nl: '24 december 2026', en: '24 December 2026' };
 type Section = { id?: string; title: string; items: string[] };
 
 const mail = `<a href="mailto:${SITE.email}">${SITE.email}</a>`;
@@ -27,7 +27,7 @@ export const VOORWAARDEN: Record<Lang, Section[]> = {
       'Op de productpagina staat wat je krijgt en wat je ervoor nodig hebt.',
       'Je mag het bestand gebruiken voor jezelf en je familie, en delen met wie jullie helpt, zoals een notaris. Doorverkopen of openbaar maken mag niet.',
       'Wat je invult, blijft op je eigen apparaat. Ik kan er niet bij en kan het dus ook niet terughalen. Bewaar daarom zelf een werkbestand.',
-      'Een download geeft algemene informatie en een berekening als hulpmiddel. Het is geen juridisch of fiscaal advies. Laat de uitkomst controleren voordat je iets tekent of aangifte doet.',
+      'Een download geeft algemene informatie en een berekening als hulpmiddel. Het is geen juridisch, financieel, fiscaal of notarieel advies. Laat de uitkomst controleren voordat je iets tekent of aangifte doet.',
     ] },
     { id: 'herroepen', title: 'Herroepingsrecht bij downloads', items: [
       'Koop je online, dan heb je normaal 14 dagen bedenktijd. In die tijd mag je de koop herroepen, zonder reden.',
@@ -42,7 +42,7 @@ export const VOORWAARDEN: Record<Lang, Section[]> = {
       'We beginnen pas als iedereen de mediationovereenkomst heeft getekend. Daarin staan de prijs, de geheimhouding en wat er geldt als je een afspraak verzet of afzegt.',
       ...(reg ? ['Op de mediation is het MfN-Mediationreglement van toepassing.'] : []),
       'Meedoen is vrijwillig. Iedereen mag op elk moment stoppen.',
-      'Ik begeleid het gesprek en kies geen kant. Ik neem geen besluiten voor jullie en geef geen juridisch of fiscaal advies. Dat jullie eruit komen, kan ik niet beloven.',
+      'Ik begeleid het gesprek en kies geen kant. Ik neem geen besluiten voor jullie en geef geen juridisch, financieel, fiscaal of notarieel advies. Dat jullie eruit komen, kan ik niet beloven.',
       'Kan ik zelf niet, bijvoorbeeld door ziekte? Dan kies je: een nieuwe datum, of je geld terug voor het deel dat niet doorgaat.',
     ] },
     { title: 'Herroepingsrecht bij mediation', items: [
@@ -83,7 +83,7 @@ export const VOORWAARDEN: Record<Lang, Section[]> = {
       'The product page tells you what you get and what you need to use it.',
       'You may use the file for yourself and your family, and share it with those who help you, such as a notary. You may not resell it or make it public.',
       'What you fill in stays on your own device. I can’t see it, so I can’t recover it either. Please keep a work file yourself.',
-      'A download gives general information and a calculation to guide you. It is not legal or tax advice. Have the outcome checked before you sign anything or file a return.',
+      'A download gives general information and a calculation to guide you. It is not legal, financial, tax or notarial advice. Have the outcome checked before you sign anything or file a return.',
     ] },
     { id: 'herroepen', title: 'Right of withdrawal for downloads', items: [
       'When you buy online, you normally have a 14-day cooling-off period. During that time you may withdraw from the purchase without giving a reason.',
@@ -98,7 +98,7 @@ export const VOORWAARDEN: Record<Lang, Section[]> = {
       'We only start once everyone has signed the mediation agreement. It sets out the price, the confidentiality and what applies if you move or cancel an appointment.',
       ...(reg ? ['The MfN Mediation Regulations apply to the mediation.'] : []),
       'Taking part is voluntary. Anyone may stop at any time.',
-      'I guide the conversation and don’t take sides. I don’t decide for you and don’t give legal or tax advice. I can’t promise that you will reach an agreement.',
+      'I guide the conversation and don’t take sides. I don’t decide for you and don’t give legal, financial, tax or notarial advice. I can’t promise that you will reach an agreement.',
       'If I can’t make it, for example because I’m ill, you choose: a new date, or your money back for the part that doesn’t take place.',
     ] },
     { title: 'Right of withdrawal for mediation', items: [

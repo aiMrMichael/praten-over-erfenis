@@ -656,7 +656,7 @@
         <button type="button" class="chip" data-v="gehuwd" data-i18n="chipGehuwd">Gehuwd / geregistreerd</button>
         <button type="button" class="chip" data-v="samenwonend" data-i18n="chipSamen">Samenwonend</button>
       </div>
-      <details class="ib" data-i18n="ibPartner"><summary>ⓘ Gehuwd of samenwonend: wat is het verschil?</summary><div class="ib-body"><p><b>Gehuwd of geregistreerd partner:</b> erft zonder testament een even groot deel als ieder kind. Via de wettelijke verdeling wordt de partner eigenaar van alles; de kinderen krijgen een vordering die pas opeisbaar is bij overlijden of faillissement van de partner.</p><p><b>Samenwonend:</b> erft zonder testament niets. Met een testament wel. Voor de erfbelasting telt een samenwonende partner alleen als partner als aan de voorwaarden is voldaan, bijvoorbeeld een notarieel samenlevingscontract met wederzijdse zorgplicht en minimaal zes maanden op hetzelfde adres ingeschreven. Anders gelden de tarieven voor overige verkrijgers (30% / 40%).</p><div class="bron"><b>Bron:</b> Art. 4:10 en 4:13 BW · art. 1a Successiewet 1956</div></div></details>
+      <details class="ib" data-i18n="ibPartner"><summary>ⓘ Gehuwd of samenwonend: wat is het verschil?</summary><div class="ib-body"><p><b>Gehuwd of geregistreerd partner:</b> erft zonder testament een even groot deel als ieder kind. Via de wettelijke verdeling wordt de partner eigenaar van alles; de kinderen krijgen een vordering die pas opeisbaar is bij overlijden, faillissement of schuldsanering van de partner.</p><p><b>Samenwonend:</b> erft zonder testament niets. Met een testament wel. Voor de erfbelasting telt een samenwonende partner alleen als partner als aan de voorwaarden is voldaan, bijvoorbeeld een notarieel samenlevingscontract met wederzijdse zorgplicht en minimaal zes maanden op hetzelfde adres ingeschreven. Anders gelden de tarieven voor overige verkrijgers (30% / 40%).</p><div class="bron"><b>Bron:</b> Art. 4:10 en 4:13 BW · art. 1a Successiewet 1956</div></div></details>
       <div id="partnerExtra" class="hidden">
         <div id="samenwonendBlok" class="hidden">
           <div class="melding let" style="margin:12px 0 4px" data-i18n="samenLet"><b>Let op:</b> een samenwonende partner erft zonder testament niets (art. 4:10 BW). Via een testament wel.</div>
@@ -823,7 +823,7 @@ const STATIC_EN = {
   s4Lijnen: "Choose the lines of succession", s4LijnenSub: "Enter who there is. The tool then determines who inherits by law.",
   tLijn1: `<span class="dot"></span>First line: partner, children, grandchildren`,
   lPartner: "Partner of the deceased", chipGeen: "No partner", chipGehuwd: "Married / registered", chipSamen: "Cohabiting",
-  ibPartner: `<summary>ⓘ Married or cohabiting: what is the difference?</summary><div class="ib-body"><p><b>Married or registered partner:</b> without a will inherits the same share as each child. Under the statutory division (wettelijke verdeling) the partner becomes the owner of everything; the children receive a claim that only becomes payable on the death or bankruptcy of the partner.</p><p><b>Cohabiting:</b> inherits nothing without a will; with a will they can. For inheritance tax, a cohabiting partner only counts as a partner if the conditions are met, for example a notarial cohabitation agreement with a mutual duty of care and at least six months registered at the same address. Otherwise the rates for other beneficiaries apply (30% / 40%).</p><div class="bron"><b>Source:</b> Art. 4:10 and 4:13 Dutch Civil Code (BW) · art. 1a Inheritance Tax Act 1956</div></div>`,
+  ibPartner: `<summary>ⓘ Married or cohabiting: what is the difference?</summary><div class="ib-body"><p><b>Married or registered partner:</b> without a will inherits the same share as each child. Under the statutory division (wettelijke verdeling) the partner becomes the owner of everything; the children receive a claim that only becomes payable on the death, bankruptcy or debt restructuring of the partner.</p><p><b>Cohabiting:</b> inherits nothing without a will; with a will they can. For inheritance tax, a cohabiting partner only counts as a partner if the conditions are met, for example a notarial cohabitation agreement with a mutual duty of care and at least six months registered at the same address. Otherwise the rates for other beneficiaries apply (30% / 40%).</p><div class="bron"><b>Source:</b> Art. 4:10 and 4:13 Dutch Civil Code (BW) · art. 1a Inheritance Tax Act 1956</div></div>`,
   samenLet: `<b>Note:</b> a cohabiting partner inherits nothing without a will (art. 4:10 BW). With a will they can.`,
   samenSpan: "Notarial cohabitation agreement with a mutual duty of care and at least 6 months registered at the same address, then counts as a partner for tax purposes. This also applies without an agreement, after at least 5 years registered at the same address",
   lPensioen: "Value of the partner's survivor's pension (optional)",
@@ -863,7 +863,7 @@ const CHECK_EN = {
   2: { t:"Financial assets, investments & banking", intro:"A complete overview of accounts, securities and policies prevents assets from going unnoticed.",
     items:["Overview of bank accounts, in the Netherlands and abroad","Securities portfolios and investment accounts","Loans granted and received (receivables and debts)","Life insurance policies paying out on death","Pension entitlements and annuities"],
     callouts:[{l:"Note", t:"An account at a less well-known bank is easily missed. Go through a full year of statements."}],
-    legal:{t:"Be careful about acting before you have officially made your choice: certain actions (such as transferring money or paying the deceased's debts from a joint account) can already count as 'unconditional acceptance', making you personally liable for the debts of the estate without realising it.", bron:"Art. 4:190 and 4:192 BW"} },
+    legal:{t:"Be careful about acting before you have officially made your choice: selling or giving away the deceased's belongings, or using money from the account for yourself, can already count as 'unconditional acceptance', making you personally liable for the debts of the estate. Does a bill need to be paid? Check with the notary first.", bron:"Art. 4:190 and 4:192 BW"} },
   3: { t:"Jewellery, watches & valuables", intro:"The market value of precious metals and watches fluctuates; an old policy rarely tells the current story.",
     items:["Valuation reports and certificates (diamonds, precious metals)","Purchase receipts or provenance documentation","Insured value compared with current market value","Safe-deposit box or storage location","Recent revaluation"],
     callouts:[{l:"Note", t:"The insured value is not the market value. Is the policy a few years old? Then have it valued again."}],
@@ -885,7 +885,7 @@ const CHECK_EN = {
     items:["Articles of association and shareholders' agreement","Valuation report of the business","Continuation arrangement / business succession relief (BOR)","Trademark, patent and domain registrations (KVK/BOIP)","Running contracts, powers of attorney and signing authority"],
     callouts:[{l:"Note", t:"For a €2 million business, a 15% difference in valuation can already mean €300,000."}],
     scripts:[{c:"When the will provides something different from the shareholders' agreement", q:"I see that the will and the shareholders' agreement don't say quite the same thing here. Before we take a position on this, I'd like us to have it looked into together by someone who looks at it independently.", w:"This frames the difference as something to investigate together, not as an accusation."}],
-    legal:{t:"Children of the deceased always keep their right to their statutory share (legitieme portie), half of their intestate share, in money, regardless of what the will or shareholders' agreement provides on business succession.", bron:"Art. 4:63 and 4:65 BW"} },
+    legal:{t:"Children of the deceased always keep their right to their statutory share (legitieme portie), half of their intestate share, in money, regardless of what the will or shareholders' agreement provides on business succession.", bron:"Art. 4:63, 4:64 and 4:80 BW"} },
   8: { t:"Crypto & digital assets", intro:"Without access to passwords or seed phrases, digital assets are practically unreachable.",
     items:["Crypto wallets: exchange accounts and hardware wallets","Seed phrases / recovery phrases and where they are kept","Domain names and online business assets","Cloud storage with financial or personal documents","Password manager or digital vault"],
     callouts:[{l:"Note", t:"A €50,000 wallet without a recovery phrase is, in practice, €50,000 that will never come back."}],
@@ -935,13 +935,13 @@ const CHECK_EN = {
     legal:{t:"Claims of the deceased pass to the heirs and fall into the estate. A death benefit from the employer goes directly to the surviving relatives and falls outside the estate.", bron:"Art. 4:182 BW · art. 7:674 BW"} },
   21: { t:"Gifts during lifetime", intro:"What the deceased gave to heirs or others during his or her lifetime, in money or in kind.",
     items:["Deeds of gift and bank statements","Gift tax returns from previous years","Gifts in the 180 days before death","Gifts on paper (acknowledgement of debt)","Agreements on collation (inbreng) in the division"],
-    legal:{t:"Gifts count towards the calculation of the statutory share. A gift made in the 180 days before death is treated as an acquisition by inheritance for inheritance tax; gift tax paid is then credited.", bron:"Art. 4:65 and 4:67 BW · art. 12 Inheritance Tax Act 1956"} },
+    legal:{t:"Gifts to children always count towards the statutory share; other gifts usually only if made in the five years before death. What a child received is deducted from that child's own statutory share. Customary gifts that are not excessive do not count. A gift made in the 180 days before death is treated as an acquisition by inheritance for inheritance tax; gift tax paid is then credited.", bron:"Art. 4:65, 4:67, 4:69 and 4:70 BW · art. 12 Inheritance Tax Act 1956"} },
   22: { t:"Contracts & ongoing obligations", intro:"Rent, energy, phone, subscriptions, memberships and insurance policies that continue after death.",
     items:["List of fixed costs from the bank statements","Tenancy agreement for the home","Energy, water, internet and phone","Subscriptions and memberships","Cancel or transfer insurance policies"],
     legal:{t:"Did the deceased live alone in a rented home? Then the tenancy ends by itself at the end of the second month after the death. Heirs can already end it by the end of the first month. A partner or housemate can sometimes stay.", bron:"Art. 7:268 BW"} },
   23: { t:"Personal documents & keys", intro:"Will, codicil, identity documents, keys, safe and login details: the documents with which the administration begins.",
     items:["Checked with the Central Wills Register whether there is a will","Location of the original will (with the notary)","Codicil found?","Passport and ID card: hand in to the municipality","Safe keys and bank safe-deposit box","Certificate of inheritance or executor's certificate needed?"],
-    legal:{t:"A codicil is a handwritten, dated and signed document. It can only cover legacies of clothing, personal items, certain jewellery, household contents and books, and the funeral.", bron:"Art. 4:97 BW"} },
+    legal:{t:"A codicil is a handwritten, dated and signed document. It can only cover legacies of clothing, personal items, certain jewellery, household contents and books. Funeral wishes can be recorded this way too.", bron:"Art. 4:97 BW · art. 18 and 19 Burial and Cremation Act (Wet op de lijkbezorging)"} },
   24: { t:"Pending claims & insurance payouts", intro:"Pending proceedings, damage claims and payouts to which the deceased was entitled.",
     items:["Correspondence with lawyer or legal expenses insurer","Case numbers and current status","Running deadlines in proceedings","Payments still made after the death","Who takes over the proceedings on behalf of the heirs?"],
     legal:{t:"Rights and obligations arising from pending proceedings pass to the heirs. A claim for non-material damages (smartengeld) only passes if the deceased informed the other party before death that he wanted compensation.", bron:"Art. 6:95(2) BW"} },
@@ -954,7 +954,7 @@ const CHECK_EN = {
   27: { t:"Special instructions", intro:"Everything the deceased wished, about the funeral, specific items, the care of a pet or a person, the home, how to divide, or anything else, whether or not the wish is legally binding.",
     items:["Will checked for wishes and conditions (lasten)","Searched for a codicil (handwritten, dated and signed)","Funeral wishes checked (living will, funeral policy, conversations)","Letters, notes or messages with wishes collected","Verbal wishes written down: who heard them and when?","All heirs informed of the wishes that exist"],
     callouts:[{l:"Note", t:"Record for each wish where it is laid down: in the will, in a codicil, in a letter or only verbally. That determines whether the wish is enforceable."}],
-    legal:{t:"A wish is only binding if it is in a will, for example as a condition (last) that an heir or legatee must carry out, or, for a limited number of matters, in a codicil (funeral, clothing, personal items, certain jewellery, household contents and books). Wishes in a letter or made verbally are morally weighty, but not legally enforceable.", bron:"Art. 4:97 and 4:130 BW"} },
+    legal:{t:"A wish is only binding if it is in a will, for example as a condition (last) that an heir or legatee must carry out, or, for a limited number of matters, in a codicil (funeral, clothing, personal items, certain jewellery, household contents and books). Wishes in a letter or made verbally are morally weighty, but not legally enforceable.", bron:"Art. 4:97 and 4:130 BW · art. 18 and 19 Burial and Cremation Act"} },
 };
 
 /* ---------- Erfklassen (Engels) — op interne sleutel n ---------- */
@@ -980,7 +980,7 @@ const INV_EN = {
   16: { t:"Receivables & amounts due", wat:"salary/benefits still to be received, tax refund.", doc:"payslip, Tax Administration correspondence.", waar:"employer, Tax Administration.", hint:"Adds to the assets.", vb:"e.g. Tax refund" },
   20: { t:"Pending claims & insurance payouts", wat:"pending proceedings, personal injury claims, payouts arising from the death itself.", doc:"lawyer correspondence, case number, policy conditions.", waar:"own lawyer or legal expenses insurer.", hint:"Payouts and claims that fall into the estate.", vb:"e.g. Personal injury payout" },
   21: { t:"Funeral & administration costs", wat:"funeral, notary, executor, appraiser.", doc:"invoices, notary's quote.", waar:"funeral director, notary.", hint:"Deducted from the estate. For inheritance tax, only funeral costs are deductible.", vb:"e.g. Funeral" },
-  17: { t:"Gifts during lifetime", wat:"gifts to heirs in recent years, amount and date.", doc:"deed of gift, bank statements, gift tax return.", waar:"own records, notary.", hint:"Does not count towards the estate, but does count towards the children's statutory share (art. 4:65 and 4:67 BW). The calculation takes it into account there.", vb:"e.g. Gift to Anna (2022)" },
+  17: { t:"Gifts during lifetime", wat:"gifts to heirs in recent years, amount and date.", doc:"deed of gift, bank statements, gift tax return.", waar:"own records, notary.", hint:"Does not count towards the estate, but often does count towards the children's statutory share (art. 4:67 and 4:70 BW). Enter the date and recipient so the tool can include it correctly.", vb:"e.g. Gift to Anna (2022)" },
   18: { t:"Contracts & ongoing obligations", wat:"subscriptions, memberships, letting to third parties.", doc:"contracts, latest invoices.", waar:"own records / mailbox of the deceased.", hint:"Amounts still payable: outstanding bills, notice periods.", vb:"e.g. Energy bill" },
   19: { t:"Personal documents & keys", wat:"will/codicil + location of the original, passport, safe keys, login details.", doc:"these are the documents. Does everyone know where they are?", waar:"Central Wills Register, own safe.", hint:"No monetary value. Just record what there is and where it is kept.", vb:"e.g. Will, original with the notary" },
 };
@@ -1029,7 +1029,7 @@ const CHECK = [
   { n:2, t:"Financieel vermogen, beleggingen & bankzaken", intro:"Een volledig overzicht van rekeningen, effecten en polissen voorkomt dat vermogen onopgemerkt blijft.",
     items:["Overzicht bankrekeningen, in Nederland én buitenland","Effectenportefeuilles en beleggingsdepots","Leningen u/g en o/g (vorderingen en schulden)","Levensverzekeringen met uitkering bij overlijden","Pensioenaanspraken en lijfrentes"],
     callouts:[{l:"Let op", t:"Een rekening bij een minder bekende bank zie je zo over het hoofd. Loop de afschriften van een heel jaar na."}], scripts:[],
-    legal:{t:"Let op bij handelen vóórdat je officieel hebt gekozen: bepaalde handelingen (zoals geld overboeken of schulden van de overledene voldoen vanaf een gezamenlijke rekening) kunnen al gelden als ‘zuiver aanvaarden’, waarmee je ook privé aansprakelijk wordt voor schulden van de nalatenschap, zonder dat je het doorhebt.", bron:"Art. 4:190 en 4:192 BW"} },
+    legal:{t:"Let op bij handelen vóórdat je officieel hebt gekozen: spullen van de overledene verkopen of weggeven, of geld van de rekening voor jezelf gebruiken, kan al gelden als ‘zuiver aanvaarden’, waarmee je ook privé aansprakelijk wordt voor schulden van de nalatenschap. Moet er een rekening betaald worden? Overleg eerst met de notaris.", bron:"Art. 4:190 en 4:192 BW"} },
   { n:3, t:"Sieraden, horloges & kostbaarheden", intro:"Marktwaarde van edelmetaal en horloges fluctueert; een oude polis vertelt zelden het huidige verhaal.",
     items:["Taxatierapporten en certificaten (diamant, edelmetaal)","Aankoopbonnen of herkomstdocumentatie","Verzekeringswaarde vergeleken met huidige marktwaarde","Veiligheidsdepot of bewaarplaats","Recente hertaxatie"],
     callouts:[{l:"Let op", t:"De verzekerde waarde is niet de marktwaarde. Is de polis al wat ouder? Laat dan opnieuw taxeren."}], scripts:[],
@@ -1051,7 +1051,7 @@ const CHECK = [
     items:["Statuten en aandeelhoudersovereenkomst","Waarderingsrapport van de onderneming","Voortzettingsregeling / bedrijfsopvolging (BOR)","Merk-, octrooi- en domeinregistraties (KVK/BOIP)","Lopende contracten, volmachten en tekenbevoegdheid"],
     callouts:[{l:"Let op", t:"Bij een onderneming van €2 miljoen kan een waarderingsverschil van 15% al gaan over €300.000."}],
     scripts:[{c:"Als het testament iets anders regelt dan de aandeelhoudersovereenkomst", q:"Ik zie dat het testament en de aandeelhoudersovereenkomst hier niet helemaal hetzelfde zeggen. Voordat we hierover een standpunt innemen, wil ik dat we dit samen laten uitzoeken door iemand die er onafhankelijk naar kijkt.", w:"Dit benoemt het verschil als een gezamenlijk uitzoekpunt, niet als een verwijt."}],
-    legal:{t:"Kinderen van de erflater houden altijd recht op hun legitieme portie, de helft van hun wettelijk erfdeel, in geld, ongeacht wat testament of aandeelhoudersovereenkomst over bedrijfsopvolging regelt.", bron:"Art. 4:63 en 4:65 BW"} },
+    legal:{t:"Kinderen van de erflater houden altijd recht op hun legitieme portie, de helft van hun wettelijk erfdeel, in geld, ongeacht wat testament of aandeelhoudersovereenkomst over bedrijfsopvolging regelt.", bron:"Art. 4:63, 4:64 en 4:80 BW"} },
   { n:8, t:"Crypto & digitaal vermogen", intro:"Zonder toegang tot wachtwoorden of seed phrases is digitaal vermogen praktisch onbereikbaar.",
     items:["Cryptowallets: exchange-accounts en hardware wallets","Seed phrases / herstelzinnen en waar deze bewaard zijn","Domeinnamen en online bedrijfsmiddelen","Cloudopslag met financiële of persoonlijke documenten","Wachtwoordmanager of digitale kluis"],
     callouts:[{l:"Let op", t:"Een wallet van €50.000 zonder herstelzin is in de praktijk €50.000 die nergens meer terugkomt."}],
@@ -1109,7 +1109,7 @@ const CHECK = [
   { n:21, t:"Schenkingen tijdens leven", intro:"Wat de erflater tijdens zijn leven aan erfgenamen of anderen heeft geschonken, in geld of in goederen.",
     items:["Schenkingsakten en bankafschriften","Aangiften schenkbelasting van eerdere jaren","Schenkingen in de 180 dagen vóór het overlijden","Schenkingen op papier (schuldigerkenning)","Afspraken over inbreng bij de verdeling"],
     callouts:[], scripts:[],
-    legal:{t:"Schenkingen tellen mee bij de berekening van de legitieme portie. Een schenking in de 180 dagen vóór het overlijden wordt voor de erfbelasting gezien als een erfrechtelijke verkrijging; betaalde schenkbelasting wordt dan verrekend.", bron:"Art. 4:65 en 4:67 BW · art. 12 Successiewet 1956"} },
+    legal:{t:"Schenkingen aan kinderen tellen altijd mee bij de legitieme portie, andere schenkingen meestal alleen als ze in de vijf jaar vóór het overlijden zijn gedaan. Wat een kind zelf kreeg, gaat van zijn eigen legitieme portie af. Gebruikelijke, niet bovenmatige giften tellen niet mee. Een schenking in de 180 dagen vóór het overlijden wordt voor de erfbelasting gezien als een erfrechtelijke verkrijging; betaalde schenkbelasting wordt dan verrekend.", bron:"Art. 4:65, 4:67, 4:69 en 4:70 BW · art. 12 Successiewet 1956"} },
   { n:22, t:"Contracten & lopende verplichtingen", intro:"Huur, energie, telefoon, abonnementen, lidmaatschappen en verzekeringen die na het overlijden doorlopen.",
     items:["Lijst van vaste lasten uit de bankafschriften","Huurcontract van de woning","Energie, water, internet en telefoon","Abonnementen en lidmaatschappen","Verzekeringen opzeggen of overzetten"],
     callouts:[], scripts:[],
@@ -1117,7 +1117,7 @@ const CHECK = [
   { n:23, t:"Persoonlijke documenten & sleutels", intro:"Testament, codicil, identiteitsbewijzen, sleutels, kluis en inloggegevens: de stukken waar de afwikkeling mee begint.",
     items:["Bij het Centraal Testamentenregister nagevraagd of er een testament is","Locatie van het originele testament (bij de notaris)","Codicil gevonden?","Paspoort en ID-kaart: inleveren bij de gemeente","Kluissleutels en bankkluis","Verklaring van erfrecht of executeursverklaring nodig?"],
     callouts:[], scripts:[],
-    legal:{t:"Een codicil is een eigenhandig geschreven, gedagtekend en ondertekend stuk. Het kan alleen gaan over legaten van kleding, lijfstoebehoren, bepaalde sieraden, inboedelzaken en boeken, en over de uitvaart.", bron:"Art. 4:97 BW"} },
+    legal:{t:"Een codicil is een eigenhandig geschreven, gedagtekend en ondertekend stuk. Het kan alleen gaan over legaten van kleding, lijfstoebehoren, bepaalde sieraden, inboedelzaken en boeken. Ook wensen voor de uitvaart kun je zo vastleggen.", bron:"Art. 4:97 BW · art. 18 en 19 Wet op de lijkbezorging"} },
   { n:24, t:"Lopende claims & verzekeringsuitkeringen", intro:"Lopende procedures, schadeclaims en uitkeringen waar de erflater recht op had.",
     items:["Correspondentie met advocaat of rechtsbijstandverzekeraar","Dossiernummers en stand van zaken","Lopende termijnen in procedures","Uitkeringen die na het overlijden nog worden betaald","Wie neemt de procedure namens de erfgenamen over?"],
     callouts:[], scripts:[],
@@ -1133,7 +1133,7 @@ const CHECK = [
   { n:27, t:"Bijzondere instructies", intro:"Alles wat de erflater heeft gewenst, over de uitvaart, specifieke voorwerpen, de zorg voor een huisdier of een persoon, de woning, de manier van verdelen of wat dan ook, ongeacht of de wens juridisch bindend is.",
     items:["Testament nagelezen op wensen en lasten","Gezocht naar een codicil (eigenhandig geschreven, gedagtekend en ondertekend)","Uitvaartwensen nagegaan (wilsverklaring, uitvaartpolis, gesprekken)","Brieven, notities of berichten met wensen verzameld","Mondelinge wensen opgeschreven: wie heeft ze gehoord en wanneer?","Alle erfgenamen geïnformeerd over de wensen die er zijn"],
     callouts:[{l:"Let op", t:"Leg per wens vast waar hij staat: in het testament, in een codicil, in een brief of alleen mondeling. Dat bepaalt of de wens afdwingbaar is."}], scripts:[],
-    legal:{t:"Een wens is alleen bindend als hij in een testament staat, bijvoorbeeld als last die een erfgenaam of legataris moet uitvoeren, of, voor een beperkt aantal zaken, in een codicil (uitvaart, kleding, lijfstoebehoren, bepaalde sieraden, inboedel en boeken). Wensen in een brief of mondeling zijn moreel zwaarwegend, maar juridisch niet afdwingbaar.", bron:"Art. 4:97 en 4:130 BW"} },
+    legal:{t:"Een wens is alleen bindend als hij in een testament staat, bijvoorbeeld als last die een erfgenaam of legataris moet uitvoeren, of, voor een beperkt aantal zaken, in een codicil (uitvaart, kleding, lijfstoebehoren, bepaalde sieraden, inboedel en boeken). Wensen in een brief of mondeling zijn moreel zwaarwegend, maar juridisch niet afdwingbaar.", bron:"Art. 4:97 en 4:130 BW · art. 18 en 19 Wet op de lijkbezorging"} },
 ];
 const CHECKMAP = Object.fromEntries(CHECK.map(c => [c.n, c]));
 
@@ -1165,7 +1165,7 @@ const INV = [
   { n:16, nr:19, tier:"c", t:"Vorderingen & te ontvangen bedragen", teken:1, cl:[20], wat:"nog te ontvangen loon/uitkering, belastingteruggave.", doc:"loonstrook, correspondentie Belastingdienst.", waar:"werkgever, Belastingdienst.", hint:"Telt op bij de bezittingen.", vb:"bijv. Belastingteruggave" },
   { n:20, nr:20, tier:"c", t:"Lopende claims & verzekeringsuitkeringen", teken:1, cl:[24], wat:"lopende procedures, letselschadeclaims, uitkering na overlijden zelf.", doc:"correspondentie advocaat, dossiernummer, polisvoorwaarden.", waar:"eigen advocaat of rechtsbijstandverzekeraar.", hint:"Uitkeringen en claims die in de nalatenschap vallen.", vb:"bijv. Uitkering letselschade" },
   { n:21, nr:21, tier:"c", t:"Uitvaart- & afwikkelingskosten", teken:-1, cl:[25], wat:"uitvaart, notaris, executeur, taxateur.", doc:"facturen, offerte notaris.", waar:"uitvaartondernemer, notaris.", hint:"Gaan af van de nalatenschap. Voor de erfbelasting tellen alleen uitvaartkosten als aftrek.", vb:"bijv. Uitvaart" },
-  { n:17, nr:22, tier:"p", t:"Schenkingen tijdens leven", teken:0, cl:[21], wat:"schenkingen aan erfgenamen afgelopen jaren, bedrag en datum.", doc:"schenkingsakte, bankafschriften, aangifte schenkbelasting.", waar:"eigen administratie, notaris.", hint:"Telt niet mee in de nalatenschap, wél bij de legitieme portie van kinderen (art. 4:65 en 4:67 BW). De berekening neemt dit daar mee.", vb:"bijv. Schenking aan Anna (2022)" },
+  { n:17, nr:22, tier:"p", t:"Schenkingen tijdens leven", teken:0, cl:[21], wat:"schenkingen aan erfgenamen afgelopen jaren, bedrag en datum.", doc:"schenkingsakte, bankafschriften, aangifte schenkbelasting.", waar:"eigen administratie, notaris.", hint:"Telt niet mee in de nalatenschap, vaak wél bij de legitieme portie van kinderen (art. 4:67 en 4:70 BW). Vul datum en ontvanger in, dan rekent de tool dit goed mee.", vb:"bijv. Schenking aan Anna (2022)" },
   { n:18, nr:23, tier:"p", t:"Contracten & lopende verplichtingen", teken:-1, cl:[22], wat:"abonnementen, lidmaatschappen, verhuur aan derden.", doc:"contracten, laatste facturen.", waar:"eigen administratie / mailbox overledene.", hint:"Nog te betalen bedragen: openstaande rekeningen, opzegtermijnen.", vb:"bijv. Energierekening" },
   { n:19, nr:24, tier:"p", t:"Persoonlijke documenten & sleutels", teken:null, cl:[23], wat:"testament/codicil + locatie origineel, paspoort, kluissleutels, inloggegevens.", doc:"dit zíjn de documenten. Weet iedereen waar ze liggen?", waar:"Centraal Testamentenregister, eigen kluis.", hint:"Geen geldwaarde. Alleen vastleggen wat er is en waar het ligt.", vb:"bijv. Testament, origineel bij notaris" },
 ];
@@ -1778,6 +1778,25 @@ function schenkingen180() {
   }).filter(x => x.dagen >= 0 && x.dagen < 180);
 }
 function schenkingenTotaal() { return C().waardeModus === "inv" ? invTotalen().schenk : 0; }
+/* Giften voor de legitieme portie. Aan een legitimaris: altijd (art. 4:67 sub d BW), en in mindering op zijn eigen portie
+   (art. 4:70). Aan anderen: alleen binnen vijf jaar voor het overlijden (sub e). Datum of ontvanger onbekend: telt mee. */
+function giftenLegitiem(stammen) {
+  const uit = { totaal: 0, perStam: {}, buiten: 0, onzeker: 0 };
+  if (C().waardeModus !== "inv" || !kOn(17)) return uit;
+  const grens = S.g.erfOverl ? plusMaanden(S.g.erfOverl, -60) : null;
+  (S.inv.rows[17] || []).forEach(r => {
+    const bedrag = num(r.val);
+    if (!bedrag) return;
+    const m = /^k(\d+)(g\d+)?$/.exec(r.ontv || "");
+    const stam = m && stammen.find(x => x.i === +m[1] && (!m[2] || !x.k.leeft));
+    if (stam) { uit.perStam[stam.i] = (uit.perStam[stam.i] || 0) + bedrag; uit.totaal += bedrag; return; }
+    const datum = r.sdat ? new Date(r.sdat + "T12:00:00") : null;
+    if (r.ontv && datum && grens && datum < grens) { uit.buiten += bedrag; return; }
+    if (!r.ontv || !datum || !grens) uit.onzeker += bedrag;
+    uit.totaal += bedrag;
+  });
+  return uit;
+}
 function legatenLijst() {
   const L = [];
   INV.filter(k => k.teken === "L" && kOn(k.n)).forEach(k => (S.inv.rows[k.n] || []).forEach((r, i) => {
@@ -1993,16 +2012,17 @@ function testamentVerdeling(N, base) {
   const gehuwd = c.partner === "gehuwd";
   const stammen = stammenKinderen();
   const units = (gehuwd ? 1 : 0) + stammen.length;
-  const legitTekort = [];
+  const legitTekort = [], giften = giftenLegitiem(stammen);
   if (stammen.length) {
-    const legit = 0.5 * (1 / units) * (N + schenkingenTotaal());
+    const portie = 0.5 * (1 / units) * (N + giften.totaal);
     stammen.forEach(({ k, i }) => {
+      const legit = Math.max(0, portie - (giften.perStam[i] || 0));
       const ontvangen = res.filter(r => (r.rol === "kind" && r.id === "k" + i) || (r.stam === i && r.rol === "kleinkind")).reduce((a, r) => a + r.share * base, 0);
       if (ontvangen + 0.5 < legit) legitTekort.push({ naam: k.leeft ? k.naam : tl(`de kinderen van ${k.naam}`, `the children of ${k.naam}`), ontvangen, legit, kindId: k.leeft ? "k" + i : null });
     });
   }
   if (c.partner === "samenwonend" && !c.samenVoldoet) notes.push(tl(`<b>Samenwonende partner zonder notarieel samenlevingscontract</b> valt fiscaal onder "overige verkrijgers": vrijstelling ${fmt(tariefKeuze().v.overig)} en 30–40% erfbelasting.`, `<b>Cohabiting partner without a notarial cohabitation agreement</b> falls under "other beneficiaries" for tax purposes: exemption ${fmt(tariefKeuze().v.overig)} and 30–40% inheritance tax.`));
-  return { res, groep:"t", notes, legitTekort };
+  return { res, groep:"t", notes, legitTekort, giften: stammen.length ? giften : null };
 }
 
 function aantalErfgenamen() {
@@ -2155,8 +2175,8 @@ function renderResultaat(u) {
   if (u.groep === 1) {
     lede = u.wv ? tl("Zonder testament geldt de wettelijke verdeling: de partner krijgt alle goederen, de (klein)kinderen een geldvordering ter grootte van hun erfdeel.", "Without a will the statutory division applies: the partner receives all assets, the (grand)children a monetary claim equal to their share.")
                 : tl("Zonder testament erven de partner en/of de kinderen in gelijke delen; kleinkinderen nemen de plaats in van een overleden kind.", "Without a will the partner and/or the children inherit in equal shares; grandchildren take the place of a deceased child.");
-    legalHtml = tl(`<p>Partner en kinderen erven gelijke delen (art. 4:10 en 4:11 BW). Is een kind overleden, dan erven diens kinderen samen zijn deel (plaatsvervulling, art. 4:12 BW).</p>${u.wv ? `<p><b>Wettelijke verdeling (art. 4:13 BW):</b> de partner wordt eigenaar van alle goederen en draagt de schulden. Ieder kind krijgt een geldvordering op de partner, pas opeisbaar bij diens overlijden of faillissement. De partner kan dit binnen drie maanden ongedaan maken (art. 4:18 BW).</p>` : ""}`,
-      `<p>Partner and children inherit equal shares (art. 4:10 and 4:11 BW). If a child has died, that child's children together inherit their share (representation, art. 4:12 BW).</p>${u.wv ? `<p><b>Statutory division (art. 4:13 BW):</b> the partner becomes the owner of all assets and bears the debts. Each child receives a monetary claim against the partner, which only becomes payable on the partner's death or bankruptcy. The partner can reverse this within three months (art. 4:18 BW).</p>` : ""}`);
+    legalHtml = tl(`<p>Partner en kinderen erven gelijke delen (art. 4:10 en 4:11 BW). Is een kind overleden, dan erven diens kinderen samen zijn deel (plaatsvervulling, art. 4:12 BW).</p>${u.wv ? `<p><b>Wettelijke verdeling (art. 4:13 BW):</b> de partner wordt eigenaar van alle goederen en draagt de schulden. Ieder kind krijgt een geldvordering op de partner, pas opeisbaar bij diens overlijden, faillissement of schuldsanering. De partner kan dit binnen drie maanden ongedaan maken (art. 4:18 BW).</p>` : ""}`,
+      `<p>Partner and children inherit equal shares (art. 4:10 and 4:11 BW). If a child has died, that child's children together inherit their share (representation, art. 4:12 BW).</p>${u.wv ? `<p><b>Statutory division (art. 4:13 BW):</b> the partner becomes the owner of all assets and bears the debts. Each child receives a monetary claim against the partner, which only becomes payable on the partner's death, bankruptcy or debt restructuring. The partner can reverse this within three months (art. 4:18 BW).</p>` : ""}`);
     legalBron = tl("Boek 4 BW, art. 4:10–4:13, 4:18", "Book 4 Dutch Civil Code, art. 4:10–4:13, 4:18");
   } else if (u.groep === 2) {
     lede = tl("Er is geen gehuwde partner en er zijn geen (klein)kinderen. Dan erven ouders, broers en zussen.", "There is no married partner and there are no (grand)children. Parents, brothers and sisters then inherit.");
@@ -2165,14 +2185,14 @@ function renderResultaat(u) {
     legalBron = tl("Boek 4 BW, art. 4:10–4:12", "Book 4 Dutch Civil Code, art. 4:10–4:12");
   } else {
     lede = tl("Verdeling volgens de percentages uit het testament.", "Division according to the percentages in the will.") + (u.legTot ? tl(` Eerst gaan de legaten en donaties eraf (${fmt(u.legTot)}); de erfgenamen verdelen het restant van ${fmt(u.base)}.`, ` First the legacies and donations are deducted (${fmt(u.legTot)}); the heirs divide the remaining ${fmt(u.base)}.`) : "");
-    legalHtml = tl(`<p>Een testament kan afwijken van de wet, maar kinderen houden recht op hun <b>legitieme portie</b>: de helft van hun wettelijk erfdeel, als geldvordering (art. 4:63–4:65 BW). Tegenover een gehuwde partner is die vordering vaak pas opeisbaar na diens overlijden (art. 4:81–4:82 BW). Schenkingen tijdens leven (erfklasse 22) tellen hierin mee (art. 4:65 en 4:67 BW). Legaten verlagen de legitieme portie níet; een legaat dat de legitieme aantast, kan worden verminderd (art. 4:87 e.v. BW).</p>`,
-      `<p>A will can deviate from the law, but children keep their right to their <b>statutory share</b> (legitieme portie): half of their intestate share, as a monetary claim (art. 4:63–4:65 BW). Against a married partner that claim is often only payable after the partner's death (art. 4:81–4:82 BW). Lifetime gifts (category 22) count towards it (art. 4:65 and 4:67 BW). Legacies do not reduce the statutory share; a legacy that infringes it can be reduced (art. 4:87 ff. BW).</p>`);
-    legalBron = tl("Boek 4 BW, art. 4:63–4:67, 4:81–4:82, 4:87", "Book 4 Dutch Civil Code, art. 4:63–4:67, 4:81–4:82, 4:87");
+    legalHtml = tl(`<p>Een testament kan afwijken van de wet, maar kinderen houden recht op hun <b>legitieme portie</b>: de helft van hun wettelijk erfdeel, als geldvordering (art. 4:63, 4:64 en 4:80 BW). Tegenover een gehuwde partner is die vordering vaak pas opeisbaar na diens overlijden (art. 4:81–4:82 BW). Een kind kan die vordering op zijn vroegst zes maanden na het overlijden opeisen (art. 4:81 BW) en moet uiterlijk binnen vijf jaar laten weten dat het dit wil (art. 4:85 BW). Schenkingen aan kinderen tellen altijd mee, andere schenkingen meestal alleen uit de laatste vijf jaar (art. 4:67 BW). Wat een kind zelf kreeg, gaat van zijn legitieme portie af (art. 4:70 BW). Legaten verlagen de legitieme portie níet; een legaat dat de legitieme aantast, kan worden verminderd (art. 4:87 e.v. BW).</p>`,
+      `<p>A will can deviate from the law, but children keep their right to their <b>statutory share</b> (legitieme portie): half of their intestate share, as a monetary claim (art. 4:63, 4:64 and 4:80 BW). Against a married partner that claim is often only payable after the partner's death (art. 4:81–4:82 BW). A child can claim it no earlier than six months after the death (art. 4:81 BW) and must say so within five years at the latest (art. 4:85 BW). Gifts to children always count, other gifts usually only from the last five years (art. 4:67 BW). What a child received is deducted from that child's statutory share (art. 4:70 BW). Legacies do not reduce the statutory share; a legacy that infringes it can be reduced (art. 4:87 ff. BW).</p>`);
+    legalBron = tl("Boek 4 BW, art. 4:63–4:70, 4:81–4:82, 4:85, 4:87", "Book 4 Dutch Civil Code, art. 4:63–4:70, 4:81–4:82, 4:85, 4:87");
   }
   let html = `<div class="res-kop"><h3>${tl("Wie erft wat?", "Who inherits what?")}</h3><button type="button" class="info-btn" id="lbBtn">ⓘ ${tl("Juridisch", "Legal")}</button></div>
     <div class="legal-box" id="lbVerdeling"><div class="ll">${tl("Juridisch aandachtspunt", "Legal point of attention")}</div>${legalHtml}<div class="bron"><b>${tl("Bron:", "Source:")}</b> ${legalBron}</div></div>
     <p class="res-lede">${lede} ${tl("Nalatenschap:", "Estate:")} <b>${fmt(N)}</b>${c.gemeenschap ? tl(" (de helft van het gezamenlijk vermogen)", " (half of the joint estate)") : ""}${c.waardeModus === "inv" ? tl(`, uit de inventarisatie: ${fmt(t.bez)} bezittingen min ${fmt(t.sch)} schulden en kosten`, `, from the inventory: ${fmt(t.bez)} assets minus ${fmt(t.sch)} debts and costs`) : ""}.</p>
-    ${c.waardeModus === "inv" && schenkingenTotaal() && u.groep === "t" ? `<div class="melding let">${tl(`<b>Schenkingen tijdens leven (${fmt(schenkingenTotaal())})</b> tellen mee bij de legitieme portie, niet bij de verdeling of de erfbelasting hieronder.`, `<b>Lifetime gifts (${fmt(schenkingenTotaal())})</b> count towards the statutory share, not towards the division or the inheritance tax below.`)}</div>` : ""}`;
+    ${u.giften && schenkingenTotaal() ? `<div class="melding let">${tl(`<b>Schenkingen tijdens leven:</b> ${fmt(u.giften.totaal)} telt mee bij de legitieme portie, niet bij de verdeling of de erfbelasting hieronder. Wat een kind zelf kreeg, is van zijn eigen legitieme portie afgetrokken.${u.giften.buiten ? ` ${fmt(u.giften.buiten)} telt niet mee, omdat het langer dan vijf jaar vóór het overlijden aan iemand anders is geschonken. Er zijn uitzonderingen (art. 4:67 BW).` : ""}${u.giften.onzeker ? ` Bij ${fmt(u.giften.onzeker)} ontbreekt een datum of ontvanger. Dat bedrag is voor de zekerheid meegeteld.` : ""}`, `<b>Lifetime gifts:</b> ${fmt(u.giften.totaal)} counts towards the statutory share, not towards the division or the inheritance tax below. What a child received has been deducted from that child's own statutory share.${u.giften.buiten ? ` ${fmt(u.giften.buiten)} does not count, because it was given to someone else more than five years before the death. There are exceptions (art. 4:67 BW).` : ""}${u.giften.onzeker ? ` For ${fmt(u.giften.onzeker)} a date or recipient is missing. That amount has been included to be on the safe side.` : ""}`)}</div>` : ""}`;
   if (u.T.soort !== "ok") html += `<div class="melding ${u.T.soort === "fout" ? "fout" : "let"}"><b>${tl("Tarieven:", "Rates:")}</b> ${u.T.melding}</div>`;
   if (u.geenAftrek) html += `<div class="melding let">${tl(`<b>Afwikkelingskosten (${fmt(u.geenAftrek)})</b> gaan van de erfenis af, maar tellen niet als aftrek voor de erfbelasting. Daarom is de belasting berekend over een iets hoger bedrag.`, `<b>Administration costs (${fmt(u.geenAftrek)})</b> are deducted from the inheritance, but not for inheritance tax. That is why the tax is calculated on a slightly higher amount.`)}</div>`;
   if (u.minOnbekend) html += `<div class="melding let">${tl(`<b>Nabestaandenpensioen:</b> de minimale partnervrijstelling voor ${u.T.jaar} staat niet in deze tool. De vrijstelling is verlaagd zonder ondergrens. Laat het bedrag controleren door de notaris.`, `<b>Survivor's pension:</b> the minimum partner exemption for ${u.T.jaar} is not in this tool. The exemption has been reduced without a floor. Have the amount checked by the notary.`)}</div>`;
@@ -2239,13 +2259,13 @@ function renderResultaat(u) {
   }
   if (c.partner !== "geen") {
     html += tl(`<div class="callout vg"><div class="cl-label">Vruchtgebruik? Zo zit het</div><h3>De partner blijft wonen. Maar meestal als eigenaar, niet als vruchtgebruiker</h3><ul>
-      <li><b>Wettelijke verdeling:</b> de gehuwde partner wordt <b>eigenaar</b> van alles. De kinderen krijgen een vordering die pas opeisbaar is bij overlijden of faillissement van de partner (art. 4:13 BW).</li>
+      <li><b>Wettelijke verdeling:</b> de gehuwde partner wordt <b>eigenaar</b> van alles. De kinderen krijgen een vordering die pas opeisbaar is bij overlijden, faillissement of schuldsanering van de partner (art. 4:13 BW).</li>
       <li><b>Hertrouwt de partner?</b> Dan kunnen kinderen goederen opeisen ter waarde van hun vordering, onder voorbehoud van <b>vruchtgebruik</b> voor de partner (art. 4:19 BW).</li>
       <li><b>Passeert een testament de partner?</b> Dan kan de partner <b>vruchtgebruik</b> eisen op woning en inboedel, en zo nodig op andere goederen (art. 4:29–4:30 BW).</li>
       <li><b>Vruchtgebruiktestament:</b> kinderen erven de 'blote eigendom', de partner het vruchtgebruik. De waarde daarvan hangt af van de leeftijd van de partner. Dat rekent deze versie niet uit.</li></ul>
       <div class="bron">Bron: Boek 4 BW, art. 4:13, 4:19, 4:29–4:30</div></div>`,
       `<div class="callout vg"><div class="cl-label">Usufruct? This is how it works</div><h3>The partner stays in the home. But usually as owner, not as usufructuary</h3><ul>
-      <li><b>Statutory division:</b> the married partner becomes the <b>owner</b> of everything. The children receive a claim that only becomes payable on the death or bankruptcy of the partner (art. 4:13 BW).</li>
+      <li><b>Statutory division:</b> the married partner becomes the <b>owner</b> of everything. The children receive a claim that only becomes payable on the death, bankruptcy or debt restructuring of the partner (art. 4:13 BW).</li>
       <li><b>Does the partner remarry?</b> Then the children can claim assets up to the value of their claim, subject to <b>usufruct</b> for the partner (art. 4:19 BW).</li>
       <li><b>Does a will pass over the partner?</b> Then the partner can claim <b>usufruct</b> of the home and household contents, and if necessary of other assets (art. 4:29–4:30 BW).</li>
       <li><b>Usufruct will:</b> the children inherit the 'bare ownership', the partner the usufruct. Its value depends on the partner's age. This version does not calculate that.</li></ul>
