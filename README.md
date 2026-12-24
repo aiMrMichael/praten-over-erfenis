@@ -57,7 +57,7 @@ public/assets/           style.css, site.js, logo, favicon, fonts/, img/ (hero's
 - **E-mail:** beide formulieren gaan naar `formulier.php` (bron: `src/lib/formulier.php`). Dat werkt alleen op hosting met PHP. Test het na elke verandering van hosting.
 - **Algemene voorwaarden:** tekst en versiedatum staan in `src/data/voorwaarden.ts`.
 - **Los bestand maken:** `npm run download -- overzicht-nalatenschap.html` zet het complete bestand in `downloads/klaar/`. Logo en lettertypen zitten erin.
-- **Nieuw product:** bron in `downloads/`, blok in `downloads.ts`, drie schermbeelden per taal in `public/assets/img/downloads/`.
+- **Nieuw product:** bron in `downloads/`, blok in `downloads.ts`, in `public/assets/img/downloads/` per taal twee schermbeelden (`<slug>-1-nl.webp` en `-2-`) en één per stap (`<slug>-stap-1-nl.webp` enzovoort), van 2200 x 1720 pixels.
 - **Elk jaar:** nieuwe tarieven voor de erfbelasting bij `TARIEF_JAREN` in `downloads/overzicht-nalatenschap.html`.
 
 ## Nieuwe sessietabel

@@ -3,7 +3,7 @@
 import type { Lang } from '../i18n/ui';
 
 type Text = {
-  name: string; short: string; title: string; lead: string; alt: [string, string, string];
+  name: string; short: string; title: string; lead: string; alt: [string, string]; // beeld bovenaan en beeld bij het resultaat
   steps: [string, string][]; result: [string, string][]; know: [string, string][];
 };
 export type Download = {
@@ -28,7 +28,7 @@ export const DOWNLOADS: Download[] = [
         short: 'Wat is er, en wie krijgt wat? Zet de hele nalatenschap op een rij, van het huis tot de hond. Met erfbelasting, termijnen en een actielijst.',
         title: 'Wat is er? En wie krijgt wat?',
         lead: 'Zolang niemand weet wat er is, praat iedereen langs elkaar heen. Met het Overzicht Nalatenschap zet je alles op een rij. Rustig, in je eigen tempo. Daarna praat je met z’n allen over hetzelfde.',
-        alt: ['Het overzicht met erfbelasting, netto boedel en documenten', 'De inventarisatie van een woning, met waarde en documenten', 'De berekening per erfgenaam'],
+        alt: ['Het overzicht met erfbelasting, netto boedel en documenten', 'De berekening per erfgenaam'],
         steps: [
           ['Gegevens', 'Om wie gaat het, en wie zijn erbij betrokken?'],
           ['Erfklassen', 'Vink aan wat er is. Er zijn 24 soorten: van het huis en de bank tot crypto, huisdieren en laatste wensen.'],
@@ -55,7 +55,7 @@ export const DOWNLOADS: Download[] = [
         short: 'What is there, and who gets what? Put the whole estate in order, from the house to the dog. With inheritance tax, deadlines and an action list.',
         title: 'What is there? And who gets what?',
         lead: 'As long as nobody knows what there is, everyone talks at cross purposes. The Estate Overview puts it all in order. Calmly, at your own pace. After that, you’re all talking about the same thing.',
-        alt: ['The overview with inheritance tax, net estate and documents', 'The inventory of a home, with value and documents', 'The calculation per heir'],
+        alt: ['The overview with inheritance tax, net estate and documents', 'The calculation per heir'],
         steps: [
           ['Details', 'Who is it about, and who is involved?'],
           ['Categories', 'Tick what is there. There are 24 kinds: from the house and the bank to crypto, pets and last wishes.'],

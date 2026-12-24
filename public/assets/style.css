@@ -264,13 +264,24 @@ summary{font-weight:600;cursor:pointer}details p{margin:.6em 0 0}
 .dl-head .kicker{color:var(--mint);font-weight:600;font-size:1.05rem;margin:0 0 8px}.dl-head .btn{background:var(--mint);border-color:var(--mint);color:var(--ink)}.dl-head .btn:hover{background:#fff;border-color:#fff}
 .dl-head .shot{border-radius:0 44px 44px 44px;border:0}.dl-head :focus-visible{outline-color:var(--mint)}
 .dl-head .ctas{margin-top:26px}
-.steps-line li{border:1px solid var(--mint-line)}.steps-line h3{margin-top:6px}
+.dl-steps{list-style:none;margin:32px 0 0;padding:0;counter-reset:s;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:40px 28px}.dl-steps li{counter-increment:s;grid-column:span 2}.dl-steps li:nth-child(n+4){grid-column:span 3}
+.dl-steps h3{display:flex;align-items:center;gap:12px;margin:18px 0 6px}.dl-steps h3::before{content:counter(s);flex:none;width:40px;height:40px;border-radius:50% 50% 8px 50%;background:var(--navy);color:var(--mint);display:grid;place-items:center;font:700 1.2rem var(--head)}.dl-steps p{margin:0;color:var(--muted)}
 .dl-list{margin:0}.dl-list div{border-top:4px solid var(--mint);padding:14px 0 18px}.dl-list dt{font:700 1.3rem var(--head)}.dl-list dd{margin:4px 0 0}
 .dl-buy{background:var(--mint-soft);border-radius:var(--r);padding:34px}.dl-buy h2{font-size:1.8rem}.dl-buy form p,.dl-buy>p:last-child{margin:16px 0 0}
 .dl-ok{display:flex;gap:12px;align-items:flex-start;margin:0 0 20px}.dl-ok input{width:22px;height:22px;flex:none;margin-top:4px;accent-color:var(--link)}
 .dl-buy+div details{border:1px solid var(--mint-line)}
 .dl-card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:40px;align-items:center;margin-top:28px}
-@media(max-width:900px){.dl-card{grid-template-columns:minmax(0,1fr);gap:24px}.dl-buy{padding:26px 22px}.page-head.dl-head{padding:44px 0 52px}}
+@media(max-width:900px){.dl-steps li,.dl-steps li:nth-child(n+4){grid-column:span 3}.dl-steps li:last-child{grid-column:1/-1}.dl-card{grid-template-columns:minmax(0,1fr);gap:24px}.dl-buy{padding:26px 22px}.page-head.dl-head{padding:44px 0 52px}}
+/* Schermbeeld dat je kunt vergroten */
+.zoom{position:relative;display:block;width:100%;padding:0;border:0;background:none;font:inherit;cursor:zoom-in}.zoom .shot{transition:box-shadow .2s}.zoom:hover .shot,.zoom:focus-visible .shot{box-shadow:0 0 0 4px var(--mint)}
+.zoom-tip{position:absolute;right:16px;bottom:16px;display:flex;gap:8px;align-items:center;background:var(--navy);color:#fff;font-weight:600;font-size:1rem;padding:8px 14px;border-radius:999px}.dl-head .zoom-tip{right:28px;bottom:20px}.zoom:hover .zoom-tip{background:var(--mint);color:var(--ink)}
+.zoom-dialog{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:rgba(10,28,45,.92);overflow:auto;overscroll-behavior:contain;cursor:zoom-out}.zoom-dialog::backdrop{background:none}
+.zoom-dialog img{display:block;width:max(900px,min(96vw,calc((100vh - 32px)*1.279)));max-width:none;height:auto;margin:16px auto;border-radius:12px}
+.zoom-dicht{position:fixed;top:14px;right:14px;z-index:1;padding:10px 18px;border:2px solid #fff;border-radius:999px;background:var(--navy);color:#fff;font:600 1rem Barlow,sans-serif;cursor:pointer}
+.zoom-nav{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:1;display:flex;align-items:center;gap:6px;padding:6px;border-radius:999px;background:var(--navy);border:2px solid #fff;color:#fff;font-weight:600;white-space:nowrap;cursor:default}.zoom-nav[hidden]{display:none}.zoom-nav span{min-width:9.5em;text-align:center}.zoom-nav button{width:44px;height:44px;border:0;border-radius:50%;background:var(--mint);color:var(--ink);font:700 1.3rem Barlow,sans-serif;cursor:pointer}
+.zoom-dialog:has(.zoom-nav:not([hidden])) img{margin-bottom:84px}
+@media(max-width:560px){.dl-steps li,.dl-steps li:nth-child(n+4){grid-column:1/-1}}
+@media(prefers-reduced-motion:reduce){.zoom .shot{transition:none}}
 /* Formulieren: bevestiging en herroeping */
 .formulier label{display:block;font-weight:600}.formulier input:not([type=checkbox]),.formulier select{display:block;width:100%;margin-top:6px;padding:12px 14px;font:inherit;color:var(--ink);background:#fff;border:1px solid #7d8f98;border-radius:10px}.formulier .dl-ok{display:flex;font-weight:400}.formulier .hp{position:absolute;left:-9999px}
 .melding{display:none;background:var(--mint-soft);border-radius:var(--r);padding:26px 30px;margin-bottom:28px;scroll-margin-top:100px}.melding:target{display:block}.melding h2{margin-top:0}.melding:target~.formulier,.formulier:has(~.melding:target){display:none}#fout:target~.formulier[action]{display:block}

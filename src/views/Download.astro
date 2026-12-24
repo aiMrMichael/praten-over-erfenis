@@ -2,6 +2,8 @@
 // Productpagina van een downloadproduct. Inhoud en prijs komen uit src/data/downloads.ts.
 import Base from '../layouts/Base.astro';
 import CtaBand from '../components/CtaBand.astro';
+import ZoomShot from '../components/ZoomShot.astro';
+import ZoomDialog from '../components/ZoomDialog.astro';
 import { euro, type Download } from '../data/downloads';
 import { SITE } from '../config/site';
 import { rootOf, pick, type Lang } from '../i18n/ui';
@@ -11,19 +13,19 @@ const R = rootOf(lang);
 const p = <T,>(nl: T, en: T) => pick(lang, nl, en);
 const t = product.text[lang];
 const sdk = `https://www.paypal.com/sdk/js?client-id=${SITE.paypalClientId}&components=hosted-buttons&disable-funding=venmo&currency=EUR`;
-const img = (n: number) => `${R}assets/img/downloads/${product.slug}-${n}-${lang}.webp`;
+const img = (n: number | string) => `${R}assets/img/downloads/${product.slug}-${n}-${lang}.webp`;
 ---
 <Base lang={lang} page={`${product.slug}.html`} title={t.name} description={t.short}>
 <section class="page-head dl-head"><div class="wrap split">
  <div><p class="kicker">{t.name}</p><h1>{t.title}</h1><p>{t.lead}</p><p class="ctas"><a class="btn" href="#bestellen">{p('Naar het product', 'Go to the product')}</a></p></div>
- <img class="shot" src={img(1)} alt={t.alt[0]} width="1100" height="860">
+ <ZoomShot lang={lang} src={img(1)} alt={t.alt[0]} eager />
 </div></section>
-<section class="sec"><div class="wrap split split-top">
- <div><h2>{p('In vijf stappen van stapel naar overzicht', 'From pile to overview in five steps')}</h2><p class="intro">{p('Vul in wat je weet. Weet je iets nog niet? Dan laat je het leeg en ga je later verder.', 'Fill in what you know. Not sure yet? Leave it empty and carry on later.')}</p><img class="shot" src={img(2)} alt={t.alt[1]} width="1100" height="860" loading="lazy"></div>
- <ol class="steps steps-line">{t.steps.map(([a, b]) => <li><h3>{a}</h3><p>{b}</p></li>)}</ol>
+<section class="sec"><div class="wrap">
+ <h2>{p('In vijf stappen van stapel naar overzicht', 'From pile to overview in five steps')}</h2><p class="intro">{p('Vul in wat je weet. Weet je iets nog niet? Dan laat je het leeg en ga je later verder. Klik op een beeld om het groot te bekijken.', 'Fill in what you know. Not sure yet? Leave it empty and carry on later. Click an image to see it full size.')}</p>
+ <ol class="dl-steps">{t.steps.map(([a, b], i) => <li><ZoomShot lang={lang} src={img(`stap-${i + 1}`)} alt={p(`Schermbeeld van stap ${i + 1}: ${a}`, `Screenshot of step ${i + 1}: ${a}`)} title={`${i + 1}. ${a}`} /><h3>{a}</h3><p>{b}</p></li>)}</ol>
 </div></section>
 <section class="sec sec-alt"><div class="wrap split">
- <img class="shot" src={img(3)} alt={t.alt[2]} width="1100" height="860" loading="lazy">
+ <ZoomShot lang={lang} src={img(2)} alt={t.alt[1]} />
  <div><h2>{p('Dit heb je straks', 'What you end up with')}</h2><dl class="dl-list">{t.result.map(([a, b]) => <div><dt>{a}</dt><dd>{b}</dd></div>)}</dl></div>
 </div></section>
 <section class="sec" id="bestellen"><div class="wrap split split-top">
@@ -64,4 +66,5 @@ const img = (n: number) => `${R}assets/img/downloads/${product.slug}-${n}-${lang
   toon(); // de browser kan het vinkje onthouden na terugkeren
 })();
 </script>}
+<ZoomDialog lang={lang} />
 </Base>
