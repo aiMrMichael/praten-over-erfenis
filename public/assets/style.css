@@ -171,7 +171,7 @@ summary{font-weight:600;cursor:pointer}details p{margin:.6em 0 0}
 .site-footer{background:var(--navy);color:var(--on-navy)}.site-footer a{color:#fff}.site-footer b{color:var(--mint)}
 .ftr{display:grid;grid-template-columns:2fr 1fr 1fr;gap:40px;padding-top:56px;padding-bottom:24px}
 .ftr .logo img{height:84px;margin-bottom:18px}.ftr p{margin-top:0;max-width:440px}
-.socials a{margin-right:12px}.copy{font-size:.9rem;margin:0 auto;padding-bottom:32px}
+.socials a{margin-right:12px}.disclaimer{font-size:1rem;margin:0 auto 10px}.copy{font-size:.9rem;margin:0 auto;padding-bottom:32px}@media(max-width:700px){.copy{padding-bottom:104px}}
 .wa-float{position:fixed;right:20px;bottom:20px;width:58px;height:58px;border-radius:50%;background:#25D366;display:grid;place-items:center;box-shadow:0 4px 14px rgba(0,0,0,.25);z-index:15}
 
 /* MfN-keurmerk, bedrijfsgegevens en juridische pagina's */
