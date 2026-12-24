@@ -1,0 +1,33 @@
+---
+// Vraagpagina onder Inspiratie (alleen NL). Inhoud komt uit src/data/vragen.ts.
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import Fish from '../components/Fish.astro';
+import Portrait from '../components/Portrait.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Sources from '../components/Sources.astro';
+import type { Vraag } from '../data/vragen';
+interface Props { vraag: Vraag }
+const { vraag: v } = Astro.props;
+const { example } = v.law;
+const max = Math.max(...example.groups.flatMap((g) => g.bars.map(([, n]) => n)));
+---
+<Base lang="nl" page={`${v.slug}.html`} title={v.title} description={v.description} otherPage="inspiratie.html">
+<Hero lang="nl" photo={v.photo} kicker="Inspiratie" title={v.title} lead={v.lead}><p class="ctas"><a class="btn" href="#nederland">Zo werkt het</a><a class="btn btn-ghost" href="#verhaal">Lees eerst het verhaal</a></p></Hero>
+<section class="sec" id="verhaal"><div class="wrap split split-top">
+ <div><h2>{v.story.title}</h2>{v.story.intro.map((t) => <p>{t}</p>)}</div>
+ <ol class="tijdlijn">{v.story.timeline.map(([a, b]) => <li><b>{a}</b><span>{b}</span></li>)}</ol>
+</div></section>
+<section class="sec sec-alt"><div class="wrap narrow misging"><Fish root="" name={v.wrong.fish} size={150} /><div><h2>{v.wrong.title}</h2>{v.wrong.text.map((t) => <p>{t}</p>)}</div></div></section>
+<section class="sec" id="nederland"><div class="wrap"><h2>{v.law.title}</h2><p class="intro">{v.law.intro}</p>
+ <div class="split split-top wet"><dl class="dl-list">{v.law.rules.map(([a, b]) => <div><dt>{a}</dt><dd>{b}</dd></div>)}</dl>
+ <figure class="dchart rekenen"><figcaption>{example.title}</figcaption><p>{example.intro}</p>
+  {example.groups.map((g) => <div><h3>{g.label}</h3><ul>{g.bars.map(([who, n]) => <li><span>{who}</span><span class="dc-bar"><i style={`width:${(n / max) * 100}%`}></i></span><b>€ {n.toLocaleString('nl-NL')}</b></li>)}</ul></div>)}
+  <p class="dc-note">{example.note}</p></figure></div>
+</div></section>
+<section class="sec sec-alt"><div class="wrap narrow"><h2>{v.aside.title}</h2>{v.aside.text.map((t) => <p>{t}</p>)}</div></section>
+<section class="sec"><div class="wrap split"><Portrait lang="nl" root="" /><div><h2>{v.talk.title}</h2>{v.talk.text.map((t) => <p>{t}</p>)}</div></div></section>
+<section class="sec sec-alt"><div class="wrap narrow"><h2>{v.questions.title}</h2><p class="intro">{v.questions.intro}</p><ol class="steps">{v.questions.items.map(([a, b]) => <li><h3>{a}</h3><p>{b}</p></li>)}</ol></div></section>
+<CtaBand lang="nl" root="" fish={v.cta.fish} text={v.cta.text} />
+<section class="sec"><div class="wrap narrow"><p class="muted">Deze pagina geeft algemene uitleg, geen juridisch advies. Wil je weten wat voor jou geldt? Vraag het een notaris. Laatst nagekeken op {v.checked}.</p><Sources links={v.sources} /></div></section>
+</Base>

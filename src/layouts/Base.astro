@@ -2,11 +2,11 @@
 // Basislayout: <head>, header met menu en taalwissel, footer, WhatsApp-knop en site.js.
 import { UI, rootOf, type Lang } from '../i18n/ui';
 import { SITE, waLink } from '../config/site';
-interface Props { lang: Lang; page: string; title: string; description: string; noindex?: boolean }
-const { lang, page, title, description, noindex } = Astro.props;
+interface Props { lang: Lang; page: string; title: string; description: string; noindex?: boolean; otherPage?: string }
+const { lang, page, title, description, noindex, otherPage } = Astro.props; // otherPage: waar de taalwissel heen gaat als deze pagina niet vertaald is
 const t = UI[lang];
 const root = rootOf(lang);
-const otherHref = (lang === 'en' ? '../' : 'en/') + page;
+const otherHref = (lang === 'en' ? '../' : 'en/') + (otherPage ?? page);
 // Config voor assets/site.js (HubSpot-formulier en WordPress-blog).
 const poe = { cms: SITE.cmsUrl, portal: SITE.hubspot.portal, form: SITE.hubspot.form[lang], region: SITE.hubspot.region, lang };
 const poeJson = '{' + Object.entries(poe).map(([k, v]) => `${JSON.stringify(k)}: ${JSON.stringify(v)}`).join(', ') + '}';
@@ -19,7 +19,7 @@ const year = new Date().getFullYear();
 <title>{title} | {SITE.name}</title>
 <meta name="description" content={description}>
 {noindex && <meta name="robots" content="noindex">}
-<link rel="alternate" hreflang={t.other} href={otherHref}>
+{!otherPage && <link rel="alternate" hreflang={t.other} href={otherHref}>}
 <link rel="icon" href={`${root}assets/favicon.svg`} type="image/svg+xml">
 <link rel="stylesheet" href={`${root}assets/style.css`}>
 </head>

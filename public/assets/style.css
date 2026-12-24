@@ -292,3 +292,14 @@ summary{font-weight:600;cursor:pointer}details p{margin:.6em 0 0}
 .form-model{display:block;line-height:2}.linkbtn{background:none;border:0;padding:0;font:inherit;color:var(--link);text-decoration:underline;cursor:pointer}
 .dl-note{font-size:1rem}.dl-buy .dl-note+.btn{margin-top:18px}
 @media print{.site-header,.site-footer,.wa-float,.linkbtn{display:none}.page-head{background:none!important;color:#000;padding:0}.page-head h1,.page-head p{color:#000}.sec{padding:12px 0}.terms h2{break-after:avoid}}
+/* Vraagpagina's onder Inspiratie */
+.tijdlijn{list-style:none;margin:0;padding:0}
+.tijdlijn li{position:relative;padding:0 0 26px 34px;border-left:4px solid var(--mint);margin-left:8px}.tijdlijn li:last-child{padding-bottom:0;border-color:transparent}
+.tijdlijn li::before{content:"";position:absolute;left:-12px;top:4px;width:20px;height:20px;border-radius:50% 50% 4px 50%;background:var(--navy)}
+.tijdlijn b{display:block;font:700 1.15rem/1.4 var(--head)}
+.misging{display:grid;grid-template-columns:150px minmax(0,1fr);gap:40px;align-items:center}.misging p:last-child{margin-bottom:0}
+.wet{margin-top:36px;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
+.rekenen{position:sticky;top:116px}.rekenen p{margin:0 0 18px}.rekenen h3{font:600 1rem/1.4 var(--body);margin:0 0 10px}.rekenen div+div{margin-top:24px}
+.rekenen li{grid-template-columns:76px minmax(0,1fr) 92px}
+@media(max-width:900px){.wet{grid-template-columns:minmax(0,1fr)}.rekenen{position:static}}
+@media(max-width:600px){.misging{grid-template-columns:minmax(0,1fr);gap:22px}.misging .fish{width:110px}}
