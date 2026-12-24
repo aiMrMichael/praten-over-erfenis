@@ -1,22 +1,39 @@
 ---
 // Het venster waarin een ZoomShot groot opent. Sluit met Esc, de knop of een klik op het beeld.
+// Beelden in dezelfde <ol> blader je door met de knoppen of de pijltjestoetsen.
 import { pick, type Lang } from '../i18n/ui';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
+const p = (nl: string, en: string) => pick(lang, nl, en);
 ---
-<dialog class="zoom-dialog" aria-label={pick(lang, 'Vergroot schermbeeld', 'Enlarged screenshot')}><button class="zoom-dicht" type="button">{pick(lang, 'Sluiten', 'Close')}</button><img alt=""></dialog>
+<dialog class="zoom-dialog" aria-label={p('Vergroot schermbeeld', 'Enlarged screenshot')}><button class="zoom-dicht" type="button">{p('Sluiten', 'Close')}</button><img alt=""><div class="zoom-nav" hidden><button type="button" data-stap="-1" aria-label={p('Vorige', 'Previous')}>←</button><span aria-live="polite"></span><button type="button" data-stap="1" aria-label={p('Volgende', 'Next')}>→</button></div></dialog>
 <script is:inline>
 (function () {
-  var d = document.querySelector('.zoom-dialog'), groot = d.querySelector('img');
+  var d = document.querySelector('.zoom-dialog'), groot = d.querySelector('img'), nav = d.querySelector('.zoom-nav'), reeks = [], nu = 0;
+  function toon(i) {
+    nu = (i + reeks.length) % reeks.length;
+    var klein = reeks[nu].querySelector('img');
+    groot.src = klein.src; groot.alt = klein.alt;
+    nav.hidden = reeks.length < 2;
+    nav.querySelector('span').textContent = reeks[nu].dataset.titel || '';
+    d.scrollTo(0, 0);
+  }
   document.querySelectorAll('.zoom').forEach(function (knop) {
     knop.addEventListener('click', function () {
-      var klein = knop.querySelector('img');
-      groot.src = klein.src; groot.alt = klein.alt;
+      var lijst = knop.closest('ol');
+      reeks = lijst ? Array.from(lijst.querySelectorAll('.zoom')) : [knop];
       document.documentElement.style.overflow = 'hidden';
-      d.showModal(); d.scrollTo(0, 0);
+      d.showModal(); toon(reeks.indexOf(knop));
     });
   });
-  d.addEventListener('click', function () { d.close(); });
+  d.addEventListener('click', function (e) {
+    var pijl = e.target.closest('[data-stap]');
+    if (pijl) toon(nu + Number(pijl.dataset.stap));
+    else if (!e.target.closest('.zoom-nav')) d.close();
+  });
+  d.addEventListener('keydown', function (e) {
+    if (reeks.length > 1 && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) { e.preventDefault(); toon(nu + (e.key === 'ArrowLeft' ? -1 : 1)); }
+  });
   d.addEventListener('close', function () { document.documentElement.style.overflow = ''; });
 })();
 </script>
