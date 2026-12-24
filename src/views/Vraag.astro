@@ -4,30 +4,34 @@ import Base from '../layouts/Base.astro';
 import Hero from '../components/Hero.astro';
 import Fish from '../components/Fish.astro';
 import Portrait from '../components/Portrait.astro';
-import CtaBand from '../components/CtaBand.astro';
+import LegitiemeRekenhulp from '../components/LegitiemeRekenhulp.astro';
 import Sources from '../components/Sources.astro';
+import { waLink } from '../config/site';
 import type { Vraag } from '../data/vragen';
 interface Props { vraag: Vraag }
 const { vraag: v } = Astro.props;
-const { example } = v.law;
-const max = Math.max(...example.groups.flatMap((g) => g.bars.map(([, n]) => n)));
+const wa = `${waLink}?text=${encodeURIComponent(v.cta.whatsapp)}`;
 ---
 <Base lang="nl" page={`${v.slug}.html`} title={v.title} description={v.description} otherPage="inspiratie.html">
-<Hero lang="nl" photo={v.photo} kicker="Inspiratie" title={v.title} lead={v.lead}><p class="ctas"><a class="btn" href="#nederland">Zo werkt het</a><a class="btn btn-ghost" href="#verhaal">Lees eerst het verhaal</a></p></Hero>
-<section class="sec" id="verhaal"><div class="wrap split split-top">
- <div><h2>{v.story.title}</h2>{v.story.intro.map((t) => <p>{t}</p>)}</div>
+<Hero lang="nl" photo={v.photo} kicker="Inspiratie" title={v.title} lead={v.lead}><p class="ctas"><a class="btn" href="#bereken">Bereken het voor jullie</a><a class="btn btn-ghost" href="#verhaal">Lees het verhaal</a></p></Hero>
+<section class="cijfers"><ul class="wrap">{v.figures.map(([n, t]) => <li><b>{n}</b><span>{t}</span></li>)}</ul></section>
+<section class="sec" id="verhaal"><div class="wrap"><h2 class="groot">{v.story.title}</h2><div class="split split-top">
+ <div class="verhaal">{v.story.text.map((t) => <p>{t}</p>)}</div>
  <ol class="tijdlijn">{v.story.timeline.map(([a, b]) => <li><b>{a}</b><span>{b}</span></li>)}</ol>
-</div></section>
-<section class="sec sec-alt"><div class="wrap narrow misging"><Fish root="" name={v.wrong.fish} size={150} /><div><h2>{v.wrong.title}</h2>{v.wrong.text.map((t) => <p>{t}</p>)}</div></div></section>
-<section class="sec" id="nederland"><div class="wrap"><h2>{v.law.title}</h2><p class="intro">{v.law.intro}</p>
- <div class="split split-top wet"><dl class="dl-list">{v.law.rules.map(([a, b]) => <div><dt>{a}</dt><dd>{b}</dd></div>)}</dl>
- <figure class="dchart rekenen"><figcaption>{example.title}</figcaption><p>{example.intro}</p>
-  {example.groups.map((g) => <div><h3>{g.label}</h3><ul>{g.bars.map(([who, n]) => <li><span>{who}</span><span class="dc-bar"><i style={`width:${(n / max) * 100}%`}></i></span><b>€ {n.toLocaleString('nl-NL')}</b></li>)}</ul></div>)}
-  <p class="dc-note">{example.note}</p></figure></div>
-</div></section>
-<section class="sec sec-alt"><div class="wrap narrow"><h2>{v.aside.title}</h2>{v.aside.text.map((t) => <p>{t}</p>)}</div></section>
-<section class="sec"><div class="wrap split"><Portrait lang="nl" root="" /><div><h2>{v.talk.title}</h2>{v.talk.text.map((t) => <p>{t}</p>)}</div></div></section>
-<section class="sec sec-alt"><div class="wrap narrow"><h2>{v.questions.title}</h2><p class="intro">{v.questions.intro}</p><ol class="steps">{v.questions.items.map(([a, b]) => <li><h3>{a}</h3><p>{b}</p></li>)}</ol></div></section>
-<CtaBand lang="nl" root="" fish={v.cta.fish} text={v.cta.text} />
+</div></div></section>
+<section class="sec citaat"><figure class="wrap"><blockquote>‘{v.quote.text}’</blockquote><figcaption>{v.quote.by}</figcaption></figure></section>
+<section class="sec"><div class="wrap narrow misging"><Fish root="" name={v.wrong.fish} size={170} /><div><h2>{v.wrong.title}</h2>{v.wrong.text.map((t) => <p>{t}</p>)}</div></div></section>
+<section class="sec sec-alt"><div class="wrap"><h2>{v.numbers.title}</h2>
+ <ul class="why getallen">{v.numbers.tiles.map(([n, t]) => <li><b>{n}</b><p>{t}</p></li>)}</ul>
+ <h3>{v.numbers.opinion.title}</h3><ul class="mening" style={`grid-template-columns:${v.numbers.opinion.parts.map(([n]) => `${n}fr`).join(' ')}`}>{v.numbers.opinion.parts.map(([n, t]) => <li><b>{n}%</b><span>{t}</span></li>)}</ul>
+ <p class="src">{v.numbers.note}</p></div></section>
+<section class="sec" id="nederland"><div class="wrap"><h2>{v.myths.title}</h2><p class="intro">{v.myths.intro}</p>
+ <ul class="denk">{v.myths.items.map((m) => <li><p class="denk-q">{m.think}</p><h3>{m.fact}</h3><p>{m.text}</p><p class="denk-wet">{m.law}</p></li>)}</ul></div></section>
+<LegitiemeRekenhulp {...v.calc} />
+<section class="sec"><div class="wrap"><h2>{v.talk.title}</h2><p class="intro">{v.talk.intro}</p>
+ <div class="split split-top gesprek"><ol class="steps">{v.talk.items.map(([a, b]) => <li><h3>{a}</h3><p>{b}</p></li>)}</ol>
+ <div class="card solid opening"><h3>{v.talk.openerTitle}</h3><p>‘{v.talk.opener}’</p></div></div></div></section>
+<section class="sec sec-alt"><div class="wrap kanten">{v.sides.map((s) => <div><h2>{s.title}</h2>{s.text.map((t) => <p>{t}</p>)}</div>)}</div></section>
+<section class="slot"><div class="wrap split"><div><h2>{v.cta.title}</h2><p>{v.cta.text}</p><ul>{v.cta.points.map((t) => <li>{t}</li>)}</ul><div class="ctas"><a class="btn" href="contact.html#afspraak">Kies een moment met Michael</a><a class="btn btn-ghost" href={wa} target="_blank" rel="noopener">Of app me</a></div></div><Portrait lang="nl" root="" /></div></section>
 <section class="sec"><div class="wrap narrow"><p class="muted">Deze pagina geeft algemene uitleg, geen juridisch advies. Wil je weten wat voor jou geldt? Vraag het een notaris. Laatst nagekeken op {v.checked}.</p><Sources links={v.sources} /></div></section>
 </Base>

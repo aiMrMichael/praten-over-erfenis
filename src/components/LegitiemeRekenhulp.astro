@@ -1,0 +1,41 @@
+---
+// Rekenhulp legitieme portie (art. 4:64, 4:65, 4:70 en 4:80 BW). Rekent alleen in de browser, er wordt niets verstuurd.
+interface Props { title: string; intro: string; after: string }
+const { title, intro, after } = Astro.props;
+---
+<section class="sec reken" id="bereken"><div class="wrap split split-top">
+ <form id="rekenhulp"><h2>{title}</h2><p>{intro}</p>
+  <label>Wat laat je na, na aftrek van schulden? (in euro’s)<input id="rk-saldo" type="number" inputmode="numeric" min="0" step="1000" value="400000"></label>
+  <label>Hoeveel kinderen heb je?<input id="rk-kinderen" type="number" inputmode="numeric" min="1" max="20" step="1" value="2"></label>
+  <label>Heb je een partner?<select id="rk-partner"><option value="0">Nee, of we wonen samen</option><option value="1">Ja, getrouwd of geregistreerd</option></select></label>
+  <label>Wat schonk je al aan het kind dat je wilt onterven? (in euro’s)<input id="rk-gift" type="number" inputmode="numeric" min="0" step="1000" value="0"></label>
+ </form>
+ <div class="reken-uit" aria-live="polite"><p>Dit kan je onterfde kind opeisen</p><p class="reken-groot" id="rk-uit">€ 100.000</p>
+  <div class="reken-staaf"><span>Zonder testament</span><i id="rk-staaf-1" style="width:100%"></i><b id="rk-erfdeel">€ 200.000</b></div>
+  <div class="reken-staaf"><span>Onterfd</span><i id="rk-staaf-2" class="mint" style="width:50%"></i><b id="rk-legitieme">€ 100.000</b></div>
+  <p id="rk-wanneer">Op zijn vroegst zes maanden na je overlijden.</p>
+  <p class="reken-klein">Een schatting, vóór erfbelasting. Andere schenkingen kunnen het bedrag hoger maken.</p>
+  <p class="reken-na">{after}</p><a class="btn" href="contact.html#afspraak">Praat er met mij over</a></div>
+</div></section>
+<script is:inline>
+(function(){
+  var $=function(i){return document.getElementById('rk-'+i)};
+  var num=function(i,min){var v=Math.floor(Number($(i).value));return isFinite(v)&&v>min?v:min};
+  var euro=function(n){return '€ '+Math.round(n).toLocaleString('nl-NL')};
+  function reken(){
+    var saldo=num('saldo',0),gift=num('gift',0),partner=$('partner').value==='1';
+    var delers=num('kinderen',1)+(partner?1:0);
+    var erfdeel=saldo/delers;
+    // Helft van (nalatenschap + schenking), gedeeld door partner en kinderen, min wat dit kind al kreeg.
+    var legitieme=Math.min(saldo,Math.max(0,(saldo+gift)/2/delers-gift));
+    var max=Math.max(erfdeel,legitieme,1);
+    $('uit').textContent=$('legitieme').textContent=euro(legitieme);
+    $('erfdeel').textContent=euro(erfdeel);
+    $('staaf-1').style.width=erfdeel/max*100+'%';$('staaf-2').style.width=legitieme/max*100+'%';
+    $('wanneer').textContent=legitieme===0?'Er blijft niets over om op te eisen.':partner?'Op zijn vroegst na zes maanden, maar vaak pas als ook je partner is overleden.':'Op zijn vroegst zes maanden na je overlijden.';
+  }
+  var f=document.getElementById('rekenhulp');
+  f.addEventListener('input',reken);f.addEventListener('submit',function(e){e.preventDefault()});
+  reken();
+})();
+</script>
