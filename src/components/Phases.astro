@@ -5,4 +5,4 @@ import type { Lang } from '../i18n/ui';
 interface Props { lang: Lang; root: string }
 const { lang, root } = Astro.props;
 ---
-<ol class="phases">{phases(lang).map((p, i) => <li class={`phase ph-${p.color}`}><span class="ph-head"><Fish root={root} name={p.fish} size={64} /><span class="ph-num">{i + 1}</span></span><h3>{p.title}</h3><p>{p.text}</p></li>)}</ol>
+<ol class="phases">{phases(lang).map((p, i) => <li class={`phase ph-${p.color}`}><span class="ph-head"><Fish root={root} name={p.fish} size={64} /><span class="ph-num" data-geen-zoek>{i + 1}</span></span><h3>{p.title}</h3><p>{p.text}</p></li>)}</ol>

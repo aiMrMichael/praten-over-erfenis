@@ -1,0 +1,16 @@
+---
+// Vergrootglas in de header met zoekveld. Gedrag en resultaten: public/assets/zoek.js.
+import { pick, type Lang } from '../i18n/ui';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const p = (nl: string, en: string) => pick(lang, nl, en);
+---
+<div class="zoek">
+ <button class="zoek-btn" type="button" aria-expanded="false" aria-controls="zoek-paneel"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m15.5 15.5 5 5"></path></svg><span class="sr">{p('Zoeken', 'Search')}</span></button>
+ <form class="zoek-paneel" id="zoek-paneel" role="search" hidden>
+  <div class="zoek-rij"><input type="search" name="q" aria-label={p('Zoek op deze website', 'Search this website')} placeholder={p('Waar zoek je naar?', 'What are you looking for?')} autocomplete="off" maxlength="100"><button class="btn btn-sm">{p('Zoek', 'Search')}</button></div>
+  <a class="link zoek-meer" href="zoeken.html">{p('Uitgebreid zoeken', 'Advanced search')}</a>
+  <p class="zoek-status" role="status"></p>
+  <ul class="zoek-lijst"></ul>
+ </form>
+</div>

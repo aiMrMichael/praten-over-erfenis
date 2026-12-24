@@ -1,0 +1,33 @@
+---
+// Uitgebreid zoeken. Gedrag: public/assets/zoek.js. De index maakt src/lib/zoekindex.mjs bij elke build.
+import Base from '../layouts/Base.astro';
+import { pick, type Lang } from '../i18n/ui';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const p = <T,>(nl: T, en: T) => pick(lang, nl, en);
+const modes = [['alle', p('Alle woorden', 'All words')], ['een', p('Minstens één woord', 'At least one word')], ['zin', p('Precies deze woorden', 'Exactly these words')]];
+const kinds = [['pagina', p('Pagina’s', 'Pages')], ['vraag', p('Veelgestelde vragen', 'Frequently asked questions')], ['blog', 'Blog'], ['product', p('Webshop', 'Shop')], ['regels', p('Voorwaarden en privacy', 'Terms and privacy')]];
+const tips = p(['erfbelasting', 'kosten', 'geheimhouding', 'ouderlijk huis'], ['inheritance tax', 'cost', 'confidentiality', 'family home']);
+---
+<Base lang={lang} page="zoeken.html" noindex title={p('Uitgebreid zoeken', 'Advanced search')} description={p('Zoek in alles op Praten over Erfenis.', 'Search everything on Praten over Erfenis.')}>
+<section class="page-head"><div class="wrap"><h1>{p('Waar zoek je naar?', 'What are you looking for?')}</h1><p>{p('Zoek in alles op deze site. Met de opties maak je het zo precies als je wilt.', 'Search everything on this site. The options let you be as precise as you like.')}</p></div></section>
+<section class="sec"><div class="wrap">
+<form id="zoek-form" class="uz" role="search" aria-label={p('Uitgebreid zoeken', 'Advanced search')}>
+ <div class="zoek-rij"><input type="search" name="q" aria-label={p('Zoekwoorden', 'Search words')} autocomplete="off" maxlength="100"><button class="btn">{p('Zoek', 'Search')}</button></div>
+ <details class="uz-opties" id="zoek-opties" open><summary>{p('Opties', 'Options')}</summary>
+  <fieldset><legend>{p('Zoek naar', 'Search for')}</legend>{modes.map(([v, l], i) => <label><input type="radio" name="wijze" value={v} checked={i === 0}>{l}</label>)}</fieldset>
+  <fieldset><legend>{p('Zoek in', 'Search in')}</legend>{kinds.map(([v, l]) => <label><input type="checkbox" name="soort" value={v} checked>{l}</label>)}</fieldset>
+  <p class="uz-niet"><label for="zoek-niet">{p('Zonder deze woorden', 'Without these words')}</label><input id="zoek-niet" type="text" name="niet" autocomplete="off" maxlength="100"></p>
+  <button class="linkbtn" type="button" id="zoek-wis">{p('Alles wissen', 'Clear everything')}</button>
+ </details>
+ <div class="uz-uit">
+  <p id="zoek-tips">{p('Probeer bijvoorbeeld', 'Try for example')} {tips.map((t, i) => <Fragment>{i > 0 && ', '}<a href={`#q=${encodeURIComponent(t)}`}>{t}</a></Fragment>)}.</p>
+  <p class="uz-aantal" id="zoek-aantal" role="status"></p>
+  <button class="btn btn-ghost" type="button" id="zoek-een" hidden>{p('Zoek op één van deze woorden', 'Search for any of these words')}</button>
+  <p id="zoek-niets" hidden>{p('Probeer een ander of korter woord. Of', 'Try another or shorter word. Or')} <a href="contact.html">{p('stel me je vraag', 'ask me your question')}</a>.</p>
+  <p class="muted" id="zoek-blogmis" hidden>{p('De blog is nu niet bereikbaar. Artikelen staan er daarom niet bij.', 'The blog can’t be reached right now, so articles aren’t included.')}</p>
+  <ul class="zoek-lijst" id="zoek-uit"></ul>
+ </div>
+</form>
+</div></section>
+</Base>
