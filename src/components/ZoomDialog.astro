@@ -1,0 +1,22 @@
+---
+// Het venster waarin een ZoomShot groot opent. Sluit met Esc, de knop of een klik op het beeld.
+import { pick, type Lang } from '../i18n/ui';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+---
+<dialog class="zoom-dialog" aria-label={pick(lang, 'Vergroot schermbeeld', 'Enlarged screenshot')}><button class="zoom-dicht" type="button">{pick(lang, 'Sluiten', 'Close')}</button><img alt=""></dialog>
+<script is:inline>
+(function () {
+  var d = document.querySelector('.zoom-dialog'), groot = d.querySelector('img');
+  document.querySelectorAll('.zoom').forEach(function (knop) {
+    knop.addEventListener('click', function () {
+      var klein = knop.querySelector('img');
+      groot.src = klein.src; groot.alt = klein.alt;
+      document.documentElement.style.overflow = 'hidden';
+      d.showModal(); d.scrollTo(0, 0);
+    });
+  });
+  d.addEventListener('click', function () { d.close(); });
+  d.addEventListener('close', function () { document.documentElement.style.overflow = ''; });
+})();
+</script>
