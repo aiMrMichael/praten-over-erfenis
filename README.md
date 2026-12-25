@@ -47,6 +47,15 @@ public/assets/           style.css, site.js, logo, favicon, fonts/, img/ (hero's
 
 **Tekst aanpassen?** Kijk eerst in `src/data/`. Teksten die maar op één plek staan, staan in de view van die pagina. **Nieuwe pagina?** Maak een view in `src/views/` en twee routes in `src/pages/` en `src/pages/en/`. Zet de link in het menu in `src/i18n/ui.ts`.
 
+## Zoeken
+
+Het vergrootglas in de header en de pagina Uitgebreid zoeken (`zoeken.html`) zoeken in alle pagina's, de veelgestelde vragen, de webshop en de blog.
+
+- **Index:** `src/lib/zoekindex.mjs` maakt die bij elke build uit de gebouwde pagina's. Nieuwe teksten en pagina's doen vanzelf mee. In `npm run dev` geldt de index van de laatste `npm run build`.
+- **Niet doorzoekbaar:** een pagina met `noindex` of `zoek={false}` op `<Base>`, en elk blok met `data-geen-zoek`.
+- **Blog:** de honderd nieuwste artikelen komen uit WordPress zodra iemand zoekt.
+- **Privacy:** zoeken gebeurt in de browser. Zoekwoorden gaan niet naar een server.
+
 ## Downloadproducten
 
 `downloads/` bevat de bron van elk betaald bestand, `src/data/downloads.ts` de tekst, prijs en PayPal-knop.

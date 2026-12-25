@@ -15,7 +15,7 @@ const t = product.text[lang];
 const sdk = `https://www.paypal.com/sdk/js?client-id=${SITE.paypalClientId}&components=hosted-buttons&disable-funding=venmo&currency=EUR`;
 const img = (n: number | string) => `${R}assets/img/downloads/${product.slug}-${n}-${lang}.webp`;
 ---
-<Base lang={lang} page={`${product.slug}.html`} title={t.name} description={t.short}>
+<Base lang={lang} zoek="product" page={`${product.slug}.html`} title={t.name} description={t.short}>
 <section class="page-head dl-head"><div class="wrap split">
  <div><p class="kicker">{t.name}</p><h1>{t.title}</h1><p>{t.lead}</p><p class="ctas"><a class="btn" href="#bestellen">{p('Naar het product', 'Go to the product')}</a></p></div>
  <ZoomShot lang={lang} src={img(1)} alt={t.alt[0]} eager />

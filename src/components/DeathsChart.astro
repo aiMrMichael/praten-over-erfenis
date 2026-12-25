@@ -4,6 +4,6 @@ import { pick, type Lang } from '../i18n/ui';
 interface Props { lang: Lang }
 const p = <T,>(nl: T, en: T) => pick(Astro.props.lang, nl, en);
 ---
-<figure class="dchart"><figcaption>{p('Elk afscheid is ook een erfenis', 'Every goodbye is also an inheritance')}</figcaption><ul>{DEATHS.map(([y, v, s]) => <li><span class="dc-y">{y}{s === 'cbs' ? '' : '*'}</span><span class="dc-bar"><i style={`width:${(v / DEATHS_MAX * 100).toFixed(1)}%`}></i></span><b>{v.toFixed(0)}.000</b></li>)}</ul><p class="dc-note">{p(
+<figure class="dchart" data-geen-zoek><figcaption>{p('Elk afscheid is ook een erfenis', 'Every goodbye is also an inheritance')}</figcaption><ul>{DEATHS.map(([y, v, s]) => <li><span class="dc-y">{y}{s === 'cbs' ? '' : '*'}</span><span class="dc-bar"><i style={`width:${(v / DEATHS_MAX * 100).toFixed(1)}%`}></i></span><b>{v.toFixed(0)}.000</b></li>)}</ul><p class="dc-note">{p(
   'Overlijdens per jaar in Nederland. *Prognose CBS. Rond 2055 verwacht het CBS de piek: zo’n 211.000 per jaar.',
   'Deaths per year in the Netherlands. *CBS projection. Statistics Netherlands expects the peak around 2055: about 211,000 a year.')}</p></figure>

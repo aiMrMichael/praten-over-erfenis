@@ -12,7 +12,7 @@ const m = MFN[lang];
 const reg = SITE.mfn.registered;
 const p = <T,>(nl: T, en: T) => pick(lang, nl, en);
 ---
-<Base lang={lang} page="klachten.html" title={p('Klachtenregeling', 'Complaints')} description={p('Niet tevreden over de mediation? Zo laat je het me weten.', 'Not happy with the mediation? This is how to let me know.')}>
+<Base lang={lang} zoek="regels" page="klachten.html" title={p('Klachtenregeling', 'Complaints')} description={p('Niet tevreden over de mediation? Zo laat je het me weten.', 'Not happy with the mediation? This is how to let me know.')}>
 <PageHead title={p('Niet tevreden? Zeg het me.', 'Not happy? Tell me.')} lead={p('Ik doe mijn best. Toch kan er iets misgaan. Dan wil ik dat graag van je horen, en zo snel mogelijk.', 'I do my best. Still, something can go wrong. If so, I’d like to hear it from you, as soon as possible.')} />
 <section class="sec sec-alt"><div class="wrap narrow"><ol class="steps">
 <li><h3>{reg ? p('Eerst met mij', 'Talk to me first') : p('Praat met mij', 'Talk to me')}</h3><p>{p('Bel of mail me. Vaak komen we er samen uit.', 'Call or email me. Often we can sort it out together.')} <a href={`mailto:${SITE.email}`}>{SITE.email}</a></p></li>

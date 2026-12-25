@@ -9,7 +9,7 @@ interface Props { lang: Lang }
 const { lang } = Astro.props;
 const p = <T,>(nl: T, en: T) => pick(lang, nl, en);
 ---
-<Base lang={lang} page="voorwaarden.html" title={p('Algemene voorwaarden', 'Terms and conditions')} description={p('De afspraken als je een download koopt of mediation met mij afspreekt.', 'What we agree when you buy a download or book mediation with me.')}>
+<Base lang={lang} zoek="regels" page="voorwaarden.html" title={p('Algemene voorwaarden', 'Terms and conditions')} description={p('De afspraken als je een download koopt of mediation met mij afspreekt.', 'What we agree when you buy a download or book mediation with me.')}>
 <PageHead title={p('Algemene voorwaarden', 'Terms and conditions')} lead={p('Duidelijke afspraken, vooraf. Dit geldt als je een download koopt of mediation met mij afspreekt.', 'Clear agreements, up front. This applies when you buy a download or agree mediation with me.')} />
 <section class="sec"><div class="wrap narrow prose terms">
 <p class="muted">{p('Versie van', 'Version of')} {VERSIE[lang]}. <button class="linkbtn" type="button" onclick="print()">{p('Print of bewaar als pdf', 'Print or save as PDF')}</button></p>

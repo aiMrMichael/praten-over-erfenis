@@ -11,7 +11,7 @@ const { lang } = Astro.props;
 const p = <T,>(nl: T, en: T) => pick(lang, nl, en);
 const mail = SITE.email;
 ---
-<Base lang={lang} page="privacy.html" title={p('Privacyverklaring', 'Privacy statement')} description={p('Welke gegevens ik van je bewaar, waarom, en wat jouw rechten zijn.', 'Which of your data I keep, why, and what your rights are.')}>
+<Base lang={lang} zoek="regels" page="privacy.html" title={p('Privacyverklaring', 'Privacy statement')} description={p('Welke gegevens ik van je bewaar, waarom, en wat jouw rechten zijn.', 'Which of your data I keep, why, and what your rights are.')}>
 <PageHead title={p('Zo ga ik om met je gegevens', 'How I handle your data')} lead={p('Vertrouwelijk geldt ook voor deze website. Hier lees je welke gegevens ik gebruik, waarom, en wie mij daarbij helpt.', 'Confidential applies to this website too. Here you can read which data I use, why, and who helps me with that.')} />
 <section class="sec"><div class="wrap narrow prose">
 <h2>{p('Welke gegevens, en waarom', 'Which data, and why')}</h2>

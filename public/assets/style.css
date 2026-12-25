@@ -237,7 +237,7 @@ summary{font-weight:600;cursor:pointer}details p{margin:.6em 0 0}
 .form-box,.booking-ph{padding:24px;min-height:200px}.booking-box{min-height:680px;padding:8px}.booking-box iframe{width:100%!important;border:0}
 .wp-content img{height:auto;border-radius:10px}
 
-@media(max-width:1060px){
+@media(max-width:1140px){
   .menu-btn{display:block}
   .nav{display:none;position:absolute;top:84px;left:0;right:0;background:var(--navy);flex-direction:column;align-items:flex-start;padding:8px 22px 26px;border-top:1px solid rgba(255,255,255,.2)}
   .nav.open{display:flex}
@@ -292,3 +292,20 @@ summary{font-weight:600;cursor:pointer}details p{margin:.6em 0 0}
 .form-model{display:block;line-height:2}.linkbtn{background:none;border:0;padding:0;font:inherit;color:var(--link);text-decoration:underline;cursor:pointer}
 .dl-note{font-size:1rem}.dl-buy .dl-note+.btn{margin-top:18px}
 @media print{.site-header,.site-footer,.wa-float,.linkbtn{display:none}.page-head{background:none!important;color:#000;padding:0}.page-head h1,.page-head p{color:#000}.sec{padding:12px 0}.terms h2{break-after:avoid}}
+/* Zoeken: vergrootglas met paneel in de header, en de pagina Uitgebreid zoeken */
+.hdr .nav{margin-left:auto}.zoek{flex:none}.zoek-btn{display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:none;color:#fff;cursor:pointer}.zoek-btn:hover,.zoek-btn[aria-expanded=true]{background:var(--mint);color:var(--ink)}
+.zoek-paneel{position:absolute;top:100%;right:max(22px,calc(50vw - 578px));width:460px;max-height:calc(100vh - 100px);max-height:calc(100dvh - 100px);overflow:auto;background:#fff;color:var(--ink);padding:20px;border-radius:0 0 var(--r) var(--r);box-shadow:0 14px 34px rgba(16,44,55,.28)}.zoek-paneel[hidden]{display:none}
+/* Onzichtbare brug tussen vergrootglas en paneel, zodat de muis er niet tussenuit valt */
+.zoek{position:static}.zoek-btn{position:relative}.zoek-btn::after{content:"";position:absolute;left:0;right:0;top:100%;height:22px}
+.site-header .zoek-paneel :focus-visible{outline-color:var(--link)}
+.zoek-rij{display:flex;gap:10px}.zoek-rij input,.uz-niet input{flex:1;min-width:0;width:100%;padding:10px 14px;font:inherit;color:var(--ink);background:#fff;border:1px solid #7d8f98;border-radius:10px}
+.zoek-status{margin:12px 0 0;font-size:1rem;color:var(--muted)}.zoek-status:empty{display:none}.zoek-meer{display:inline-block;margin-top:12px}
+.zoek-lijst{list-style:none;margin:0;padding:0}.zoek-lijst li{border-bottom:1px solid var(--mint-line)}.zoek-lijst a{display:block;padding:12px 8px;color:var(--ink);text-decoration:none}.zoek-lijst a:hover,.zoek-lijst a:focus-visible{background:var(--mint-soft)}.site-header .zoek-lijst a:focus-visible{outline-offset:-3px}
+.zoek-lijst b{display:block;font:700 1.1rem/1.3 var(--head)}.z-waar{display:block;font-size:.9rem;color:var(--link);font-weight:600}.z-tekst{display:block;font-size:1rem;line-height:1.45;color:var(--muted)}.zoek-lijst mark{background:var(--mint);color:inherit;border-radius:3px}.zoek-lijst .z-alle{font-weight:600;color:var(--link)}
+.uz{display:grid;grid-template-columns:270px minmax(0,1fr);gap:36px 56px;align-items:start}.uz>.zoek-rij{grid-column:1/-1}.uz>.zoek-rij input{font-size:1.25rem;padding:14px 18px}
+.uz fieldset{border:0;margin:0 0 26px;padding:0}.uz legend,.uz-niet label{font:700 1.15rem var(--head);padding:0;margin-bottom:6px}.uz fieldset label{display:flex;gap:12px;align-items:center;min-height:40px;cursor:pointer}.uz fieldset input{width:20px;height:20px;margin:0;flex:none;accent-color:var(--link)}
+.uz-niet{margin:0 0 20px}.uz-niet label{display:block}.uz-uit>p{margin:0 0 14px}.uz-uit>p:empty{display:none}.uz-uit .btn{margin-bottom:18px}.uz-uit .btn[hidden]{display:none}.uz-aantal{font:700 1.3rem var(--head)}.uz-uit .zoek-lijst b{font-size:1.3rem}.uz-uit .zoek-lijst a{padding:16px 8px}
+@media(max-width:1140px){.zoek{margin-left:auto}.menu-btn{order:1}.hdr{gap:6px}}
+.uz-opties{padding:0;margin:0}@media(min-width:901px){.uz-opties summary{display:none}}
+@media(max-width:900px){.uz{grid-template-columns:minmax(0,1fr);gap:26px}.uz-opties{border:1px solid var(--mint-line);padding:14px 18px}.uz-opties[open] summary{margin-bottom:18px}}
+@media(max-width:560px){.zoek-paneel{left:0;right:0;width:auto}}

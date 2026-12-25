@@ -4,4 +4,4 @@ import { SOURCES, type SourceKey } from '../data/wave';
 interface Props { keys?: SourceKey[]; links?: readonly (readonly [string, string])[] }
 const items = Astro.props.links ?? (Astro.props.keys ?? []).map((k) => SOURCES[k]);
 ---
-<p class="src">Bron: {items.map(([label, href], i) => <Fragment>{i > 0 && ' · '}<a href={href} target="_blank" rel="noopener">{label}</a></Fragment>)}</p>
+<p class="src" data-geen-zoek>Bron: {items.map(([label, href], i) => <Fragment>{i > 0 && ' · '}<a href={href} target="_blank" rel="noopener">{label}</a></Fragment>)}</p>
