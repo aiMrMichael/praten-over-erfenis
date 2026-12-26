@@ -17,9 +17,9 @@ export const SITE = {
     region: 'na1',
     form: { nl: 'bb975b67-cdb0-4318-8431-88d5513aaa26', en: 'bb975b67-cdb0-4318-8431-88d5513aaa26' }, // zelfde formulier
   },
-  phoneDisplay: '+31 (0)6 24 77 08 68',
-  phoneTel: '+31624770868',
-  whatsapp: '31624770868',
+  phoneDisplay: '085 369 85 65',
+  phoneTel: '+31853698565',
+  whatsapp: '31624770868', // mobiel nummer: WhatsApp staat (nog) niet op het 085-nummer
   email: 'winwin@pratenovererfenis.nl',
   // Openbare client-id van PayPal, hoort bij alle betaalknoppen van dit account.
   paypalClientId: 'BAA1mvfFK0wYeEREKkbBxpUN69uRnzex4gLDgLKoy0DXfgi8NuEN1gZzM6yf1F3cxJOiVMXkxdgQocvA-c',
