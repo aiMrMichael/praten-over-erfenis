@@ -2,22 +2,20 @@
 // De drie sessies op de Mediation-pagina: kaarten, verhaal per product, wat bij alle drie gelijk is, en de vergelijking.
 // Alle inhoud komt uit src/data/sessies.tsv (zie sessies.ts).
 import { sessions } from '../data/sessies';
-import { UI, pick, type Lang } from '../i18n/ui';
+import { pick, type Lang } from '../i18n/ui';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const p = <T,>(nl: T, en: T) => pick(lang, nl, en);
 const { products, shared, table } = sessions(lang);
-const cta = UI[lang].cta;
 const vat = p('inclusief btw', 'including VAT');
-const BOOK = 'contact.html#afspraak';
 const short = p(['Sessie', 'Traject', 'Spoed'], ['Session', 'Process', 'Urgent']);
 ---
 <section class="sec" id="sessies"><div class="wrap"><h2>{p('Wat speelt er bij jullie?', 'What’s going on in your family?')}</h2>
 <p class="intro">{p('We beginnen altijd met een kennismaking. Daarna weet je welke vorm bij jullie past.', 'We always start with an introduction. After that you’ll know which form suits you.')}</p>
 <div class="prods">{products.map((x) => <article class="prod"><p class="eyebrow">{x.name}</p><h3>{x.hook}</h3>
  <dl>{x.facts.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
- <p class="prijs">{x.price}<small>{vat}</small></p><a class="btn" href={BOOK}>{cta}</a><p class="lees"><a class="link" href={`#meer-${x.id}`}>{p('Lees meer over', 'More about')} {x.name}</a></p></article>)}</div></div></section>
-{products.map((x, i) => <section class:list={['sec', 'meer', { 'sec-alt': i % 2 === 0 }]} id={`meer-${x.id}`}><div class="wrap mw"><div class="mk"><p class="eyebrow">{x.name}</p><h2>{x.heading}</h2><p class="prijs">{x.price}<small>{vat}</small></p><a class="btn" href={BOOK}>{cta}</a></div>
+ <p class="prijs">{x.price}<small>{vat}</small></p><p class="lees"><a class="link" href={`#meer-${x.id}`}>{p('Lees meer over', 'More about')} {x.name}</a></p></article>)}</div></div></section>
+{products.map((x, i) => <section class:list={['sec', 'meer', { 'sec-alt': i % 2 === 0 }]} id={`meer-${x.id}`}><div class="wrap mw"><div class="mk"><p class="eyebrow">{x.name}</p><h2>{x.heading}</h2><p class="prijs">{x.price}<small>{vat}</small></p></div>
  <div class="mt">{x.blocks.map((b) => <div><h3>{b.h}</h3><p>{b.text}</p></div>)}</div></div></section>)}
 <section class="sec"><div class="wrap"><h2>{p('Dit is bij alle drie goed geregeld', 'Taken care of in all three')}</h2><ul class="why alle">{shared.map((b) => <li><h3>{b.h}</h3><p>{b.text}</p></li>)}</ul></div></section>
 <section class="sec sec-alt" id="vergelijk"><div class="wrap"><h2>{p('De drie vormen naast elkaar', 'The three forms side by side')}</h2>

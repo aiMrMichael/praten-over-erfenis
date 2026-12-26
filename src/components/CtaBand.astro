@@ -1,8 +1,10 @@
 ---
 import Fish from './Fish.astro';
 import ContactCtas from './ContactCtas.astro';
-import type { Lang } from '../i18n/ui';
+import { SITE, waLink } from '../config/site';
+import { pick, type Lang } from '../i18n/ui';
 interface Props { lang: Lang; root: string; fish: string; text: string }
 const { lang, root, fish, text } = Astro.props;
+const p = (nl: string, en: string) => pick(lang, nl, en);
 ---
-<section class="sec cta-band" data-geen-zoek><div class="wrap"><Fish root={root} name={fish} size={88} cls="fish cta-fish" /><h2>{text}</h2><ContactCtas lang={lang} /></div></section>
+<section class="sec cta-band" data-geen-zoek><div class="wrap"><Fish root={root} name={fish} size={88} cls="fish cta-fish" /><h2>{text}</h2><ContactCtas lang={lang} /><p class="cta-alt">{p('Liever', 'Rather')} <a href={waLink} target="_blank" rel="noopener">{p('appen', 'message')}</a> {p('of', 'or')} <a href={`tel:${SITE.phoneTel}`}>{p('bellen', 'call')}</a>? {p('Kan ook.', 'That’s fine too.')}</p></div></section>

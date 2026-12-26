@@ -1,7 +1,7 @@
 ---
+// Eén rustige knop per pagina, onderaan. Appen en bellen staan in de afsluitende band, op Contact en in de footer.
 import { UI, type Lang } from '../i18n/ui';
-import { SITE, waLink } from '../config/site';
 interface Props { lang: Lang }
 const t = UI[Astro.props.lang];
 ---
-<div class="ctas"><a class="btn" href="contact.html#afspraak">{t.cta}</a><a class="btn btn-ghost" href={waLink} target="_blank" rel="noopener">{t.wa}</a><a class="btn btn-ghost" href={`tel:${SITE.phoneTel}`}>{t.call}</a></div>
+<div class="ctas"><a class="btn" href="contact.html#afspraak">{t.cta}</a></div>

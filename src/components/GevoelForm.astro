@@ -1,0 +1,9 @@
+---
+// Invulveld "Hoe voel jij je vandaag?". Het veld heeft bewust geen name: zonder JavaScript gaat de tekst dus nergens heen.
+import { pick, type Lang } from '../i18n/ui';
+interface Props { lang: Lang; root: string }
+const { lang, root } = Astro.props;
+const p = (nl: string, en: string) => pick(lang, nl, en);
+---
+<form class="gevoel" action="gevoel.html"><div class="zoek-rij"><input type="text" aria-label={p('Hoe voel jij je vandaag?', 'How are you feeling today?')} aria-describedby="gevoel-uitleg" placeholder={p('Boos, moe, opgelucht…', 'Angry, tired, relieved…')} autocomplete="off" maxlength="200"><button class="btn">{p('Vind mijn visje', 'Find my fish')}</button></div><p id="gevoel-uitleg">{p('Schrijf het zoals het in je opkomt. Het blijft op jouw scherm, ik lees niet mee.', 'Write it just as it comes to you. It stays on your screen, I can’t see it.')}</p></form>
+<script is:inline src={`${root}assets/gevoel.js`} defer></script>
