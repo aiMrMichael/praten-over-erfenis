@@ -56,7 +56,7 @@ em.pe{font-style:normal;font-weight:600;box-shadow:inset 0 -3px var(--mint);padd
 .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
 
 /* Hero: opbouw van het bord. Nachtblauw vlak, foto rechts, twee mintgroene tabs in de hoeken. */
-.hero{position:relative;background:var(--navy);color:#fff;overflow:hidden;min-height:560px;display:flex;align-items:center;padding:56px 0 128px}
+.hero{position:relative;background:var(--navy);color:#fff;overflow:hidden;min-height:560px;display:flex;align-items:center;padding:62px 0 128px}
 .hero>.wrap{width:100%}
 .hero-text{max-width:min(560px,46%)}
 .hero-text::before{content:"";display:block;width:100%;height:4px;background:var(--mint);margin-bottom:26px}
@@ -247,7 +247,7 @@ summary{font-weight:600;cursor:pointer}details p{margin:.6em 0 0}
   .kaart-breed{display:none}.kaart-smal{display:block}.route{grid-template-columns:1fr;gap:20px}
   .sec{padding:60px 0}.wave{padding-bottom:160px}
   .hero{display:block;min-height:0;padding:0 0 118px}
-  .hero-photo{position:relative;left:0;height:240px;margin-bottom:34px;border-radius:0 0 0 34px}
+  .hero-photo{position:relative;left:0;height:240px;margin-bottom:37px;border-radius:0 0 0 34px}
   .hero-text{max-width:640px}.tab-top{font-size:1.05rem;padding:12px 18px 14px}
   .cards3,.split,.promise ul,.why,.wave-grid,.gz,.wayback,.mt-head,.mood-cat,.ftr{grid-template-columns:minmax(0,1fr)}
   .promise ul{gap:30px}.promise li{display:grid;grid-template-columns:72px minmax(0,1fr);column-gap:18px}.promise svg{width:72px;grid-row:span 2}
