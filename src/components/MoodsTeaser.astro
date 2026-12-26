@@ -1,5 +1,6 @@
 ---
 import Fish from './Fish.astro';
+import GevoelForm from './GevoelForm.astro';
 import { MOODS, TEASER_PICKS } from '../data/moods';
 import { pick, type Lang } from '../i18n/ui';
 interface Props { lang: Lang; root: string }
@@ -8,4 +9,4 @@ const p = <T,>(nl: T, en: T) => pick(lang, nl, en);
 ---
 <section class="sec moods-teaser"><div class="wrap"><div class="mt-head"><div><p class="eyebrow">Bluefish Moods</p><h2>{p('Hoe voel jij je vandaag?', 'How are you feeling today?')}</h2></div><p class="intro" set:html={p(
   "<em class='pe'>Praten over erfenis</em> is best lastig als je niet goed weet wat je voelt. Daarom zijn er de Bluefish: 24 emoties in 6 kleuren. Wijs gewoon het visje aan dat bij jou past. Dat is vaak al een mooi begin.",
-  "<em class='pe'>Talking about inheritance</em> is hard when you don't quite know what you feel. That's why there are the Bluefish: 24 emotions in 6 colours. Just point at the fish that fits you. That's often a great start.")} /></div><ul class="mt-row">{TEASER_PICKS.map((f, i) => { const label = p(MOODS[i].nl, MOODS[i].en); return <li style={`--mc:#${MOODS[i].color}`}><Fish root={root} name={f} size={96} alt={label} /><span>{label}</span></li>; })}</ul><p><a class="link" href="inspiratie.html#moods">{p('Bekijk alle 24 emoties →', 'See all 24 emotions →')}</a></p></div></section>
+  "<em class='pe'>Talking about inheritance</em> is hard when you don't quite know what you feel. That's why there are the Bluefish: 24 emotions in 6 colours. Just point at the fish that fits you. That's often a great start.")} /></div><GevoelForm lang={lang} root={root} /><ul class="mt-row">{TEASER_PICKS.map((f, i) => { const label = p(MOODS[i].nl, MOODS[i].en); return <li style={`--mc:#${MOODS[i].color}`}><a href={`gevoel.html#visje=${f}`}><Fish root={root} name={f} size={96} /><span>{label}</span></a></li>; })}</ul></div></section>

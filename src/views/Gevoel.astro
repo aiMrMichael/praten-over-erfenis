@@ -1,0 +1,32 @@
+---
+// Hoe voel jij je vandaag? Reageert op het invulveld van Home, of op een gekozen visje. Gedrag: public/assets/gevoel.js.
+import Base from '../layouts/Base.astro';
+import GevoelForm from '../components/GevoelForm.astro';
+import MoodsFull from '../components/MoodsFull.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { MOODS } from '../data/moods';
+import { WORDS, HELP, REPLY } from '../data/gevoel';
+import { rootOf, pick, type Lang } from '../i18n/ui';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const R = rootOf(lang);
+const p = <T,>(nl: T, en: T) => pick(lang, nl, en);
+const data = {
+  help: HELP[lang], reply: REPLY[lang],
+  moods: MOODS.flatMap((c, i) => c.items.map((m) => ({ f: m.file, l: m[lang], c: c.color, k: i, w: WORDS[lang][m.file] }))),
+  t: p({ one: 'Misschien is dit jouw visje.', more: 'Misschien zijn dit jouw visjes. Meer dan één mag.', picked: 'Dit is jouw visje van vandaag.', none: 'Dank je dat je het zegt.', noneText: 'Dit vang ik niet in één visje. Kijk hieronder eens welke het dichtst in de buurt komt.', wrote: 'Je schreef' },
+    { one: 'Maybe this is your fish.', more: 'Maybe these are your fish. More than one is fine.', picked: 'This is your fish today.', none: 'Thank you for saying it.', noneText: 'I can’t catch this in a single fish. See which one below comes closest.', wrote: 'You wrote' }),
+};
+const json = JSON.stringify(data).replace(/</g, '\\u003c');
+---
+<Base lang={lang} page="gevoel.html" title={p('Hoe voel jij je vandaag?', 'How are you feeling today?')} description={p('Vertel hoe je je voelt en vind het visje dat bij je past. 24 emoties die bij een erfenis loskomen.', 'Say how you feel and find the fish that fits. 24 emotions an inheritance can stir up.')}>
+<section class="page-head"><div class="wrap"><p class="kicker">Bluefish Moods</p><h1>{p('Hoe voel jij je vandaag?', 'How are you feeling today?')}</h1><GevoelForm lang={lang} root={R} /></div></section>
+<section class="sec sec-alt gv" id="antwoord" tabindex="-1" data-geen-zoek hidden><div class="wrap narrow">
+ <div id="gv-hulp" hidden><h2>{p('Praat hier vandaag nog met iemand over.', 'Please talk to someone about this today.')}</h2><p>{p('Wat je schrijft, klinkt zwaar. Je hoeft er niet alleen mee te blijven zitten. Bij 113 luisteren ze, dag en nacht. Gratis, en anoniem als je wilt.', 'What you wrote sounds heavy. You don’t have to sit with it alone. The people at 113 in the Netherlands listen, day and night. It’s free, and anonymous if you like.')}</p><div class="ctas"><a class="btn" href="tel:113">{p('Bel 113', 'Call 113')}</a><a class="btn btn-ghost" href="https://www.113.nl" target="_blank" rel="noopener">{p('Chat op 113.nl', 'Chat at 113.nl')}</a></div><p class="muted">{p('Of bel gratis 0800-0113. Direct gevaar? Bel 112.', 'Or call 0800-0113 free of charge. Outside the Netherlands, call your local helpline. In immediate danger? Call 112.')}</p></div>
+ <div id="gv-visje" hidden><ul class="gv-rij"></ul><p class="gv-citaat"></p><h2></h2><p class="gv-tekst"></p></div>
+</div></section>
+<MoodsFull lang={lang} root={R} kies />
+<section class="sec sec-alt"><div class="wrap narrow"><p class="gv-113">{p('Gaat het echt niet? Of denk je aan zelfdoding? Bel 113 of gratis 0800-0113, of chat op', 'Really struggling? Or having thoughts of suicide? In the Netherlands, call 113 or 0800-0113 (free), or chat at')} <a href="https://www.113.nl" target="_blank" rel="noopener">113.nl</a>. {p('Dag en nacht.', 'Day and night.')}</p></div></section>
+<CtaBand lang={lang} root={R} fish="22_gezien_voelen" text={p('Wil je erover praten? Ik luister.', 'Would you like to talk about it? I’m listening.')} />
+<script is:inline set:html={`window.POE_GEVOEL=${json};`}></script>
+</Base>

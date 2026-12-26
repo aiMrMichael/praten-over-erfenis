@@ -47,6 +47,14 @@ public/assets/           style.css, site.js, logo, favicon, fonts/, img/ (hero's
 
 **Tekst aanpassen?** Kijk eerst in `src/data/`. Teksten die maar op één plek staan, staan in de view van die pagina. **Nieuwe pagina?** Maak een view in `src/views/` en twee routes in `src/pages/` en `src/pages/en/`. Zet de link in het menu in `src/i18n/ui.ts`.
 
+## Hoe voel jij je vandaag?
+
+Het invulveld op Home gaat naar `gevoel.html`. Die pagina zoekt het visje dat past bij wat iemand schrijft.
+
+- **Woorden en antwoorden:** `src/data/gevoel.ts`, NL en EN. Gedrag: `public/assets/gevoel.js`.
+- **Privacy:** de tekst blijft in de browser. Hij gaat niet naar een server en verdwijnt uit het adres zodra de pagina hem heeft gelezen. Houd dat zo.
+- **Hulp:** bij woorden over zelfdoding komt eerst 113 in beeld, geen visje. Die verwijzing niet weghalen.
+
 ## Zoeken
 
 Het vergrootglas in de header en de pagina Uitgebreid zoeken (`zoeken.html`) zoeken in alle pagina's, de veelgestelde vragen, de webshop en de blog.
