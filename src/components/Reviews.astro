@@ -7,7 +7,9 @@ interface Props { lang: Lang; alt?: boolean }
 const { lang, alt } = Astro.props;
 const p = (nl: string, en: string) => pick(lang, nl, en);
 const list = REVIEWS.filter((r) => r.akkoord || process.env.CONCEPT);
+// Alleen in de conceptversie: lege plekken, zodat de rij van vier te zien is.
+const leeg = process.env.CONCEPT ? Math.max(0, 4 - list.length) : 0;
 ---
 {list.length > 0 && <section class:list={['sec', 'reviews', { 'sec-alt': alt }]} id="ervaringen" data-geen-zoek><div class="wrap"><h2>{p('Wat anderen over mij vertellen', 'What others say about me')}</h2>
-<ul>{list.map((r) => <li><figure><blockquote><p>{p(`“${r.nl}”`, `“${r.en}”`)}</p></blockquote><figcaption>{r.naam} {!r.akkoord && <Ph text={p('Voorbeeld', 'Example')} />}</figcaption></figure></li>)}</ul>
-<p class="muted">{p('Feedback die ik kreeg tijdens opleidingen, trainingen en mediations. Geplaatst met toestemming, en alleen met een voornaam.', 'Feedback I received during courses, training and mediations, translated from Dutch. Shared with permission, and by first name only.')}</p></div></section>}
+<ul>{list.map((r) => <li><figure><blockquote><p>{p(`“${r.nl}”`, `“${r.en}”`)}</p></blockquote><figcaption>{r.naam} {!r.akkoord && <Ph text={p('Voorbeeld', 'Example')} />}</figcaption></figure></li>)}{Array.from({ length: leeg }, () => <li><Ph text={p('Hier komt een zin', 'Sentence to follow')} /></li>)}</ul>
+<p class="muted">{p('Geplaatst met toestemming. In verband met privacy en geheimhouding alleen met voornaam.', 'Shared with permission. For reasons of privacy and confidentiality, by first name only. Translated from Dutch.')}</p></div></section>}
