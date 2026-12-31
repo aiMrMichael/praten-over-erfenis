@@ -57,7 +57,7 @@ Het invulveld op Home gaat naar `gevoel.html`. Die pagina zoekt het visje dat pa
 
 ## Wat anderen over mij vertellen
 
-Het blok op Home haalt de ervaringen uit `src/data/reviews.ts`: een korte zin in NL en EN en een voornaam.
+Het blok op Home en Over Michael haalt de ervaringen uit `src/data/reviews.ts`: een korte zin in NL en EN en een voornaam.
 
 - **Akkoord:** alleen ervaringen met `akkoord: true` staan op de site. Zet dat pas aan als iemand dit echt zei of schreef (opleiding, training of mediation) en toestemming gaf. Zonder akkoord is het hele blok weg.
 - **Bekijken:** `npm run concept` bouwt de site naar `concept/`, met alle ervaringen en het label "Voorbeeld". Zet die map niet live.

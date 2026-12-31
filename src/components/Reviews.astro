@@ -1,13 +1,13 @@
 ---
-// Korte feedback uit opleidingen, trainingen en mediations (Home). Zonder ervaringen met akkoord verschijnt het blok niet.
+// Korte feedback uit opleidingen, trainingen en mediations (Home en Over Michael). Zonder ervaringen met akkoord verschijnt het blok niet.
 import Ph from './Ph.astro';
 import { REVIEWS } from '../data/reviews';
 import { pick, type Lang } from '../i18n/ui';
-interface Props { lang: Lang }
-const { lang } = Astro.props;
+interface Props { lang: Lang; alt?: boolean }
+const { lang, alt } = Astro.props;
 const p = (nl: string, en: string) => pick(lang, nl, en);
 const list = REVIEWS.filter((r) => r.akkoord || process.env.CONCEPT);
 ---
-{list.length > 0 && <section class="sec sec-alt reviews" data-geen-zoek><div class="wrap"><h2>{p('Wat anderen over mij vertellen', 'What others say about me')}</h2>
+{list.length > 0 && <section class:list={['sec', 'reviews', { 'sec-alt': alt }]} id="ervaringen" data-geen-zoek><div class="wrap"><h2>{p('Wat anderen over mij vertellen', 'What others say about me')}</h2>
 <ul>{list.map((r) => <li><figure><blockquote><p>{p(`“${r.nl}”`, `“${r.en}”`)}</p></blockquote><figcaption>{r.naam} {!r.akkoord && <Ph text={p('Voorbeeld', 'Example')} />}</figcaption></figure></li>)}</ul>
 <p class="muted">{p('Feedback die ik kreeg tijdens opleidingen, trainingen en mediations. Geplaatst met toestemming, en alleen met een voornaam.', 'Feedback I received during courses, training and mediations, translated from Dutch. Shared with permission, and by first name only.')}</p></div></section>}
