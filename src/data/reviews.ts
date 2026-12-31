@@ -1,5 +1,5 @@
 // "Wat anderen over mij vertellen" (Home). Eén regel per ervaring: korte zin, NL en EN, met alleen een voornaam.
-// `akkoord` pas op true zetten als dit de woorden van een echte klant zijn en die schriftelijk toestemming gaf voor zin en naam.
+// `akkoord` pas op true zetten als iemand dit echt zei of schreef (opleiding, training of mediation) en toestemming gaf voor zin en naam.
 // Zonder akkoord staat een ervaring niet op de site. Bekijken kan met `npm run concept`; dan staat er "Voorbeeld" bij.
 export type Review = { nl: string; en: string; naam: string; akkoord: boolean };
 
