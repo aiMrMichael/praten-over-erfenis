@@ -744,7 +744,7 @@
 <footer class="docfoot" data-i18n="footer">
   <p><b>Goed om te weten.</b> Dit is algemene informatie op basis van Nederlands recht, geen juridisch, fiscaal of financieel advies. Twijfel je? Vraag het een notaris, advocaat of belastingadviseur. Aan de uitkomst kun je geen rechten ontlenen.</p>
   <p><b>Bronnen.</b> Burgerlijk Wetboek Boek 4 (wetten.overheid.nl) · Successiewet 1956 · Belastingdienst, erfbelasting 2021 tot en met 2026 · Belastingplan 2027 (tarieven 2027) · EU-Erfrechtverordening 650/2012 · CBS, <i>Erfgenamen op de woningmarkt</i> (28-9-2026). Bijgewerkt op 23 december 2026.</p>
-  <p>© 2026 Praten over Erfenis · Michael van Emde Boas, Consultancy bv · KvK 78700159 · pratenovererfenis.nl · winwin@pratenovererfenis.nl · 06&nbsp;24&nbsp;77&nbsp;08&nbsp;68</p>
+  <p>© 2026 Praten over Erfenis · Michael van Emde Boas, Consultancy bv · KvK 78700159 · pratenovererfenis.nl · winwin@pratenovererfenis.nl · 085&nbsp;369&nbsp;86&nbsp;00</p>
 </footer>
 
 <script>
@@ -851,7 +851,7 @@ const STATIC_EN = {
   btnWerkSave2: "Save work file", btnOpnieuw: "Start over",
   footer: `<p><b>Good to know.</b> This is general information based on Dutch law, not legal, tax or financial advice. In doubt? Ask a civil-law notary, lawyer or tax adviser. No rights can be derived from the outcome.</p>
   <p><b>Sources.</b> Dutch Civil Code Book 4 (wetten.overheid.nl) · Inheritance Tax Act 1956 (Successiewet) · Dutch Tax Administration, inheritance tax 2021 to 2026 · Tax Plan 2027 (2027 rates) · EU Succession Regulation 650/2012 · CBS (Statistics Netherlands), <i>Erfgenamen op de woningmarkt</i> (28-9-2026). Updated on 23 December 2026.</p>
-  <p>© 2026 Praten over Erfenis · Michael van Emde Boas, Consultancy bv · Chamber of Commerce (KvK) 78700159 · pratenovererfenis.nl · winwin@pratenovererfenis.nl · +31&nbsp;6&nbsp;24&nbsp;77&nbsp;08&nbsp;68</p>`
+  <p>© 2026 Praten over Erfenis · Michael van Emde Boas, Consultancy bv · Chamber of Commerce (KvK) 78700159 · pratenovererfenis.nl · winwin@pratenovererfenis.nl · +31&nbsp;85&nbsp;369&nbsp;86&nbsp;00</p>`
 };
 
 /* ---------- Checkpunten (Engels) — zelfde opbouw als CHECK ---------- */
@@ -2401,7 +2401,7 @@ function renderOverzicht() {
 
   const A = actiepunten(u);
   html += `<div class="blok"><h3>${tl("Actielijst", "Action list")}</h3><div class="sub">${tl("Rood = dringend of met een termijn · geel = aandachtspunt", "Red = urgent or with a deadline · yellow = point of attention")}</div><ul class="actie-lijst">${A.map(a => `<li><span class="pr ${a.p}"></span><div>${a.t}${a.w ? `<span class="wanneer">${a.w}</span>` : ""}</div></li>`).join("")}</ul></div>`;
-  html += `<div class="callout vg"><div class="cl-label">${tl("Volgende stap", "Next step")}</div><p>${tl("Praten over erfenis begint met hetzelfde overzicht op tafel. Die stap heb je nu gezet. Komen jullie er samen toch niet uit? Bel me even: 06&nbsp;24&nbsp;77&nbsp;08&nbsp;68. Of mail winwin@pratenovererfenis.nl. Groet, Michael", "Talking about inheritance starts with the same overview on the table. You have now taken that step. Still can't work it out together? Give me a call: +31&nbsp;6&nbsp;24&nbsp;77&nbsp;08&nbsp;68. Or email winwin@pratenovererfenis.nl. Regards, Michael")}</p></div>`;
+  html += `<div class="callout vg"><div class="cl-label">${tl("Volgende stap", "Next step")}</div><p>${tl("Praten over erfenis begint met hetzelfde overzicht op tafel. Die stap heb je nu gezet. Komen jullie er samen toch niet uit? Bel me even: 085&nbsp;369&nbsp;86&nbsp;00. Of mail winwin@pratenovererfenis.nl. Groet, Michael", "Talking about inheritance starts with the same overview on the table. You have now taken that step. Still can't work it out together? Give me a call: +31&nbsp;85&nbsp;369&nbsp;86&nbsp;00. Or email winwin@pratenovererfenis.nl. Regards, Michael")}</p></div>`;
   $("overzicht").innerHTML = html;
 }
 
