@@ -25,7 +25,7 @@ export const DOWNLOADS: Download[] = [
     text: {
       nl: {
         name: 'Overzicht Nalatenschap',
-        short: 'Wat is er, en wie krijgt wat? Zet de hele nalatenschap op een rij, van het huis tot de hond. Met erfbelasting, termijnen en een actielijst.',
+        short: 'Wat is er, en wie krijgt wat? Zet de hele nalatenschap op een rij. Met erfbelasting, termijnen en een actielijst.',
         title: 'Wat is er? En wie krijgt wat?',
         lead: 'Zolang niemand weet wat er is, praat iedereen langs elkaar heen. Met het Overzicht Nalatenschap zet je alles op een rij. Rustig, in je eigen tempo. Daarna praat je met z’n allen over hetzelfde.',
         alt: ['Het overzicht met erfbelasting, netto boedel en documenten', 'De berekening per erfgenaam'],
@@ -52,7 +52,7 @@ export const DOWNLOADS: Download[] = [
       },
       en: {
         name: 'Estate Overview',
-        short: 'What is there, and who gets what? Put the whole estate in order, from the house to the dog. With inheritance tax, deadlines and an action list.',
+        short: 'What is there, and who gets what? Put the whole estate in order. With inheritance tax, deadlines and an action list.',
         title: 'What is there? And who gets what?',
         lead: 'As long as nobody knows what there is, everyone talks at cross purposes. The Estate Overview puts it all in order. Calmly, at your own pace. After that, you’re all talking about the same thing.',
         alt: ['The overview with inheritance tax, net estate and documents', 'The calculation per heir'],

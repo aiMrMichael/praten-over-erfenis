@@ -255,7 +255,7 @@ export function sessions(lang: Lang) {
       all('Neutraal eindbericht', { [Y]: p('Aan het eind krijgt iedereen een neutraal eindbericht.', 'At the end, everyone receives a neutral closing message.'), [N]: '' })) },
     { h: p('Hoe je ontvangen wordt', 'How you’re welcomed'), text: join(
       all('Koffie, thee en water', { [Y]: p('Er is koffie, thee en water.', 'There is coffee, tea and water.'), [N]: '' }),
-      all('Lichte catering', { [Y]: p('Er is ook lichte catering. Want met een lege maag praat niemand goed over geld.', 'There is light catering too. Because nobody talks well about money on an empty stomach.'), [N]: '' }),
+      all('Lichte catering', { [Y]: p('Er is ook lichte catering.', 'There is light catering too.'), [N]: '' }),
       all('Aparte ruimte voor overleg', { [S]: p('Is er plek, dan is er een aparte ruimte om even te overleggen.', 'If there is space, there is a separate room to confer.'), [Y]: p('Er is een aparte ruimte om even te overleggen.', 'There is a separate room to confer.'), [N]: '' })) },
     { h: p('Wat je betaalt', 'What you pay'), text: join(
       p('Eén prijs, inclusief btw. Die weet je voor we beginnen.', 'One price, including VAT. You know it before we start.'),

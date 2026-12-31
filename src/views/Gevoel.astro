@@ -14,8 +14,8 @@ const p = <T,>(nl: T, en: T) => pick(lang, nl, en);
 const data = {
   help: HELP[lang], reply: REPLY[lang],
   moods: MOODS.flatMap((c, i) => c.items.map((m) => ({ f: m.file, l: m[lang], c: c.color, k: i, w: WORDS[lang][m.file] }))),
-  t: p({ one: 'Misschien is dit jouw visje.', more: 'Misschien zijn dit jouw visjes. Meer dan één mag.', picked: 'Dit is jouw visje van vandaag.', none: 'Dank je dat je het zegt.', noneText: 'Dit vang ik niet in één visje. Kijk hieronder eens welke het dichtst in de buurt komt.', wrote: 'Je schreef' },
-    { one: 'Maybe this is your fish.', more: 'Maybe these are your fish. More than one is fine.', picked: 'This is your fish today.', none: 'Thank you for saying it.', noneText: 'I can’t catch this in a single fish. See which one below comes closest.', wrote: 'You wrote' }),
+  t: p({ one: 'Misschien is dit jouw visje.', more: 'Misschien zijn dit jouw visjes. Meer dan één mag.', picked: 'Dit is jouw visje van vandaag.', none: 'Dank je dat je het zegt.', noneText: 'Dit past niet bij één visje. Kijk hieronder eens welke het dichtst in de buurt komt.', wrote: 'Je schreef' },
+    { one: 'Maybe this is your fish.', more: 'Maybe these are your fish. More than one is fine.', picked: 'This is your fish today.', none: 'Thank you for saying it.', noneText: 'This doesn’t fit a single fish. See which one below comes closest.', wrote: 'You wrote' }),
 };
 const json = JSON.stringify(data).replace(/</g, '\\u003c');
 ---
