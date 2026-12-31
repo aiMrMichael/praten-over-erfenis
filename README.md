@@ -55,6 +55,14 @@ Het invulveld op Home gaat naar `gevoel.html`. Die pagina zoekt het visje dat pa
 - **Privacy:** de tekst blijft in de browser. Hij gaat niet naar een server en verdwijnt uit het adres zodra de pagina hem heeft gelezen. Houd dat zo.
 - **Hulp:** bij woorden over zelfdoding komt eerst 113 in beeld, geen visje. Die verwijzing niet weghalen.
 
+## Wat anderen over mij vertellen
+
+Het blok op Home en Over Michael haalt de ervaringen uit `src/data/reviews.ts`: een korte zin in NL en EN en een voornaam.
+
+- **Akkoord:** alleen ervaringen met `akkoord: true` staan op de site. Zet dat pas aan als iemand dit echt zei of schreef (opleiding, training of mediation) en toestemming gaf. Zonder akkoord is het hele blok weg.
+- **Bekijken:** `npm run concept` bouwt de site naar `concept/`, met alle ervaringen en het label "Voorbeeld". Zet die map niet live.
+- **Regels:** verzin geen ervaringen en kies niet alleen de reacties die goed uitkomen (ACM). De zin onder het blok moet kloppen.
+
 ## Zoeken
 
 Het vergrootglas in de header en de pagina Uitgebreid zoeken (`zoeken.html`) zoeken in alle pagina's, de veelgestelde vragen, de webshop en de blog.

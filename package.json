@@ -7,6 +7,7 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
+    "concept": "CONCEPT=1 astro build --outDir concept",
     "check": "astro check",
     "download": "node src/lib/download-bouwen.mjs"
   },
