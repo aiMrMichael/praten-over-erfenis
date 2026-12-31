@@ -3,8 +3,8 @@
 import Ph from './Ph.astro';
 import { REVIEWS } from '../data/reviews';
 import { pick, type Lang } from '../i18n/ui';
-interface Props { lang: Lang; alt?: boolean }
-const { lang, alt } = Astro.props;
+interface Props { lang: Lang }
+const { lang } = Astro.props;
 const p = (nl: string, en: string) => pick(lang, nl, en);
 const echt = REVIEWS.filter((r) => r.akkoord || process.env.CONCEPT);
 // Alleen in de conceptversie: vultekst, zodat de rij van vier te zien is. Komt nooit op de echte site.
@@ -14,6 +14,6 @@ const VUL = [
 ].map((v) => ({ nl: v.zin, en: v.zin, naam: v.naam, akkoord: false }));
 const list = process.env.CONCEPT ? [...echt, ...VUL.slice(0, Math.max(0, 4 - echt.length))] : echt;
 ---
-{list.length > 0 && <section class:list={['sec', 'reviews', { 'sec-alt': alt }]} id="ervaringen" data-geen-zoek><div class="wrap"><h2>{p('Wat anderen over mij vertellen', 'What others say about me')}</h2>
+{list.length > 0 && <section class="sec reviews" id="ervaringen" data-geen-zoek><div class="wrap"><h2>{p('Wat anderen over mij vertellen', 'What others say about me')}</h2>
 <ul>{list.map((r) => <li><figure><blockquote><p>{p(`“${r.nl}”`, `“${r.en}”`)}</p></blockquote><figcaption>{r.naam} {!r.akkoord && <Ph text={p('Voorbeeld', 'Example')} />}</figcaption></figure></li>)}</ul>
 <p class="muted">{p('Geplaatst met toestemming. In verband met privacy en geheimhouding alleen met voornaam.', 'Shared with permission. For reasons of privacy and confidentiality, by first name only. Translated from Dutch.')}</p></div></section>}
